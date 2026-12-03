@@ -1,7 +1,7 @@
 {
-  "collected_at": "2026-12-03T15:12:20+00:00",
-  "new": 2,
-  "total": 480,
+  "collected_at": "2026-12-03T17:07:47+00:00",
+  "new": 7,
+  "total": 487,
   "sources": [
     {
       "id": "J01",
@@ -353,7 +353,7 @@
     {
       "id": "OP045",
       "state": "error",
-      "error": "The read operation timed out"
+      "error": "DTD/entity not permitted"
     },
     {
       "id": "OP046",
