@@ -1,0 +1,38 @@
+name: AGDP Intelligence — build editorial preview
+on:
+  workflow_dispatch:
+  push:
+    branches: [intelligence-editorial]
+    paths:
+      - 'agdp-intelligence/content/**'
+      - 'agdp-intelligence/wire/curated.json'
+      - 'agdp-intelligence/release.json'
+      - 'intelligence/assets/**'
+      - 'scripts/agdp_build.py'
+      - 'tests/test_agdp_build.py'
+      - '.github/workflows/agdp-build.yml'
+permissions:
+  contents: read
+concurrency:
+  group: agdp-intelligence-build
+  cancel-in-progress: true
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: intelligence-editorial
+      - name: Test static generator and release gate
+        run: python3 -m unittest discover -s tests -p test_agdp_build.py
+      - name: Build review edition
+        run: |
+          mkdir -p preview
+          python3 scripts/agdp_build.py --mode preview --out preview/intelligence > preview/build.json
+          cat preview/build.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agdp-intelligence-preview
+          path: preview/
+          retention-days: 14

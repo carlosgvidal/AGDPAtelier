@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""Deterministic, fail-closed static edition. No third-party packages."""
+import argparse, datetime as dt, hashlib, html, json, re, shutil
+from pathlib import Path, PurePosixPath
+from urllib.parse import urlsplit
+from xml.etree import ElementTree as ET
+from email.utils import format_datetime
+
+DOMAIN='https://www.agrossdomesticproduct.com'
+SECTIONS=('Markets','Industry','Materials','Design','Research')
+DISCLOSURE='Intelligence is an editorial initiative of a contemporary jewellery practice. Reporting and analysis are distinct from its commercial work.'
+def esc(x): return html.escape(str(x),quote=True)
+def read(path): return json.loads(path.read_text(encoding='utf-8'))
+def write(path,s): path.parent.mkdir(parents=True,exist_ok=True);path.write_text(s,encoding='utf-8')
+def http(url):
+    p=urlsplit(url)
+    if p.scheme!='https' or not p.netloc or p.username or p.password: raise ValueError('Expected public HTTPS URL: '+str(url))
+    return esc(url)
+def day(value): return dt.date.fromisoformat(value)
+def display_day(value): 
+    d=day(value);return f'{d.day} {d.strftime("%B")} {d.year}'
+def href(meta): return meta['section'].lower()+'/'+meta['slug']+'.html'
+def filename(name):
+    p=PurePosixPath(name)
+    if p.is_absolute() or len(p.parts)!=1 or name in ('.','..') or not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9._-]*',name):raise ValueError('Unsafe asset name: '+name)
+    return name
+def fingerprint(directory,meta):
+    h=hashlib.sha256()
+    for name in ['meta.json','article.md']+['assets/'+filename(a['file']) for a in sorted(meta.get('assets',[]),key=lambda x:x['file'])]:
+        p=directory/name
+        if p.is_symlink() or not p.is_file():raise ValueError('Missing or unsafe file: '+str(p))
+        h.update(name.encode()+b'\0'+hashlib.sha256(p.read_bytes()).digest())
+    return h.hexdigest()
+def inline(s,assets):
+    # Escape all raw markup; only explicitly supported links, images, strong and emphasis.
+    pattern=r'(!?)\[([^\]\n]+)\]\(([^)\s]+)\)|\*\*([^*\n]+)\*\*|\*([^*\n]+)\*'
+    parts=[];last=0
+    for m in re.finditer(pattern,s):
+        parts.append(esc(s[last:m.start()]))
+        if m.group(2):
+            label,url=m.group(2),m.group(3)
+            if m.group(1):
+                if url not in assets:raise ValueError('Image must be declared in assets: '+url)
+                parts.append(f'<img src="{esc(assets[url])}" alt="{esc(label)}" loading="lazy" decoding="async">')
+            else:parts.append(f'<a href="{http(url)}">{esc(label)}</a>')
+        elif m.group(4):parts.append('<strong>'+esc(m.group(4))+'</strong>')
+        else:parts.append('<em>'+esc(m.group(5))+'</em>')
+        last=m.end()
+    parts.append(esc(s[last:]));return ''.join(parts)
+def markdown(text,assets):
+    blocks=re.split(r'\n\s*\n',text.strip());out=[]
+    for block in blocks:
+        if block.startswith('## '):out.append('<h2>'+inline(block[3:],assets)+'</h2>')
+        elif block.startswith('### '):out.append('<h3>'+inline(block[4:],assets)+'</h3>')
+        elif block.startswith('|'):
+            lines=block.splitlines();cells=lambda l:[c.strip() for c in l.strip().strip('|').split('|')]
+            headers=cells(lines[0])
+            if len(lines)<2 or not all(re.fullmatch(r':?-{3,}:?',x) for x in cells(lines[1])):raise ValueError('Malformed Markdown table')
+            rows=[cells(l) for l in lines[2:]]
+            if any(len(row)!=len(headers) for row in rows):raise ValueError('Uneven Markdown table')
+            out.append('<div class="table-wrap"><table><thead><tr>'+''.join('<th scope="col">'+inline(x,assets)+'</th>' for x in headers)+'</tr></thead><tbody>'+''.join('<tr>'+''.join('<td>'+inline(x,assets)+'</td>' for x in row)+'</tr>' for row in rows)+'</tbody></table></div>')
+        elif all(l.startswith('- ') for l in block.splitlines()):out.append('<ul>'+''.join('<li>'+inline(l[2:],assets)+'</li>' for l in block.splitlines())+'</ul>')
+        else:out.append('<p>'+inline(' '.join(block.splitlines()),assets)+'</p>')
+    return '\n'.join(out)
+def layout(title,description,rel,content,preview,home=False,article_meta=None):
+    depth=len(PurePosixPath(rel).parts)-1;prefix='../'*depth;root=prefix+'../'
+    canonical=DOMAIN+'/intelligence/'+('' if rel=='index.html' else rel)
+    robots='noindex,nofollow' if preview else 'index,follow'
+    nav=''.join(f'<a href="{prefix}{s.lower()}/index.html">{s}</a>' for s in SECTIONS)+f'<a href="{prefix}archive/index.html">Archive</a><a href="{prefix}search/index.html">Search</a><a href="{root}index.html#configurator">Atelier ↗</a>'
+    jsonld=''
+    if article_meta and not preview:
+        m=article_meta
+        data={'@context':'https://schema.org','@type':'Article','headline':m['title'],'description':m['description'],'datePublished':m['published_at'],'author':{'@type':'Organization','name':m['author']},'publisher':{'@type':'Organization','name':'A GROSS DOMESTIC PRODUCT.'},'mainEntityOfPage':canonical,'inLanguage':'en'}
+        jsonld='<script type="application/ld+json">'+json.dumps(data,ensure_ascii=False).replace('<','\\u003c')+'</script>'
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(title)} | AGDP Intelligence</title><meta name="description" content="{esc(description)}"><meta name="robots" content="{robots}"><link rel="canonical" href="{esc(canonical)}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{esc(canonical)}"><link rel="alternate" type="application/rss+xml" title="AGDP Intelligence" href="{prefix}feed.xml"><link rel="stylesheet" href="{prefix}assets/intelligence.css">{jsonld}</head><body><header><a class="brand" href="{root}index.html">A GROSS DOMESTIC PRODUCT.</a><div class="mast"><{"h1" if home else "div"} class="masthead"><a href="{prefix}index.html">Intelligence.</a></{"h1" if home else "div"}><p>The economy of precious matter.</p></div><nav class="nav" aria-label="Intelligence">{nav}</nav><div class="strip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>{'<p class="preview-label">Editorial preview — not published.</p>' if preview else ''}</header><main>{content}</main><footer><strong>A GROSS DOMESTIC PRODUCT.</strong><p>{DISCLOSURE}</p><a href="{prefix}feed.xml">RSS</a></footer></body></html>'''
+def card(m,prefix=''):
+    return f'<article><div class="eyebrow">{esc(m["section"])} · {esc(m["type"])} · {display_day(m["editorial_date"])}</div><h3><a href="{prefix}{href(m)}">{esc(m["title"])}</a></h3><p>{esc(m["description"])}</p></article>'
+def wire_card(x):
+    if x['section'] not in SECTIONS:raise ValueError('Unknown wire section')
+    d=' · '+display_day(x['date']) if x.get('date') else ''
+    return f'<article><div class="eyebrow">{esc(x["section"])} · {esc(x["kind"])}{d}</div><h3><a href="{http(x["url"])}">{esc(x["title"])}</a></h3><p>{esc(x["source"])}{": "+esc(x["context"]) if x.get("context") else ""}</p></article>'
+def validate(m):
+    for k in ('id','title','section','type','language','slug','status','author','editorial_date','description','lede','sources'):
+        if not m.get(k):raise ValueError('Missing field '+k)
+    if m['section'] not in SECTIONS or m['language']!='en' or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',m['slug']):raise ValueError('Invalid section/language/slug')
+    if m['status'] not in ('ready_for_review','approved','published','draft'):raise ValueError('Invalid status')
+    day(m['editorial_date'])
+    for s in m['sources']:http(s['url'])
+def build(repo,out,preview):
+    if out.exists() and any(out.iterdir()):raise ValueError('Output must be an empty directory; never overwrite live site')
+    out.mkdir(parents=True,exist_ok=True)
+    store=repo/'agdp-intelligence';release=read(store/'release.json')
+    if not preview and release.get('enabled') is not True:raise ValueError('Public release not authorized')
+    approved=release.get('articles',{});items=[];seen=set();versions={};dirs={}
+    for p in sorted((store/'content').glob('*/meta.json')):
+        m=read(p);validate(m)
+        if p.parent.name!=m['id'] or m['id'] in seen:raise ValueError('Duplicate or mismatched ID')
+        seen.add(m['id']);fp=fingerprint(p.parent,m);versions[m['id']]=fp
+        if preview:
+            if m['status']=='draft':continue
+        else:
+            a=approved.get(m['id'])
+            if not a:continue
+            if a.get('sha256')!=fp:raise ValueError('Approved version changed: '+m['id'])
+            m['published_at']=a['published_at'];t=dt.datetime.fromisoformat(m['published_at'].replace('Z','+00:00'))
+            if t.tzinfo is None or t>dt.datetime.now(dt.timezone.utc):raise ValueError('Invalid release timestamp')
+        if any(href(x)==href(m) for x in items):raise ValueError('Duplicate route '+href(m))
+        items.append(m);dirs[m['id']]=p.parent
+    if not preview and set(approved)-{m['id'] for m in items}:raise ValueError('Missing approved article')
+    items.sort(key=lambda m:(m.get('published_at',m['editorial_date']),m['id']),reverse=True)
+    shutil.copytree(repo/'intelligence/assets',out/'assets',dirs_exist_ok=True)
+    for m in items:
+        p=dirs[m['id']];rel=href(m);assets={}
+        for a in m.get('assets',[]):
+            name=filename(a['file'])
+            if Path(name).suffix.lower() not in ('.png','.jpg','.jpeg','.webp','.gif'):raise ValueError('Only raster image assets supported initially')
+            dest=out/'assets'/m['id']/name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p/'assets'/name,dest);assets['assets/'+name]='../assets/'+m['id']+'/'+name
+        date_label=display_day(m.get('published_at',m['editorial_date'])[:10])
+        sources='<h2>Sources</h2><ul>'+''.join(f'<li><a href="{http(s["url"])}">{esc(s["name"])}</a></li>' for s in m['sources'])+'</ul>'
+        related=[x for x in items if x['id']!=m['id'] and x['section']==m['section']][:3]
+        related_html='<h2>Related reading</h2><div class="wire">'+''.join(card(x,'../') for x in related)+'</div>' if related else ''
+        article=f'<article class="article"><div class="eyebrow">{esc(m["section"])} · {esc(m["type"])} · {date_label}</div><h1>{esc(m["title"])}</h1><p class="lede">{esc(m["lede"])}</p><p class="byline">{esc(m["author"])}</p>'+markdown((p/'article.md').read_text(encoding='utf-8'),assets)+sources+related_html+'</article>'
+        write(out/rel,layout(m['title'],m['description'],rel,article,preview,article_meta=m))
+    wire=read(store/'wire'/'curated.json')
+    # Only explicit reviewed link selection, never the raw feed archive.
+    if not preview:
+        actual=hashlib.sha256((store/'wire'/'curated.json').read_bytes()).hexdigest()
+        if release.get('wire_sha256')!=actual:wire={'items':[],'reading_room':[]}
+    lead=''
+    if items:
+        m=items[0];figures=''.join('<strong>'+esc(x['value'])+'</strong><small>'+esc(x['label'])+'</small><hr>' for x in m.get('highlights',[]))
+        lead=f'<section class="hero-intel"><div><div class="eyebrow">{esc(m["section"])} / {esc(m["type"])}</div><h2><a href="{href(m)}">{esc(m["title"])}</a></h2><p>{esc(m["description"])}</p><a class="source-link" href="{href(m)}">Read the analysis →</a></div>'+('<aside class="data">'+figures+'</aside>' if figures else '')+'</section>'
+    home=lead+'<h2 class="section-title">Industry Wire</h2><div class="wire">'+''.join(wire_card(x) for x in wire['items'])+'</div>'
+    if not wire['items']:home+='<p>No reviewed links in this edition.</p>'
+    for section in SECTIONS:
+        subset=[m for m in items if m['section']==section];heading=f'<h2 class="section-title"><a href="{section.lower()}/index.html">{section} →</a></h2>'
+        home+=heading+'<div class="wire">'+''.join(card(m) for m in subset[:3])+''.join(wire_card(x) for x in wire['reading_room'] if x['section']==section)+'</div>'
+        rel=section.lower()+'/index.html';content=f'<h1>{section}</h1><div class="wire">'+''.join(card(m,'../') for m in subset)+'</div>'
+        if not subset:content+='<p>No articles in this edition.</p>'
+        write(out/rel,layout(section,'AGDP Intelligence — '+section,rel,content,preview))
+    write(out/'index.html',layout('Intelligence','International jewellery industry, precious metals, gems, design and research.','index.html',home,preview,home=True))
+    listing=''.join(card(m,'../') for m in items)
+    write(out/'archive/index.html',layout('Archive','All articles in this edition.','archive/index.html','<h1>Archive</h1><div class="wire">'+listing+'</div>',preview))
+    search='<h1>Search</h1><label for="q">Search titles and descriptions</label><input id="q" type="search"><p id="count" aria-live="polite"></p><div id="results" class="wire">'+listing+'</div><script src="../assets/search.js" defer></script>'
+    write(out/'search/index.html',layout('Search','Search Intelligence articles.','search/index.html',search,preview))
+    write(out/'assets/search.js',"const q=document.getElementById('q'), cards=[...document.querySelectorAll('#results article')];function filter(){let n=0;for(const c of cards){c.hidden=!c.textContent.toLowerCase().includes(q.value.toLowerCase().trim());if(!c.hidden)n++;}document.getElementById('count').textContent=n+' results';}q.addEventListener('input',filter);filter();\n")
+    # Preview feed and sitemap intentionally contain no unpublished articles.
+    rss=ET.Element('rss',version='2.0');channel=ET.SubElement(rss,'channel')
+    for tag,value in [('title','AGDP Intelligence'),('link',DOMAIN+'/intelligence/'),('description','Jewellery industry and material research')]:ET.SubElement(channel,tag).text=value
+    urls=ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
+    if not preview:
+        for m in items:
+            url=DOMAIN+'/intelligence/'+href(m);node=ET.SubElement(channel,'item')
+            for tag,val in [('title',m['title']),('link',url),('guid',url),('description',m['description']),('pubDate',format_datetime(dt.datetime.fromisoformat(m['published_at'].replace('Z','+00:00'))))]:ET.SubElement(node,tag).text=val
+        for rel in ['index.html']+[s.lower()+'/index.html' for s in SECTIONS]+['archive/index.html']+[href(m) for m in items]:
+            ET.SubElement(ET.SubElement(urls,'url'),'loc').text=DOMAIN+'/intelligence/'+('' if rel=='index.html' else rel)
+    for name,node in [('feed.xml',rss),('sitemap.xml',urls)]:ET.ElementTree(node).write(out/name,encoding='utf-8',xml_declaration=True)
+    return {'mode':'preview' if preview else 'public','articles':len(items),'routes':[href(m) for m in items],'versions':versions}
+if __name__=='__main__':
+    ap=argparse.ArgumentParser();ap.add_argument('--repo',type=Path,default=Path('.'));ap.add_argument('--out',required=True,type=Path);ap.add_argument('--mode',choices=['preview','public'],required=True);args=ap.parse_args()
+    if args.out.resolve()==args.repo.resolve() or args.repo.resolve() in args.out.resolve().parents and args.out.resolve()==(args.repo/'intelligence').resolve():raise SystemExit('Use a separate output directory')
+    print(json.dumps(build(args.repo,args.out,args.mode=='preview'),indent=2))

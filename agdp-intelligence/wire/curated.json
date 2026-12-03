@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "title": "Silver Institute forecasts a sixth annual market deficit.",
+      "source": "Silver Institute",
+      "url": "https://silverinstitute.org/silver-market-set-for-sixth-consecutive-annual-deficit-in-2026/",
+      "section": "Markets",
+      "kind": "industry association outlook",
+      "date": "2026-11-12",
+      "context": "2026 estimate, not a final annual observation. The institute expects a 35-million-ounce shortfall."
+    }
+  ],
+  "reading_room": [
+    {
+      "title": "Gems & Gemology",
+      "source": "Gemological Institute of America",
+      "url": "https://www.gia.edu/gems-gemology",
+      "section": "Materials",
+      "kind": "scientific literature"
+    },
+    {
+      "title": "Mineral Commodity Summaries",
+      "source": "USGS",
+      "url": "https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries",
+      "section": "Industry",
+      "kind": "data source"
+    },
+    {
+      "title": "Art Jewelry Forum",
+      "source": "Art Jewelry Forum",
+      "url": "https://artjewelryforum.org/articles/",
+      "section": "Design",
+      "kind": "criticism and exhibition writing"
+    }
+  ]
+}

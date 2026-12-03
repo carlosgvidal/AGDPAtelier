@@ -15,8 +15,11 @@
         "source_readback": true,
         "arithmetic_checked": true,
         "publication": false,
-        "rendered_visual_review": false
-      }
+        "rendered_visual_review": false,
+        "generated_preview_pending": true
+      },
+      "fiche": "agdp-intelligence/content/AGDP-20261202-001/meta.json",
+      "body": "agdp-intelligence/content/AGDP-20261202-001/article.md"
     },
     "AGDP-20261202-002": {
       "state": "sufficient",

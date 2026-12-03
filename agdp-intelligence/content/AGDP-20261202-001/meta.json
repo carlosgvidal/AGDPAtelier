@@ -1,0 +1,39 @@
+{
+  "id": "AGDP-20261202-001",
+  "title": "Gold jewellery is losing volume while its value holds.",
+  "section": "Markets",
+  "type": "Analysis",
+  "language": "en",
+  "slug": "gold-jewellery-volume-value-q3-2026",
+  "status": "ready_for_review",
+  "author": "AGDP Intelligence",
+  "editorial_date": "2026-12-02",
+  "description": "Gold jewellery consumption fell by weight in Q3 2026, while its estimated dollar value increased.",
+  "lede": "Gold jewellery consumption fell by weight in the third quarter of 2026. Its estimated dollar value moved in the opposite direction.",
+  "tags": [
+    "gold",
+    "demand",
+    "jewellery"
+  ],
+  "sources": [
+    {
+      "name": "World Gold Council — Gold Demand Trends Q3 2026, Jewellery",
+      "url": "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/jewellery"
+    },
+    {
+      "name": "Silver Institute — November 2026 outlook",
+      "url": "https://silverinstitute.org/silver-market-set-for-sixth-consecutive-annual-deficit-in-2026/"
+    }
+  ],
+  "highlights": [
+    {
+      "value": "−17%",
+      "label": "Global gold jewellery consumption by weight, Q3 2026 year on year"
+    },
+    {
+      "value": "+2%",
+      "label": "Demand value in US dollars, same period. Source: World Gold Council."
+    }
+  ],
+  "assets": []
+}

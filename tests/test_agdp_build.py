@@ -1,0 +1,36 @@
+import sys,unittest,tempfile,json,shutil
+from pathlib import Path
+from xml.etree import ElementTree as ET
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+from agdp_build import build,markdown,href,fingerprint,read
+ROOT=Path(__file__).resolve().parents[1]
+class BuildTests(unittest.TestCase):
+ def test_preview(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   out=Path(tmp)/'site';r=build(ROOT,out,True)
+   self.assertGreaterEqual(r['articles'],1)
+   self.assertIn('noindex,nofollow',(out/'index.html').read_text())
+   self.assertIn('312.9',(out/'markets/gold-jewellery-volume-value-q3-2026.html').read_text())
+   self.assertEqual(len(ET.parse(out/'feed.xml').findall('./channel/item')),0)
+   self.assertTrue((out/'search/index.html').exists())
+   self.assertTrue((out/'research/index.html').exists())
+ def test_public_locked(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   with self.assertRaises(ValueError):build(ROOT,Path(tmp)/'site',False)
+ def test_escape(self):self.assertIn('&lt;script&gt;',markdown('<script>alert(1)</script>',{}))
+ def test_link(self):
+  with self.assertRaises(ValueError):markdown('[bad](javascript:alert)',{})
+ def test_asset(self):
+  with self.assertRaises(ValueError):markdown('![test](assets/a.png)',{})
+ def test_public_approval_and_revision(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   repo=Path(tmp)/'repo';shutil.copytree(ROOT/'agdp-intelligence',repo/'agdp-intelligence');shutil.copytree(ROOT/'intelligence/assets',repo/'intelligence/assets')
+   p=repo/'agdp-intelligence/content/AGDP-20261202-001';m=read(p/'meta.json')
+   import datetime
+   (repo/'agdp-intelligence/release.json').write_text(json.dumps({'enabled':True,'articles':{m['id']:{'sha256':fingerprint(p,m),'published_at':'2020-01-01T00:00:00Z'}}}))
+   out=Path(tmp)/'public';r=build(repo,out,False)
+   self.assertEqual(r['articles'],1);self.assertEqual(len(ET.parse(out/'feed.xml').findall('./channel/item')),1)
+   self.assertNotIn('Editorial preview',(out/'index.html').read_text())
+   (p/'article.md').write_text('changed')
+   with self.assertRaises(ValueError):build(repo,Path(tmp)/'changed',False)
+if __name__=='__main__':unittest.main()
