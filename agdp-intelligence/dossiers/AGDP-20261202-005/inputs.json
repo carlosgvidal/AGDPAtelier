@@ -1,0 +1,43 @@
+{
+  "source": "https://www.lse.co.uk/rns/GEM/auction-results-higher-quality-emeralds-t6o8jquukvq58yi.html",
+  "vintage": "2026-11-27",
+  "unit": "rough metric carats, nominal USD",
+  "rows": [
+    {
+      "period": "2026-05",
+      "carats_sold": 183385,
+      "carats_offered": 185135,
+      "usd_per_carat": 146.08,
+      "revenue_usd_m_reported": 26.8,
+      "lots_sold": 36,
+      "lots_offered": 37,
+      "bidders": 57
+    },
+    {
+      "period": "2026-11",
+      "carats_sold": 220059,
+      "carats_offered": 220059,
+      "usd_per_carat": 160.47,
+      "revenue_usd_m_reported": 35.3,
+      "lots_sold": 45,
+      "lots_offered": 45,
+      "bidders": 55
+    }
+  ],
+  "other": {
+    "sep2025_usd_per_carat": 160.78,
+    "sep2026_commercial_revenue_usd_m": 29.6
+  },
+  "formulas": "pct=(new/old-1)*100; implied_revenue=carats_sold*usd_per_carat/1e6",
+  "calculations": {
+    "carats_pct": 19.99836409739073,
+    "unit_value_pct": 9.850766703176328,
+    "reported_revenue_pct": 31.716417910447745,
+    "implied_revenue_m": [
+      26.7888808,
+      35.312867729999994
+    ],
+    "nov_vs_sep2025_unit_pct": -0.1928100510013686,
+    "annual_sum_m": 91.7
+  }
+}
