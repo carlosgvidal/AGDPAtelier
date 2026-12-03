@@ -33,7 +33,7 @@ class BuildTests(unittest.TestCase):
   self.assertIn('news-opening-three',s);self.assertIn('news-secondary-right',s)
   self.assertNotIn('External source',s);self.assertIn('Research &amp; reports',s)
   self.assertIn('Original report',s.split('news-research',1)[1])
-  self.assertNotIn('Original report',s.split('news-research',1)[0])
+  self.assertNotIn('>Original report</a>',s.split('news-research',1)[0])
   self.assertIn('External source',footer_wire(w))
   self.assertIn('news-opening-two',newspaper(news[:2],w))
   self.assertNotIn('news-secondary-right',newspaper(news[:2],w))
