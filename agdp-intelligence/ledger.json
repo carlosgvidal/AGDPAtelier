@@ -17,6 +17,21 @@
         "publication": false,
         "rendered_visual_review": false
       }
+    },
+    "AGDP-20261202-002": {
+      "state": "sufficient",
+      "title": "Chow Tai Fook: revenue growth and operating margin compression",
+      "section": "Industry",
+      "dossier": "agdp-intelligence/dossiers/AGDP-20261202-002.md",
+      "sources": [
+        "https://financialfilings.com/filings/chow-tai-fook-jewellery-group-limited-1/interim-quarterly-report/2026/77085501/",
+        "https://www.eeo.news/2026/1128/1615551.shtml"
+      ],
+      "checks": {
+        "arithmetic_checked": true,
+        "official_exchange_url_pending": true,
+        "publication": false
+      }
     }
   },
   "reports": {},
