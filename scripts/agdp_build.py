@@ -87,19 +87,44 @@ def layout(repo,title,description,rel,content,preview,home=False,article_meta=No
     header=shared_fragment(repo,'agdp-header.html',root,prefix,preview)
     footer=shared_fragment(repo,'agdp-footer.html',root,prefix,preview)
     if home:
-        intro=f'<section class="intel-intro"><div class="intel-inner configurator-head"><div class="configurator-title-block"><div class="configurator-eyebrow">Intelligence</div><h1 class="hero-title">The economy of<br>precious <em>matter.</em></h1></div><p>Research and reporting on jewellery, materials, markets and design.</p></div></section><div class="color-strip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>'
+        intro=f'<section class="intel-newspaper-head intel-inner"><div><div class="eyebrow">A GROSS DOMESTIC PRODUCT.</div><h1>Intelligence<span>.</span></h1></div><p>The economy of precious matter.<br><span>Jewellery, markets, materials &amp; design.</span></p></section><div class="color-strip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>'
     else:
         intro=f'<div class="intel-compact intel-inner"><a href="{prefix}index.html">Intelligence.</a><span>The economy of precious matter.</span></div>'
     subnav=f'<div class="intel-subnav"><nav class="intel-inner" aria-label="Intelligence topics">{nav}</nav></div>'
     note='<p class="preview-label intel-inner">Editorial preview — not published.</p>' if preview else ''
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(title)} | A GROSS DOMESTIC PRODUCT.</title><meta name="description" content="{esc(description)}"><meta name="robots" content="{robots}"><link rel="canonical" href="{esc(canonical)}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{esc(canonical)}"><link rel="alternate" type="application/rss+xml" title="AGDP Intelligence" href="{prefix}feed.xml"><link rel="stylesheet" href="{root}agdp-site.css"><link rel="stylesheet" href="{prefix}assets/intelligence.css">{jsonld}</head><body class="intel-page">{header}{intro}{subnav}{note}<main class="intel-main intel-inner">{content}<div class="intel-disclosure"><p>{DISCLOSURE}</p><a href="{prefix}feed.xml">RSS</a></div></main>{footer}</body></html>'''
 
-def card(m,prefix=''):
-    return f'<article><div class="eyebrow">{esc(m["section"])} · {esc(m["type"])} · {display_day(m["editorial_date"])}</div><h3><a href="{prefix}{href(m)}">{esc(m["title"])}</a></h3><p>{esc(m["description"])}</p></article>'
-def wire_card(x):
+def card(m,prefix='',feature=False):
+    visual=''
+    if feature and m.get('highlights'):
+        visual='<div class="news-figures" aria-label="Key figures">'+''.join('<div><strong>'+esc(x['value'])+'</strong><small>'+esc(x['label'])+'</small></div>' for x in m['highlights'])+'</div>'
+    return f'<article class="news-card"><div class="eyebrow">{esc(m["section"])} · {esc(m["type"])}</div>{visual}<h3><a href="{prefix}{href(m)}">{esc(m["title"])}</a></h3><p>{esc(m["description"])}</p><div class="news-meta">{display_day(m["editorial_date"])} · AGDP Intelligence</div></article>'
+def wire_card(x,compact=False):
     if x['section'] not in SECTIONS:raise ValueError('Unknown wire section')
     d=' · '+display_day(x['date']) if x.get('date') else ''
-    return f'<article><div class="eyebrow">{esc(x["section"])} · {esc(x["kind"])}{d}</div><h3><a href="{http(x["url"])}">{esc(x["title"])}</a></h3><p>{esc(x["source"])}{": "+esc(x["context"]) if x.get("context") else ""}</p></article>'
+    return f'<article class="news-card external"><div class="eyebrow">{esc(x["section"])} · {esc(x["kind"])}</div><h3><a href="{http(x["url"])}">{esc(x["title"])} <span class="external-arrow" aria-label="External source">↗</span></a></h3>'+('' if compact or not x.get('context') else '<p>'+esc(x['context'])+'</p>')+f'<div class="news-meta">{esc(x["source"])}{d}</div></article>'
+def ribbon(items):
+    if not items:return ''
+    return '<section class="news-ribbon" aria-label="Latest news"><div class="ribbon-label">Latest<br><span>From the wire</span></div><div class="ribbon-items">'+''.join(wire_card(x,True) for x in items[:4])+'</div></section>'
+def section_head(title,description='',link=None):
+    return '<div class="news-section-head"><h2>'+esc(title)+'</h2>'+('<p>'+esc(description)+'</p>' if description else '')+('<a href="'+esc(link)+'">View all →</a>' if link else '')+'</div>'
+def newspaper(items,wire):
+    external=sorted(wire['items'],key=lambda x:x.get('date',''),reverse=True)
+    current=external[:4];remaining=external[4:]
+    lead=items[0] if items else None;secondary=items[1:3]
+    top=ribbon(current)
+    if lead:
+        top+=section_head('The edition','Original reporting & analysis')
+        top+='<section class="news-opening"><div class="news-secondary">'+''.join(card(m,feature=True) for m in secondary)+'</div><div class="news-lead">'+card(lead,feature=True)+'</div><aside class="news-rail"><h2>Industry Wire</h2><p class="news-rail-note">Reporting and documents from other sources.</p>'+''.join(wire_card(x,True) for x in remaining[:5])+'</aside></section>'
+    rest=items[3:]
+    if rest:top+=section_head('More news','', 'archive/index.html')+'<div class="news-grid">'+''.join(card(m) for m in rest[:8])+'</div>'
+    for section in SECTIONS:
+        stories=[m for m in rest if m['section']==section]
+        links=[x for x in remaining[5:] if x['section']==section]
+        if stories or links:top+=section_head(section,'',section.lower()+'/index.html')+'<div class="news-grid">'+''.join(card(m) for m in stories[:4])+''.join(wire_card(x) for x in links[:4])+'</div>'
+    if wire['reading_room']:
+        top+='<section class="news-research">'+section_head('Research & reference','Primary data, scientific literature and criticism','research/index.html')+'<div class="news-grid">'+''.join(wire_card(x) for x in wire['reading_room'])+'</div></section>'
+    return top
 def validate(m):
     for k in ('id','title','section','type','language','slug','status','author','editorial_date','description','lede','sources'):
         if not m.get(k):raise ValueError('Missing field '+k)
@@ -150,17 +175,16 @@ def build(repo,out,preview):
     if not preview:
         actual=hashlib.sha256((store/'wire'/'curated.json').read_bytes()).hexdigest()
         if release.get('wire_sha256')!=actual:wire={'items':[],'reading_room':[]}
-    lead=''
-    if items:
-        m=items[0];figures=''.join('<strong>'+esc(x['value'])+'</strong><small>'+esc(x['label'])+'</small><hr>' for x in m.get('highlights',[]))
-        lead=f'<section class="hero-intel"><div><div class="eyebrow">{esc(m["section"])} / {esc(m["type"])}</div><h2><a href="{href(m)}">{esc(m["title"])}</a></h2><p>{esc(m["description"])}</p><a class="source-link" href="{href(m)}">Read the analysis →</a></div>'+('<aside class="data">'+figures+'</aside>' if figures else '')+'</section>'
-    home=lead+'<h2 class="section-title">Industry Wire</h2><div class="wire">'+''.join(wire_card(x) for x in wire['items'])+'</div>'
-    if not wire['items']:home+='<p>No reviewed links in this edition.</p>'
+    home=newspaper(items,wire)
     for section in SECTIONS:
-        subset=[m for m in items if m['section']==section];heading=f'<h2 class="section-title"><a href="{section.lower()}/index.html">{section} →</a></h2>'
-        home+=heading+'<div class="wire">'+''.join(card(m) for m in subset[:3])+''.join(wire_card(x) for x in wire['reading_room'] if x['section']==section)+'</div>'
-        rel=section.lower()+'/index.html';content=f'<h1>{section}</h1><div class="wire">'+''.join(card(m,'../') for m in subset)+'</div>'
-        if not subset:content+='<p>No articles in this edition.</p>'
+        subset=[m for m in items if m['section']==section]
+        links=[x for x in wire['items'] if x['section']==section]
+        references=[x for x in wire['reading_room'] if x['section']==section or section=='Research']
+        rel=section.lower()+'/index.html';content=f'<h1 class="news-category-title">{section}</h1>'
+        if subset:content+='<div class="news-grid">'+''.join(card(m,'../',True) for m in subset)+'</div>'
+        if links:content+=section_head('Industry Wire','External coverage and source documents')+'<div class="news-grid">'+''.join(wire_card(x) for x in links)+'</div>'
+        if references:content+=section_head('Reference','')+'<div class="news-grid">'+''.join(wire_card(x) for x in references)+'</div>'
+        if not (subset or links or references):content+='<p>No articles in this edition.</p>'
         write(out/rel,layout(repo,section,'AGDP Intelligence — '+section,rel,content,preview))
     write(out/'index.html',layout(repo,'Intelligence','International jewellery industry, precious metals, gems, design and research.','index.html',home,preview,home=True))
     listing=''.join(card(m,'../') for m in items)

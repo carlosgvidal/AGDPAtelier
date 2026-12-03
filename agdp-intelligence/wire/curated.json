@@ -2,6 +2,53 @@
   "schema_version": 1,
   "items": [
     {
+      "title": "Kering sets a target to double jewellery sales by 2030",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/business/retail-consumer/kering-aims-double-jewellery-business-by-2030-2026-12-02/",
+      "section": "Industry",
+      "kind": "industry news",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Signet reports lower third-quarter sales as bridal demand softens",
+      "source": "Rapaport",
+      "url": "https://rapaport.com/news/signet-sales-slip-as-bridal-demand-softens/",
+      "section": "Industry",
+      "kind": "industry news",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "TimeForArt brings unique watches to the auction market",
+      "source": "Hodinkee",
+      "url": "https://www.hodinkee.com/articles/timeforart",
+      "section": "Design",
+      "kind": "auctions",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Tanzanite, zircon and turquoise: three December gemstones",
+      "source": "International Institute of Gemology",
+      "url": "https://iigindia.com/three-gemstones-three-distinctive-stories-decembers-birthstones/",
+      "section": "Materials",
+      "kind": "gemology",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Signet's quarterly financial statement",
+      "source": "SEC / Signet",
+      "url": "https://www.sec.gov/Archives/edgar/data/832988/000083298826000291/sig-20261031.htm",
+      "section": "Industry",
+      "kind": "issuer filing",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Behind the judging of the AGTA Spectrum and Cutting Edge awards",
+      "source": "Roskin Gem News Report",
+      "url": "https://roskingemnewsreport.com/behind-the-scenes/",
+      "section": "Design",
+      "kind": "design and craft"
+    },
+    {
       "title": "Chow Tai Fook interim accounts for the six months to September",
       "source": "Chow Tai Fook / HKEX",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400276.pdf",
@@ -17,7 +64,7 @@
       "section": "Markets",
       "kind": "industry association outlook",
       "date": "2026-11-12",
-      "context": "2026 estimate, not a final annual observation. The institute expects a 35-million-ounce shortfall."
+      "context": "The institute projects a 35-million-ounce supply shortfall in 2026."
     }
   ],
   "reading_room": [
