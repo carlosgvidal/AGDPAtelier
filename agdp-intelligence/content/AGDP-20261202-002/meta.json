@@ -1,0 +1,40 @@
+{
+  "id": "AGDP-20261202-002",
+  "title": "Chow Tai Fook sells more, but earns less from operations.",
+  "section": "Industry",
+  "type": "Analysis",
+  "language": "en",
+  "slug": "chow-tai-fook-interim-operating-margin-2026",
+  "status": "ready_for_review",
+  "author": "AGDP Intelligence",
+  "editorial_date": "2026-12-02",
+  "description": "The Hong Kong jewellery group's interim results separate revenue growth from operating profitability and gold-loan revaluation.",
+  "lede": "Revenue grew 13.5% in the six months to September 2026, while operating profit fell 18.2%. Shareholder profit tells a different story.",
+  "sources": [
+    {
+      "name": "Chow Tai Fook, interim results announcement, HKEX, 24 November 2026",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400276.pdf"
+    },
+    {
+      "name": "Interim report mirror, financial statements and note 3",
+      "url": "https://financialfilings.com/filings/chow-tai-fook-jewellery-group-limited-1/interim-quarterly-report/2026/77085501/"
+    }
+  ],
+  "tags": [
+    "gold",
+    "retail",
+    "Hong Kong",
+    "earnings"
+  ],
+  "highlights": [
+    {
+      "value": "+13.5%",
+      "label": "Revenue, year on year"
+    },
+    {
+      "value": "−18.2%",
+      "label": "Issuer-defined operating profit, year on year"
+    }
+  ],
+  "assets": []
+}

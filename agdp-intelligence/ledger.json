@@ -16,25 +16,31 @@
         "arithmetic_checked": true,
         "publication": false,
         "rendered_visual_review": false,
-        "generated_preview_pending": true
+        "generated_preview_pending": false,
+        "preview_run": 47036073199
       },
       "fiche": "agdp-intelligence/content/AGDP-20261202-001/meta.json",
       "body": "agdp-intelligence/content/AGDP-20261202-001/article.md"
     },
     "AGDP-20261202-002": {
-      "state": "sufficient",
-      "title": "Chow Tai Fook: revenue growth and operating margin compression",
+      "state": "ready_for_review",
+      "title": "Chow Tai Fook sells more, but earns less from operations.",
       "section": "Industry",
       "dossier": "agdp-intelligence/dossiers/AGDP-20261202-002.md",
       "sources": [
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400276.pdf",
         "https://financialfilings.com/filings/chow-tai-fook-jewellery-group-limited-1/interim-quarterly-report/2026/77085501/",
         "https://www.eeo.news/2026/1128/1615551.shtml"
       ],
       "checks": {
         "arithmetic_checked": true,
-        "official_exchange_url_pending": true,
-        "publication": false
-      }
+        "official_exchange_url_pending": false,
+        "publication": false,
+        "generated_preview_pending": true,
+        "rendered_visual_review": false
+      },
+      "fiche": "agdp-intelligence/content/AGDP-20261202-002/meta.json",
+      "body": "agdp-intelligence/content/AGDP-20261202-002/article.md"
     }
   },
   "reports": {},

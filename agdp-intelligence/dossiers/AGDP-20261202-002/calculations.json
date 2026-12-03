@@ -1,0 +1,52 @@
+{
+  "source": "https://financialfilings.com/filings/chow-tai-fook-jewellery-group-limited-1/interim-quarterly-report/2026/77085501/",
+  "official": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400276.pdf",
+  "inputs": {
+    "revenue": [
+      38986.1,
+      44263.1
+    ],
+    "operating": [
+      6823,
+      5579
+    ],
+    "profit": [
+      2534,
+      5034
+    ],
+    "gross_margin": [
+      30.5,
+      25.6
+    ],
+    "fixed": [
+      11392.4,
+      12083
+    ],
+    "weight": [
+      25112.2,
+      29812.2
+    ],
+    "product_total": [
+      38495.7,
+      43750
+    ]
+  },
+  "method": "100*(current/prior-1); margin=100*operating/revenue; fixed_share=100*fixed/product_total",
+  "results": {
+    "revenue": 13.535593455103223,
+    "operating": -18.232449069324343,
+    "profit": 98.65824782951856,
+    "gross_margin_pp": -4.899999999999999,
+    "operating_margin": [
+      17.50110936974973,
+      12.604178198092768
+    ],
+    "fixed": 6.061936027527137,
+    "weight": 18.71600258041908,
+    "fixed_share": [
+      29.593954649480334,
+      27.618285714285715
+    ]
+  },
+  "diagnostics": "Two periods only; rounded profit inputs; no inference or model."
+}
