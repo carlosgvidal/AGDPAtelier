@@ -20,6 +20,7 @@ jobs:
       - name: Build exact reviewed snapshot
         run: |
           python3 -m unittest discover -s tests -p test_agdp_build.py
+          mkdir -p /tmp/agdp-review
           python3 scripts/agdp_build.py --mode preview --out /tmp/agdp-review/intelligence > /tmp/agdp-review/build.json
           cat /tmp/agdp-review/build.json
           python3 - <<'PY'
