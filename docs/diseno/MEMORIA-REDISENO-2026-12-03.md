@@ -232,3 +232,7 @@ La próxima versión debe permitir que quien llegue comprenda qué es AGDP, qué
 ### Edición de la apertura — 3 de diciembre de 2026
 
 Por aprobación de Dirección, se elimina la etiqueta «Atelier» situada antes del titular principal. Se mantiene «Jewelry, structurally conceived. Never repeated.» y se incorpora «Explore forms that do not yet exist.» seguido de «Generate a piece through our design system and have it made to order in polished sterling silver.» Los accesos pasan a llamarse «Generate a piece» y «Discuss a commission», conservando sus destinos funcionales. Esta intervención corresponde únicamente a la apertura de la página de revisión; el resto de los textos y la arquitectura permanecen intactos. La comprobación visual de la nueva edición queda pendiente.
+
+### Acceso único a Atelier — 3 de diciembre de 2026
+
+Dirección recuerda que generación y encargos pertenecen a una misma sección. Se sustituyen los dos enlaces de la apertura («Generate a piece» y «Discuss a commission») por un único acceso «Enter Atelier», que conduce al módulo de diálogo de la revisión (ancla #dialogue), donde se conservan las rutas a la generación y al encargo. Esta solución de navegación no implica aún la fusión funcional de las páginas existentes; el motor y el sitio oficial permanecen intactos.
