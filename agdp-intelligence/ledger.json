@@ -418,6 +418,24 @@
       "body": "agdp-intelligence/content/AGDP-20261203-002/article.md",
       "latest_sha": "a689c6988c04bbb4e9f5c6a49296e2773510d2dd",
       "pending_reason": null
+    },
+    "AGDP-20261203-003": {
+      "state": "sufficient",
+      "title": "Botswana Star: manufacturing before the auction",
+      "section": "Materials",
+      "dossier": "agdp-intelligence/dossiers/AGDP-20261203-003.md",
+      "sources": [
+        "https://press.christies.com/christies-unveils-a-star-in-the-making-the-botswana-star/?lang=eng",
+        "https://www.debswana.com/our-history/",
+        "https://dailynews.gov.bw/news-detail/62748",
+        "https://rapaport.com/news/1098ct-rough-to-undergo-transformation-for-christies-sale/",
+        "https://lucaradiamond.com/newsroom/news-releases/lucara-announces-year-end-2024-results-new-annual-122915/"
+      ],
+      "checks": {
+        "source_readback": true,
+        "arithmetic_checked": true,
+        "publication": false
+      }
     }
   },
   "reports": {
