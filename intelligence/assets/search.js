@@ -1,0 +1,1 @@
+const q=document.getElementById('q'), cards=[...document.querySelectorAll('#results article')];function filter(){let n=0;for(const c of cards){c.hidden=!c.textContent.toLowerCase().includes(q.value.toLowerCase().trim());if(!c.hidden)n++;}document.getElementById('count').textContent=n+' results';}q.addEventListener('input',filter);filter();

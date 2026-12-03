@@ -1,0 +1,50 @@
+name: AGDP Intelligence — collect links
+on:
+  workflow_dispatch:
+  push:
+    branches: [intelligence-editorial]
+    paths:
+      - 'scripts/agdp_collect.py'
+      - 'tests/test_agdp_collect.py'
+      - 'agdp-intelligence/sources.json'
+      - '.github/workflows/agdp-intelligence.yml'
+  schedule:
+    - cron: '5 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: agdp-intelligence-collector
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: intelligence-editorial
+          fetch-depth: 0
+      - name: Test collector
+        run: python3 -m unittest discover -s tests -p test_agdp_collect.py
+      - name: Collect on editorial branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          rc=0
+          python3 scripts/agdp_collect.py agdp-intelligence/sources.json agdp-intelligence/wire || rc=$?
+          test -f agdp-intelligence/wire/status.json
+          test "$rc" -eq 0 -o "$rc" -eq 2
+          git config user.name 'AGDP Intelligence collector'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add agdp-intelligence/wire
+          if ! git diff --cached --quiet; then
+            git commit -m 'AGDP: collect source links and health'
+            for attempt in 1 2 3 4; do
+              git fetch origin intelligence-editorial
+              git rebase FETCH_HEAD
+              if git push origin HEAD:refs/heads/intelligence-editorial; then break; fi
+              test "$attempt" -lt 4 || exit 1
+              sleep 3
+            done
+          fi
+          exit "$rc"

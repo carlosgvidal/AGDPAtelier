@@ -1,0 +1,179 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Design | A GROSS DOMESTIC PRODUCT.</title><meta name="description" content="AGDP Intelligence — Design"><meta name="robots" content="noindex,nofollow"><link rel="canonical" href="https://www.agrossdomesticproduct.com/intelligence/design/index.html"><meta property="og:title" content="Design"><meta property="og:description" content="AGDP Intelligence — Design"><meta property="og:url" content="https://www.agrossdomesticproduct.com/intelligence/design/index.html"><link rel="alternate" type="application/rss+xml" title="AGDP Intelligence" href="../feed.xml"><link rel="stylesheet" href="../../agdp-site.css"><link rel="stylesheet" href="../assets/intelligence.css"></head><body class="intel-page"><!-- ============ AGDP SITE HEADER ============ -->
+<header class="site-header">
+  <nav class="site-nav" aria-label="Primary">
+    <div class="brand-item">
+      <a href="https://www.agrossdomesticproduct.com/index.html#top" class="brand" title="A GROSS DOMESTIC PRODUCT. — Home" aria-label="A Gross Domestic Product — Home">
+        <img src="../../AGDPLogo.png" alt="A Gross Domestic Product"/>
+      </a>
+    </div>
+
+    <button
+      class="nav-toggle"
+      id="navToggle"
+      type="button"
+      aria-label="Toggle menu"
+      aria-controls="navLinks"
+      aria-expanded="false"
+    >
+      ☰
+    </button>
+
+    <div class="nav-links" id="navLinks">
+      <div class="nav-item">
+        <a href="https://www.agrossdomesticproduct.com/index.html#configurator" title="Enter the A GROSS DOMESTIC PRODUCT. Atelier">Atelier</a>
+      </div>
+
+      <div class="nav-item">
+        <a href="https://www.agrossdomesticproduct.com/singular-works.html" title="View singular works by A GROSS DOMESTIC PRODUCT.">Singular Works</a>
+      </div>
+
+      <div class="nav-item">
+        <a href="https://www.agrossdomesticproduct.com/manifesto.html" title="Read the A GROSS DOMESTIC PRODUCT. manifesto">Manifesto</a>
+      </div>
+
+      <div class="nav-item">
+        <a href="../index.html" aria-current="true" title="AGDP Intelligence — jewellery industry and research">Intelligence</a>
+      </div>
+
+      <div class="nav-item">
+        <a class="nav-cta" href="https://www.agrossdomesticproduct.com/commissions.html" title="Request a commission from A GROSS DOMESTIC PRODUCT.">Commissions</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<script>
+(() => {
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+
+  if (!navToggle || !navLinks) return;
+
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  document.querySelectorAll('[data-dropdown]').forEach((button) => {
+    button.addEventListener('click', () => {
+      if (window.innerWidth > 860) return;
+
+      const item = button.closest('.nav-item');
+      const isOpen = item.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(isOpen));
+    });
+  });
+
+  navLinks.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth > 860) return;
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();
+</script>
+<div class="intel-compact intel-inner"><a href="../index.html">Intelligence.</a><span>The economy of precious matter.</span></div><div class="intel-subnav"><nav class="intel-inner" aria-label="Intelligence topics"><a href="../markets/index.html">Markets</a><a href="../industry/index.html">Industry</a><a href="../materials/index.html">Materials</a><a href="../design/index.html" aria-current="true">Design</a><a href="../research/index.html">Research</a><a href="../archive/index.html">Archive</a><a href="../search/index.html">Search</a></nav></div><p class="preview-label intel-inner">Editorial preview — not published.</p><main class="intel-main intel-inner"><h1>Design</h1><div class="wire"></div><p>No articles in this edition.</p><div class="intel-disclosure"><p>Intelligence is an editorial initiative of a contemporary jewellery practice. Reporting and analysis are distinct from its commercial work.</p><a href="../feed.xml">RSS</a></div></main><!-- ============ AGDP SITE FOOTER ============ -->
+<style>
+/* AGDP footer: stable wide-screen and tablet layout */
+.site-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3.75rem);
+  padding: clamp(2.75rem, 5vw, 5rem) clamp(1.5rem, 4vw, 4rem);
+}
+
+.site-footer .footer-meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: clamp(2rem, 6vw, 6rem);
+  width: 100%;
+}
+
+.site-footer .brand-line {
+  flex: 0 1 auto;
+  max-width: 28rem;
+}
+
+.site-footer .legal-line {
+  flex: 0 0 auto;
+  min-width: max-content;
+  text-align: right;
+  line-height: 1.55;
+}
+
+.site-footer .footer-links {
+  display: grid;
+  grid-template-columns: repeat(7, max-content);
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem 2rem;
+  width: 100%;
+}
+
+.site-footer .footer-links a {
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .site-footer .footer-links {
+    grid-template-columns: repeat(3, max-content);
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 720px) {
+  .site-footer {
+    gap: 2.5rem;
+  }
+
+  .site-footer .footer-meta {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .site-footer .legal-line {
+    min-width: 0;
+    text-align: left;
+  }
+
+  .site-footer .footer-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: stretch;
+    gap: 1.25rem 1.5rem;
+  }
+
+  .site-footer .footer-links a {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 430px) {
+  .site-footer .footer-links {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<footer class="site-footer">
+  <div class="footer-meta">
+    <div class="brand-line">A GROSS DOMESTIC PRODUCT.®</div>
+    <div class="legal-line">
+      Structural Objects in Sterling Silver<br/>
+      © 2026. All rights reserved.
+    </div>
+  </div>
+
+  <nav class="footer-links" aria-label="Footer">
+    <a href="https://www.agrossdomesticproduct.com/index.html#configurator" title="Enter the A GROSS DOMESTIC PRODUCT. Atelier">Atelier</a>
+    <a href="https://www.agrossdomesticproduct.com/singular-works.html" title="View singular works by A GROSS DOMESTIC PRODUCT.">Singular Works</a>
+    <a href="https://www.agrossdomesticproduct.com/manifesto.html" title="Read the A GROSS DOMESTIC PRODUCT. manifesto">Manifesto</a>
+    <a href="https://www.agrossdomesticproduct.com/commissions.html" title="Request a commission from A GROSS DOMESTIC PRODUCT.">Commissions</a>
+    <a href="../index.html" title="AGDP Intelligence">Intelligence</a>
+    <a href="https://www.agrossdomesticproduct.com/terms-and-conditions.html" title="Read the terms and conditions">Terms &amp; Conditions</a>
+    <a href="https://www.agrossdomesticproduct.com/privacy-policy.html" title="Read the privacy policy">Privacy Policy</a>
+  </nav>
+</footer>
+</body></html>
