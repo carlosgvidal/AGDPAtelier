@@ -1,7 +1,7 @@
 {
-  "collected_at": "2026-12-03T09:16:39+00:00",
-  "new": 8,
-  "total": 470,
+  "collected_at": "2026-12-03T11:15:45+00:00",
+  "new": 4,
+  "total": 474,
   "sources": [
     {
       "id": "J01",
@@ -71,7 +71,7 @@
     {
       "id": "G03",
       "state": "error",
-      "error": "<urlopen error [Errno 111] Connection refused>"
+      "error": "HTTP Error 404: Not Found"
     },
     {
       "id": "G04",
@@ -176,7 +176,7 @@
       "id": "OP012",
       "state": "ok",
       "feed": "https://www.highsnobiety.com/feeds/rss",
-      "items": 10
+      "items": 8
     },
     {
       "id": "OP013",
