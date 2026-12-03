@@ -1,0 +1,53 @@
+name: AGDP Intelligence — prepare site review
+on:
+  push:
+    branches: [intelligence-editorial]
+    paths: ['.github/workflows/agdp-prepare-review.yml']
+permissions:
+  contents: write
+concurrency:
+  group: agdp-review-export
+  cancel-in-progress: false
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 919a74379f4334c7171cd6a3fad6e4763dba5613
+          fetch-depth: 0
+      - name: Build exact reviewed snapshot
+        run: |
+          python3 -m unittest discover -s tests -p test_agdp_build.py
+          python3 scripts/agdp_build.py --mode preview --out /tmp/agdp-review/intelligence > /tmp/agdp-review/build.json
+          cat /tmp/agdp-review/build.json
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          p=Path('/tmp/agdp-review')
+          data=json.loads((p/'build.json').read_text())
+          assert set(data['versions']) == {'AGDP-20261202-001','AGDP-20261202-002'}
+          assert data['articles']==2
+          for f in (p/'intelligence').rglob('*.html'):
+              assert 'noindex,nofollow' in f.read_text()
+              assert 'AGDPLogo.png' in f.read_text()
+          PY
+      - name: Save generated review tree to editorial branch only
+        run: |
+          git fetch origin intelligence-editorial
+          git checkout -B intelligence-editorial FETCH_HEAD
+          mkdir -p agdp-intelligence/site-review
+          cp -r /tmp/agdp-review/intelligence agdp-intelligence/site-review/
+          cp /tmp/agdp-review/build.json agdp-intelligence/site-review/
+          git config user.name 'AGDP Intelligence builder'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add agdp-intelligence/site-review
+          git commit -m 'AGDP: exact review edition for integration'
+          for attempt in 1 2 3 4; do
+            git fetch origin intelligence-editorial
+            git rebase FETCH_HEAD
+            if git push origin HEAD:refs/heads/intelligence-editorial; then break; fi
+            test "$attempt" -lt 4 || exit 1
+            sleep 2
+          done
