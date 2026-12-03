@@ -1,0 +1,12 @@
+{
+  "mode": "preview",
+  "articles": 2,
+  "routes": [
+    "industry/chow-tai-fook-interim-operating-margin-2026.html",
+    "markets/gold-jewellery-volume-value-q3-2026.html"
+  ],
+  "versions": {
+    "AGDP-20261202-001": "0f16802bb6b4ebb9007332e050d0e441927859103850b0267813aa1f91f4aa96",
+    "AGDP-20261202-002": "1146dca19246540662dd04a7de5d3ab66868b323e2ab9e5a79aaa3098faa4e36"
+  }
+}
