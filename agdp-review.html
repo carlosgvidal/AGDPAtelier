@@ -8,21 +8,26 @@
 @media(max-width:600px){.masthead{padding:24px 18px 0}.wordmark{font-size:clamp(19px,5.1vw,34px)}.nav{margin-top:20px;padding:15px 0;gap:17px}.nav a{font-size:10px;letter-spacing:.04em}.hero{display:flex;flex-direction:column}.hero-copy{padding:42px 22px 35px;gap:21px}.hero h1{font-size:clamp(47px,11.5vw,65px)}.hero-image{min-height:0;aspect-ratio:5/4;order:0}.hero-actions{gap:25px}.atelier-facts{grid-template-columns:1fr;gap:0;padding-block:10px}.atelier-facts p{padding:10px 0}.atelier-facts p+p{border-left:0;border-top:1px solid var(--line);padding-left:0}.section-head h2{font-size:38px}.section-head .action{font-size:10px}.section-head{align-items:center}.editorial-grid{grid-template-columns:1fr}.editorial-grid .editorial-card{padding:26px 0!important;border-left:0;border-bottom:1px solid var(--line)}.editorial-grid .editorial-card:last-child{border-bottom:0}.editorial-card h3{font-size:34px}.report-list .editorial-card{padding:18px 12px}.report-list .editorial-card h3{font-size:23px}.report-feature{min-height:280px;padding:26px}.report-feature h3{font-size:40px}.works-grid{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr;gap:26px}.about-name h2{font-size:49px}.foot-row{align-items:start;flex-direction:column}.foot-row nav{gap:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.work img{transition:none}}
 
-/* Design review — lighter opening, original identity, photographic framing. */
-.masthead{background:var(--paper);color:var(--ink);padding:20px 24px 0}
-.wordmark{display:flex;justify-content:center;align-items:center;width:fit-content;margin:0 auto;line-height:1}
-.wordmark img{width:164px;height:164px;object-fit:contain}
-.nav{border-top:1px solid var(--line);margin-top:20px;padding:17px 0}
-.hero{grid-template-columns:39% 61%;min-height:450px}
+/* Design review — compact identity, mineral opening, original photography. */
+.masthead{background:var(--paper);color:var(--ink);padding:18px clamp(22px,4.2vw,76px) 0}
+.wordmark{display:block;position:relative;width:196px;height:150px;overflow:hidden;margin:0 auto;line-height:1}
+.wordmark img{position:absolute;width:368px;height:368px;max-width:none;left:50%;top:50%;transform:translate(-51.5%,-49.5%);object-fit:contain}
+.nav{border-top:1px solid var(--line);margin-top:16px;padding:15px 0}
+.hero{grid-template-columns:39% 61%;min-height:450px;background:var(--mineral);color:var(--ink)}
 .hero-copy{padding:clamp(28px,4.5vw,72px) clamp(24px,4vw,62px);gap:23px}
 .hero h1{font-size:clamp(40px,4.8vw,77px)}
-.hero-image{min-height:450px}
-.hero-image img{object-position:100% 48%;transform:scale(1.16);transform-origin:100% 40%}
+.hero .kicker{color:var(--mute)}
+.hero p{color:#343331}
+.hero-actions .action:nth-child(2){color:#4f4c48}
+.hero-image{min-height:450px;background:#c7c6c3}
+.hero-image img{object-position:100% 40%;transform:scale(1.10);transform-origin:100% 40%}
 .works-grid{align-items:start}
-.work img{aspect-ratio:4/3;object-fit:contain;object-position:50% 50%;background:#e3e1dd;transition:none}
+.work{min-width:0}
+.work img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;object-position:50% 50%;background:var(--paper);padding:clamp(6px,1vw,14px);transition:none}
 .work:hover img{transform:none}
-@media(max-width:860px){.hero{grid-template-columns:42% 58%;min-height:390px}.hero-copy{padding:35px 25px}.hero h1{font-size:clamp(36px,5.7vw,60px)}.hero-image{min-height:390px}}
-@media(max-width:600px){.masthead{padding:14px 18px 0}.wordmark img{width:122px;height:122px}.nav{margin-top:14px;padding:14px 0;gap:17px}.hero{display:flex;flex-direction:column;min-height:0}.hero-copy{padding:32px 22px 28px;gap:18px}.hero h1{font-size:clamp(42px,10.5vw,60px)}.hero-image{min-height:0;aspect-ratio:4/3}.hero-image img{transform:scale(1.07);object-position:100% 45%}.work img{aspect-ratio:4/3}}
+.work-label{min-height:48px}
+@media(max-width:860px){.hero{grid-template-columns:42% 58%;min-height:390px}.hero-copy{padding:35px 25px}.hero h1{font-size:clamp(36px,5.7vw,60px)}.hero-image{min-height:390px}.hero-image img{transform:none}}
+@media(max-width:600px){.masthead{padding:12px 18px 0}.wordmark{width:156px;height:120px}.wordmark img{width:292px;height:292px}.nav{margin-top:12px;padding:13px 0;gap:17px}.hero{display:flex;flex-direction:column;min-height:0}.hero-copy{padding:30px 22px 26px;gap:18px}.hero h1{font-size:clamp(42px,10.5vw,60px)}.hero-image{min-height:0;aspect-ratio:4/3}.hero-image img{transform:none;object-position:100% 40%}.work img{aspect-ratio:4/3;padding:6px}}
 </style></head><body>
 <a class="skip" href="#atelier">Skip to content</a>
 <header class="masthead" id="top"><a class="wordmark" href="#top" aria-label="A GROSS DOMESTIC PRODUCT."><img src="AGDPLogo.png" alt="A GROSS DOMESTIC PRODUCT." width="164" height="164"></a><nav class="nav" aria-label="Primary"><a href="#atelier">Atelier</a><a href="#intelligence">Intelligence</a><a href="#singular-works">Singular Works</a><a href="#about">About</a></nav></header>
