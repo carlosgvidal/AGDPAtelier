@@ -393,8 +393,8 @@
       "pending_reason": null
     },
     "AGDP-20261203-002": {
-      "state": "sufficient",
-      "title": "Q3 Sector Outlook research: gold fabrication and inventory adjustment",
+      "state": "ready_for_review",
+      "title": "Q3 Sector Outlook: gold workshops add less to inventory",
       "section": "Research",
       "dossier": "agdp-intelligence/dossiers/AGDP-20261203-002.md",
       "sources": [
@@ -408,8 +408,16 @@
       "checks": {
         "arithmetic_checked": true,
         "indexed_source_checked": true,
-        "publication": false
-      }
+        "publication": false,
+        "fiche_readback": true,
+        "meta_blob_sha": "f131121c57b9a3f25fa3ddc92981c4184806c88a",
+        "article_blob_sha": "855fc9fd642551d3d98507b0a0c6ae63c3344957",
+        "editorial_revision": "2026-12-03 — second edit, bounded scope and subject-led ending"
+      },
+      "fiche": "agdp-intelligence/content/AGDP-20261203-002/meta.json",
+      "body": "agdp-intelligence/content/AGDP-20261203-002/article.md",
+      "latest_sha": "a689c6988c04bbb4e9f5c6a49296e2773510d2dd",
+      "pending_reason": null
     }
   },
   "reports": {
@@ -445,12 +453,15 @@
     },
     "quarterly-2026-Q3": {
       "type": "Sector Outlook",
-      "state": "sufficient",
+      "state": "ready_for_review",
       "pending_reason": null,
       "checked_at": "2026-12-03",
       "previous_pending_reason": "No consolidated cross-sector quarterly evidence or prior report baseline.",
       "research_dossier": "agdp-intelligence/dossiers/AGDP-20261203-002.md",
-      "scope": "Global gold jewellery fabrication and inventory adjustment Q3 2026; attributed Q4 outlook"
+      "scope": "Global gold jewellery fabrication and inventory adjustment Q3 2026; attributed Q4 outlook",
+      "id": "AGDP-20261203-002",
+      "fiche": "agdp-intelligence/content/AGDP-20261203-002/meta.json",
+      "latest_sha": "a689c6988c04bbb4e9f5c6a49296e2773510d2dd"
     },
     "annual-2025": {
       "type": "State of Jewellery",
