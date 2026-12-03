@@ -383,6 +383,25 @@
         "arithmetic_checked": true,
         "publication": false
       }
+    },
+    "AGDP-20261203-002": {
+      "state": "sufficient",
+      "title": "Q3 Sector Outlook research: gold fabrication and inventory adjustment",
+      "section": "Research",
+      "dossier": "agdp-intelligence/dossiers/AGDP-20261203-002.md",
+      "sources": [
+        "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026",
+        "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/jewellery",
+        "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/outlook",
+        "https://www.gold.org/sites/default/files/downloads/2026-11/Gold-Demand-Trends-Q3-2026.pdf",
+        "https://china.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026"
+      ],
+      "report_period": "quarterly-2026-Q3",
+      "checks": {
+        "arithmetic_checked": true,
+        "indexed_source_checked": true,
+        "publication": false
+      }
     }
   },
   "reports": {
@@ -418,9 +437,12 @@
     },
     "quarterly-2026-Q3": {
       "type": "Sector Outlook",
-      "state": "blocked",
-      "pending_reason": "No consolidated cross-sector quarterly evidence or prior report baseline.",
-      "checked_at": "2026-12-02"
+      "state": "sufficient",
+      "pending_reason": null,
+      "checked_at": "2026-12-03",
+      "previous_pending_reason": "No consolidated cross-sector quarterly evidence or prior report baseline.",
+      "research_dossier": "agdp-intelligence/dossiers/AGDP-20261203-002.md",
+      "scope": "Global gold jewellery fabrication and inventory adjustment Q3 2026; attributed Q4 outlook"
     },
     "annual-2025": {
       "type": "State of Jewellery",
