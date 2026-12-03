@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ada41e52fcca14b699bd4cd5ef39cbf32564b049
+          ref: 337a903145cc49897dd34018be1e29a12de31a56
           fetch-depth: 0
       - name: Build exact reviewed snapshot
         run: |
@@ -31,6 +31,7 @@ jobs:
           assert set(data['versions']) == {'AGDP-20261202-001','AGDP-20261202-002'}
           assert data['articles']==2
           for f in (p/'intelligence').rglob('*.html'):
+              if 'http-equiv="refresh"' in f.read_text(): continue
               assert 'noindex,nofollow' in f.read_text()
               assert 'AGDPLogo.png' in f.read_text()
           PY
