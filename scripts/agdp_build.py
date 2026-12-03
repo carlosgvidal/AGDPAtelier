@@ -73,7 +73,7 @@ def shared_fragment(repo,name,root,prefix,preview):
         target=root+value if not preview or attr=='src' else DOMAIN+'/'+value
         return f'{attr}="{esc(target)}"'
     return re.sub(r'(href|src)="([^"]+)"',link,fragment)
-def layout(repo,title,description,rel,content,preview,home=False,article_meta=None):
+def layout(repo,title,description,rel,content,preview,home=False,article_meta=None,footer_links=''):
     depth=len(PurePosixPath(rel).parts)-1;prefix='../'*depth;root=prefix+'../'
     canonical=DOMAIN+'/intelligence/'+('' if rel=='index.html' else rel)
     robots='noindex,nofollow' if preview else 'index,follow'
@@ -93,7 +93,7 @@ def layout(repo,title,description,rel,content,preview,home=False,article_meta=No
         intro=f'<div class="intel-compact intel-inner"><a href="{prefix}index.html">Intelligence.</a>{search_form}</div>'
     subnav=f'<div class="intel-subnav"><nav class="intel-inner" aria-label="Intelligence topics">{nav}</nav></div>'
     note=market_ticker() if home else ''
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(title)} | A GROSS DOMESTIC PRODUCT.</title><meta name="description" content="{esc(description)}"><meta name="robots" content="{robots}"><link rel="canonical" href="{esc(canonical)}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{esc(canonical)}"><link rel="alternate" type="application/rss+xml" title="AGDP Intelligence" href="{prefix}feed.xml"><link rel="stylesheet" href="{root}agdp-site.css"><link rel="stylesheet" href="{prefix}assets/intelligence.css">{jsonld}</head><body class="intel-page">{header}{intro}{subnav}{note}<main class="intel-main intel-inner">{content}<div class="intel-disclosure"><p>{DISCLOSURE}</p><a href="{prefix}feed.xml">RSS</a></div></main>{footer}</body></html>'''
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(title)} | A GROSS DOMESTIC PRODUCT.</title><meta name="description" content="{esc(description)}"><meta name="robots" content="{robots}"><link rel="canonical" href="{esc(canonical)}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{esc(canonical)}"><link rel="alternate" type="application/rss+xml" title="AGDP Intelligence" href="{prefix}feed.xml"><link rel="stylesheet" href="{root}agdp-site.css"><link rel="stylesheet" href="{prefix}assets/intelligence.css">{jsonld}</head><body class="intel-page">{header}{intro}{subnav}{note}<main class="intel-main intel-inner">{content}<div class="intel-disclosure"><p>{DISCLOSURE}</p><a href="{prefix}feed.xml">RSS</a></div>{footer_links}</main>{footer}</body></html>'''
 
 def cover(m,prefix='',hero=False):
     a=m.get('cover')
@@ -120,24 +120,33 @@ def section_head(title,description='',link=None):
 def market_ticker():
     return "<div class=\"market-band\"><div class=\"intel-inner\"><details class=\"market-ticker\" open><summary><span class=\"market-label\">MARKET WATCH</span><small>Precious metals &amp; equities</small></summary><div class=\"market-quotes\"><div class=\"tradingview-widget-container\"><div class=\"tradingview-widget-container__widget\"></div><div class=\"tradingview-widget-copyright\"><a href=\"https://www.tradingview.com/markets/\" rel=\"noopener nofollow\" target=\"_blank\">TradingView</a></div><script type=\"text/javascript\" src=\"https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js\" async>{\"symbols\":[{\"proName\":\"OANDA:XAUUSD\",\"description\":\"Gold · USD/oz\"},{\"proName\":\"OANDA:XAGUSD\",\"description\":\"Silver · USD/oz\"},{\"proName\":\"OANDA:XPTUSD\",\"description\":\"Platinum · USD/oz\"},{\"proName\":\"OANDA:XPDUSD\",\"description\":\"Palladium · USD/oz\"},{\"proName\":\"SIX:CFR\",\"description\":\"Richemont\"},{\"proName\":\"EURONEXT:MC\",\"description\":\"LVMH\"},{\"proName\":\"EURONEXT:KER\",\"description\":\"Kering\"},{\"proName\":\"OMXCOP:PNDORA\",\"description\":\"Pandora\"},{\"proName\":\"NYSE:SIG\",\"description\":\"Signet\"},{\"proName\":\"HKEX:1929\",\"description\":\"Chow Tai Fook\"}],\"showSymbolLogo\":false,\"isTransparent\":true,\"displayMode\":\"adaptive\",\"colorTheme\":\"light\",\"locale\":\"en\"}</script></div><p class=\"market-source\">Metals · USD/troy oz &nbsp;|&nbsp; Equities · local currency &nbsp;|&nbsp; Exchange delays may apply.</p><noscript><p>Enable JavaScript or follow the market data link for quotes.</p></noscript></div></details></div></div>"
 
+def is_report(m):
+    return m.get('genre')=='report' or m.get('type','').strip().casefold() in {
+        'report','research report','market monitor','intelligence briefing','market review','sector outlook','state of jewellery'
+    }
 def newspaper(items,wire):
-    external=sorted(wire['items'],key=lambda x:x.get('date',''),reverse=True)
-    current=external[:4];remaining=external[4:]
-    lead=items[0] if items else None;secondary=items[1:3]
+    news=[m for m in items if not is_report(m)]
+    reports=[m for m in items if is_report(m)]
     top=''
-    if lead:
+    if news:
+        lead=news[0];secondary=news[1:5];left=secondary[::2];right=secondary[1::2]
+        variant='three' if right else 'two' if left else 'one'
         top+=section_head('The edition','Original reporting & analysis')
-        top+='<section class="news-opening"><div class="news-secondary">'+''.join(card(m,feature=True) for m in secondary)+'</div><div class="news-lead">'+card(lead,feature=True)+'</div><aside class="news-rail"><h2>Industry Wire</h2><p class="news-rail-note">Reporting and documents from other sources.</p>'+''.join(wire_card(x,True) for x in remaining[:5])+'</aside></section>'
-    top+=ribbon(current)
-    rest=items[3:]
-    if rest:top+=section_head('More news','', 'archive/index.html')+'<div class="news-grid">'+''.join(card(m) for m in rest[:8])+'</div>'
-    for section in SECTIONS:
-        stories=[m for m in rest if m['section']==section]
-        links=[x for x in remaining[5:] if x['section']==section]
-        if stories or links:top+=section_head(section,'','archive/index.html')+'<div class="news-grid">'+''.join(card(m) for m in stories[:4])+''.join(wire_card(x) for x in links[:4])+'</div>'
-    if wire['reading_room']:
-        top+='<section class="news-research">'+section_head('Research & reference','Primary data, scientific literature and criticism','archive/index.html')+'<div class="news-grid">'+''.join(wire_card(x) for x in wire['reading_room'])+'</div></section>'
+        top+=f'<section class="news-opening news-opening-{variant}">'
+        if left:top+='<div class="news-secondary">'+''.join(card(m,feature=True) for m in left)+'</div>'
+        top+='<div class="news-lead">'+card(lead,feature=True)+'</div>'
+        if right:top+='<div class="news-secondary news-secondary-right">'+''.join(card(m,feature=True) for m in right)+'</div>'
+        top+='</section>'
+    rest=news[5:]
+    if rest:top+=section_head('More news','', 'archive/index.html')+'<div class="news-grid">'+''.join(card(m) for m in rest[:9])+'</div>'
+    if reports:
+        top+='<section class="news-research">'+section_head('Research & reports','Original AGDP Intelligence reports','archive/index.html')+'<div class="news-grid">'+''.join(card(m,feature=True) for m in reports[:6])+'</div></section>'
     return top
+def footer_wire(wire):
+    external=sorted(wire['items'],key=lambda x:x.get('date',''),reverse=True)
+    if not external:return ''
+    return '<section class="news-ribbon news-footer-wire" aria-label="Latest news from external sources"><div class="ribbon-label">Latest<br><span>From the wire</span></div><div class="ribbon-items">'+''.join(wire_card(x,True) for x in external)+'</div></section>'
+
 def validate(m):
     for k in ('id','title','section','type','language','slug','status','author','editorial_date','description','lede','sources'):
         if not m.get(k):raise ValueError('Missing field '+k)
@@ -198,7 +207,7 @@ def build(repo,out,preview):
         target='../archive/index.html'
         redirect='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url='+target+'"><title>Archive | AGDP Intelligence</title></head><body><p><a href="'+target+'">Browse the Intelligence archive</a></p></body></html>'
         write(out/rel,redirect)
-    write(out/'index.html',layout(repo,'Intelligence','International jewellery industry, precious metals, gems, design and research.','index.html',home,preview,home=True))
+    write(out/'index.html',layout(repo,'Intelligence','International jewellery industry, precious metals, gems, design and research.','index.html',home,preview,home=True,footer_links=footer_wire(wire)))
     listing=''.join(card(m,'../') for m in items)
     write(out/'archive/index.html',layout(repo,'Archive','All articles in this edition.','archive/index.html','<h1 class="news-category-title">Archive</h1><div class="archive-list">'+listing+'</div>',preview))
     search='<h1>Search</h1><label for="q">Search titles and descriptions</label><input id="q" type="search"><p id="count" aria-live="polite"></p><div id="results" class="wire">'+listing+'</div><script src="../assets/search.js" defer></script>'
