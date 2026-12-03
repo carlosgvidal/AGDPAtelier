@@ -224,3 +224,7 @@ Antes de dar por cerrada una nueva versión:
 **No autorizado por esta memoria:** lanzamiento definitivo, reescritura del manifiesto, cambios en el motor o apertura de indexación.
 
 La próxima versión debe permitir que quien llegue comprenda qué es AGDP, qué relación puede establecer con la práctica y por qué su capacidad de generar objetos pertenece al mismo proyecto que su producción de conocimiento.
+
+## 11. Registro de implementación — revisión IV
+
+**3 de diciembre de 2026.** Por solicitud de Dirección se implementaron las tres intervenciones inmediatas de la sección 6 en la página de revisión: cabecera blanca horizontal con logotipo cuadrado íntegro; bloque de presentación de la práctica y tres accesos de orientación en sustitución de la franja de fabricación; y módulo tipográfico de diálogo entre Singular Works y About, con enlaces a contacto directo, configurador y página de Commissions. Se mantuvieron sin cambios el contenido y la estructura de Intelligence, el informe destacado, Research & Reports, Singular Works y About. Se conservaron las fotografías originales, el retrato y la directiva de no indexación. La fotografía de la relación objeto–cuerpo continúa pendiente: no se incorporó una imagen de referencia ajena ni un marcador vacío. La experiencia dinámica de Atelier, la integración funcional de encargos y el lanzamiento definitivo permanecen fuera de esta intervención. La validación de código verificó referencias locales, anclas y estructura HTML; la inspección visual del resultado en escritorio y móvil queda pendiente.
