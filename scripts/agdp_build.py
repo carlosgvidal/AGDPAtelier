@@ -62,17 +62,38 @@ def markdown(text,assets):
         elif all(l.startswith('- ') for l in block.splitlines()):out.append('<ul>'+''.join('<li>'+inline(l[2:],assets)+'</li>' for l in block.splitlines())+'</ul>')
         else:out.append('<p>'+inline(' '.join(block.splitlines()),assets)+'</p>')
     return '\n'.join(out)
-def layout(title,description,rel,content,preview,home=False,article_meta=None):
+def shared_fragment(repo,name,root,prefix,preview):
+    fragment=(repo/name).read_text(encoding='utf-8')
+    def link(m):
+        attr,value=m.group(1),m.group(2)
+        if value.startswith(('https://','http://','mailto:','#','data:','/')):return m.group(0)
+        if value=='intelligence/':
+            return f'{attr}="{prefix}index.html"'+(' aria-current="true"' if name=='agdp-header.html' else '')
+        # Preview includes the actual logo/CSS. Existing commercial pages stay on the live site in preview.
+        target=root+value if not preview or attr=='src' else DOMAIN+'/'+value
+        return f'{attr}="{esc(target)}"'
+    return re.sub(r'(href|src)="([^"]+)"',link,fragment)
+def layout(repo,title,description,rel,content,preview,home=False,article_meta=None):
     depth=len(PurePosixPath(rel).parts)-1;prefix='../'*depth;root=prefix+'../'
     canonical=DOMAIN+'/intelligence/'+('' if rel=='index.html' else rel)
     robots='noindex,nofollow' if preview else 'index,follow'
-    nav=''.join(f'<a href="{prefix}{s.lower()}/index.html">{s}</a>' for s in SECTIONS)+f'<a href="{prefix}archive/index.html">Archive</a><a href="{prefix}search/index.html">Search</a><a href="{root}index.html#configurator">Atelier ↗</a>'
+    active=rel.split('/')[0] if '/' in rel else ''
+    nav=''.join(f'<a href="{prefix}{s.lower()}/index.html"'+(' aria-current="true"' if active==s.lower() else '')+f'>{s}</a>' for s in SECTIONS)+f'<a href="{prefix}archive/index.html">Archive</a><a href="{prefix}search/index.html">Search</a>'
     jsonld=''
     if article_meta and not preview:
         m=article_meta
         data={'@context':'https://schema.org','@type':'Article','headline':m['title'],'description':m['description'],'datePublished':m['published_at'],'author':{'@type':'Organization','name':m['author']},'publisher':{'@type':'Organization','name':'A GROSS DOMESTIC PRODUCT.'},'mainEntityOfPage':canonical,'inLanguage':'en'}
         jsonld='<script type="application/ld+json">'+json.dumps(data,ensure_ascii=False).replace('<','\\u003c')+'</script>'
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(title)} | AGDP Intelligence</title><meta name="description" content="{esc(description)}"><meta name="robots" content="{robots}"><link rel="canonical" href="{esc(canonical)}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{esc(canonical)}"><link rel="alternate" type="application/rss+xml" title="AGDP Intelligence" href="{prefix}feed.xml"><link rel="stylesheet" href="{prefix}assets/intelligence.css">{jsonld}</head><body><header><a class="brand" href="{root}index.html">A GROSS DOMESTIC PRODUCT.</a><div class="mast"><{"h1" if home else "div"} class="masthead"><a href="{prefix}index.html">Intelligence.</a></{"h1" if home else "div"}><p>The economy of precious matter.</p></div><nav class="nav" aria-label="Intelligence">{nav}</nav><div class="strip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>{'<p class="preview-label">Editorial preview — not published.</p>' if preview else ''}</header><main>{content}</main><footer><strong>A GROSS DOMESTIC PRODUCT.</strong><p>{DISCLOSURE}</p><a href="{prefix}feed.xml">RSS</a></footer></body></html>'''
+    header=shared_fragment(repo,'agdp-header.html',root,prefix,preview)
+    footer=shared_fragment(repo,'agdp-footer.html',root,prefix,preview)
+    if home:
+        intro=f'<section class="intel-intro"><div class="intel-inner configurator-head"><div class="configurator-title-block"><div class="configurator-eyebrow">Intelligence</div><h1 class="hero-title">The economy of<br>precious <em>matter.</em></h1></div><p>Research and reporting on jewellery, materials, markets and design.</p></div></section><div class="color-strip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>'
+    else:
+        intro=f'<div class="intel-compact intel-inner"><a href="{prefix}index.html">Intelligence.</a><span>The economy of precious matter.</span></div>'
+    subnav=f'<div class="intel-subnav"><nav class="intel-inner" aria-label="Intelligence topics">{nav}</nav></div>'
+    note='<p class="preview-label intel-inner">Editorial preview — not published.</p>' if preview else ''
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(title)} | A GROSS DOMESTIC PRODUCT.</title><meta name="description" content="{esc(description)}"><meta name="robots" content="{robots}"><link rel="canonical" href="{esc(canonical)}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{esc(canonical)}"><link rel="alternate" type="application/rss+xml" title="AGDP Intelligence" href="{prefix}feed.xml"><link rel="stylesheet" href="{root}agdp-site.css"><link rel="stylesheet" href="{prefix}assets/intelligence.css">{jsonld}</head><body class="intel-page">{header}{intro}{subnav}{note}<main class="intel-main intel-inner">{content}<div class="intel-disclosure"><p>{DISCLOSURE}</p><a href="{prefix}feed.xml">RSS</a></div></main>{footer}</body></html>'''
+
 def card(m,prefix=''):
     return f'<article><div class="eyebrow">{esc(m["section"])} · {esc(m["type"])} · {display_day(m["editorial_date"])}</div><h3><a href="{prefix}{href(m)}">{esc(m["title"])}</a></h3><p>{esc(m["description"])}</p></article>'
 def wire_card(x):
@@ -109,6 +130,9 @@ def build(repo,out,preview):
     if not preview and set(approved)-{m['id'] for m in items}:raise ValueError('Missing approved article')
     items.sort(key=lambda m:(m.get('published_at',m['editorial_date']),m['id']),reverse=True)
     shutil.copytree(repo/'intelligence/assets',out/'assets',dirs_exist_ok=True)
+    if preview:
+        for name in ('agdp-site.css','AGDPLogo.png'):
+            shutil.copyfile(repo/name,out.parent/name)
     for m in items:
         p=dirs[m['id']];rel=href(m);assets={}
         for a in m.get('assets',[]):
@@ -120,7 +144,7 @@ def build(repo,out,preview):
         related=[x for x in items if x['id']!=m['id'] and x['section']==m['section']][:3]
         related_html='<h2>Related reading</h2><div class="wire">'+''.join(card(x,'../') for x in related)+'</div>' if related else ''
         article=f'<article class="article"><div class="eyebrow">{esc(m["section"])} · {esc(m["type"])} · {date_label}</div><h1>{esc(m["title"])}</h1><p class="lede">{esc(m["lede"])}</p><p class="byline">{esc(m["author"])}</p>'+markdown((p/'article.md').read_text(encoding='utf-8'),assets)+sources+related_html+'</article>'
-        write(out/rel,layout(m['title'],m['description'],rel,article,preview,article_meta=m))
+        write(out/rel,layout(repo,m['title'],m['description'],rel,article,preview,article_meta=m))
     wire=read(store/'wire'/'curated.json')
     # Only explicit reviewed link selection, never the raw feed archive.
     if not preview:
@@ -137,12 +161,12 @@ def build(repo,out,preview):
         home+=heading+'<div class="wire">'+''.join(card(m) for m in subset[:3])+''.join(wire_card(x) for x in wire['reading_room'] if x['section']==section)+'</div>'
         rel=section.lower()+'/index.html';content=f'<h1>{section}</h1><div class="wire">'+''.join(card(m,'../') for m in subset)+'</div>'
         if not subset:content+='<p>No articles in this edition.</p>'
-        write(out/rel,layout(section,'AGDP Intelligence — '+section,rel,content,preview))
-    write(out/'index.html',layout('Intelligence','International jewellery industry, precious metals, gems, design and research.','index.html',home,preview,home=True))
+        write(out/rel,layout(repo,section,'AGDP Intelligence — '+section,rel,content,preview))
+    write(out/'index.html',layout(repo,'Intelligence','International jewellery industry, precious metals, gems, design and research.','index.html',home,preview,home=True))
     listing=''.join(card(m,'../') for m in items)
-    write(out/'archive/index.html',layout('Archive','All articles in this edition.','archive/index.html','<h1>Archive</h1><div class="wire">'+listing+'</div>',preview))
+    write(out/'archive/index.html',layout(repo,'Archive','All articles in this edition.','archive/index.html','<h1>Archive</h1><div class="wire">'+listing+'</div>',preview))
     search='<h1>Search</h1><label for="q">Search titles and descriptions</label><input id="q" type="search"><p id="count" aria-live="polite"></p><div id="results" class="wire">'+listing+'</div><script src="../assets/search.js" defer></script>'
-    write(out/'search/index.html',layout('Search','Search Intelligence articles.','search/index.html',search,preview))
+    write(out/'search/index.html',layout(repo,'Search','Search Intelligence articles.','search/index.html',search,preview))
     write(out/'assets/search.js',"const q=document.getElementById('q'), cards=[...document.querySelectorAll('#results article')];function filter(){let n=0;for(const c of cards){c.hidden=!c.textContent.toLowerCase().includes(q.value.toLowerCase().trim());if(!c.hidden)n++;}document.getElementById('count').textContent=n+' results';}q.addEventListener('input',filter);filter();\n")
     # Preview feed and sitemap intentionally contain no unpublished articles.
     rss=ET.Element('rss',version='2.0');channel=ET.SubElement(rss,'channel')

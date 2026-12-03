@@ -10,6 +10,9 @@ class BuildTests(unittest.TestCase):
    out=Path(tmp)/'site';r=build(ROOT,out,True)
    self.assertGreaterEqual(r['articles'],1)
    self.assertIn('noindex,nofollow',(out/'index.html').read_text())
+   for page in out.rglob('*.html'):
+    s=page.read_text();self.assertIn('class="site-header"',s);self.assertIn('AGDPLogo.png',s);self.assertIn('agdp-site.css',s);self.assertIn('Singular Works',s);self.assertIn('Commissions',s);self.assertIn('class="site-footer"',s);self.assertIn('aria-label="Intelligence topics"',s);self.assertNotIn('class="masthead"',s)
+   self.assertTrue((out.parent/'AGDPLogo.png').exists())
    self.assertIn('312.9',(out/'markets/gold-jewellery-volume-value-q3-2026.html').read_text())
    self.assertEqual(len(ET.parse(out/'feed.xml').findall('./channel/item')),0)
    self.assertTrue((out/'search/index.html').exists())
@@ -25,6 +28,7 @@ class BuildTests(unittest.TestCase):
  def test_public_approval_and_revision(self):
   with tempfile.TemporaryDirectory() as tmp:
    repo=Path(tmp)/'repo';shutil.copytree(ROOT/'agdp-intelligence',repo/'agdp-intelligence');shutil.copytree(ROOT/'intelligence/assets',repo/'intelligence/assets')
+   for name in ('agdp-header.html','agdp-footer.html','agdp-site.css','AGDPLogo.png'):shutil.copyfile(ROOT/name,repo/name)
    p=repo/'agdp-intelligence/content/AGDP-20261202-001';m=read(p/'meta.json')
    import datetime
    (repo/'agdp-intelligence/release.json').write_text(json.dumps({'enabled':True,'articles':{m['id']:{'sha256':fingerprint(p,m),'published_at':'2020-01-01T00:00:00Z'}}}))
