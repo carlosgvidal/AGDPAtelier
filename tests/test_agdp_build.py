@@ -15,7 +15,7 @@ class BuildTests(unittest.TestCase):
     if 'http-equiv="refresh"' in s:continue
     self.assertIn('class="site-header"',s);self.assertIn('AGDPLogo.png',s);self.assertIn('agdp-site.css',s);self.assertIn('Singular Works',s);self.assertIn('Commissions',s);self.assertIn('class="site-footer"',s);self.assertIn('aria-label="Intelligence topics"',s);self.assertNotIn('class="masthead"',s)
    self.assertTrue((out.parent/'AGDPLogo.png').exists())
-   home=(out/'index.html').read_text();self.assertIn('news-opening',home);self.assertIn('news-ribbon',home);self.assertIn('news-research',home);self.assertIn('news-lead',home)
+   home=(out/'index.html').read_text();self.assertIn('news-opening',home);self.assertIn('news-ribbon',home);self.assertIn('market-ticker',home);self.assertIn('OANDA:XAGUSD',home);self.assertLess(home.index('market-ticker'),home.index('news-opening'));self.assertLess(home.index('news-opening'),home.index('news-ribbon'));self.assertIn('news-research',home);self.assertIn('news-lead',home)
    self.assertIn('312.9',(out/'markets/gold-jewellery-volume-value-q3-2026.html').read_text())
    self.assertEqual(len(ET.parse(out/'feed.xml').findall('./channel/item')),0)
    self.assertTrue((out/'search/index.html').exists())

@@ -116,14 +116,18 @@ def ribbon(items):
     return '<section class="news-ribbon" aria-label="Latest news"><div class="ribbon-label">Latest<br><span>From the wire</span></div><div class="ribbon-items">'+''.join(wire_card(x,True) for x in items[:4])+'</div></section>'
 def section_head(title,description='',link=None):
     return '<div class="news-section-head"><h2>'+esc(title)+'</h2>'+('<p>'+esc(description)+'</p>' if description else '')+('<a href="'+esc(link)+'">View all →</a>' if link else '')+'</div>'
+def market_ticker():
+    return "<details class=\"market-ticker\" open><summary><span>Market watch</span><small>Precious metals · Listed jewellery groups</small></summary><div class=\"market-quotes\"><div class=\"tradingview-widget-container\"><div class=\"tradingview-widget-container__widget\"></div><div class=\"tradingview-widget-copyright\"><a href=\"https://www.tradingview.com/markets/\" rel=\"noopener nofollow\" target=\"_blank\">Market data by TradingView</a></div><script type=\"text/javascript\" src=\"https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js\" async>{\"symbols\":[{\"proName\":\"OANDA:XAUUSD\",\"description\":\"Gold · USD/oz\"},{\"proName\":\"OANDA:XAGUSD\",\"description\":\"Silver · USD/oz\"},{\"proName\":\"OANDA:XPTUSD\",\"description\":\"Platinum · USD/oz\"},{\"proName\":\"OANDA:XPDUSD\",\"description\":\"Palladium · USD/oz\"},{\"proName\":\"SIX:CFR\",\"description\":\"Richemont\"},{\"proName\":\"EURONEXT:MC\",\"description\":\"LVMH\"},{\"proName\":\"EURONEXT:KER\",\"description\":\"Kering\"},{\"proName\":\"OMXCOP:PNDORA\",\"description\":\"Pandora\"},{\"proName\":\"NYSE:SIG\",\"description\":\"Signet\"},{\"proName\":\"HKEX:1929\",\"description\":\"Chow Tai Fook\"}],\"showSymbolLogo\":false,\"isTransparent\":true,\"displayMode\":\"adaptive\",\"colorTheme\":\"light\",\"locale\":\"en\"}</script></div><p class=\"market-source\">Indicative metal quotes in USD per troy ounce. Equities in listing currency. Exchange delays and market hours apply. <a href=\"https://www.tradingview.com/markets/\" target=\"_blank\" rel=\"noopener nofollow\">Market data</a></p><noscript><p>Enable JavaScript or follow the market data link for quotes.</p></noscript></div></details>"
+
 def newspaper(items,wire):
     external=sorted(wire['items'],key=lambda x:x.get('date',''),reverse=True)
     current=external[:4];remaining=external[4:]
     lead=items[0] if items else None;secondary=items[1:3]
-    top=ribbon(current)
+    top=market_ticker()
     if lead:
         top+=section_head('The edition','Original reporting & analysis')
         top+='<section class="news-opening"><div class="news-secondary">'+''.join(card(m,feature=True) for m in secondary)+'</div><div class="news-lead">'+card(lead,feature=True)+'</div><aside class="news-rail"><h2>Industry Wire</h2><p class="news-rail-note">Reporting and documents from other sources.</p>'+''.join(wire_card(x,True) for x in remaining[:5])+'</aside></section>'
+    top+=ribbon(current)
     rest=items[3:]
     if rest:top+=section_head('More news','', 'archive/index.html')+'<div class="news-grid">'+''.join(card(m) for m in rest[:8])+'</div>'
     for section in SECTIONS:
