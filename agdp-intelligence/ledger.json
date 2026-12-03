@@ -256,6 +256,25 @@
         "arithmetic_checked": true,
         "publication": false
       }
+    },
+    "AGDP-20261202-010": {
+      "state": "sufficient",
+      "title": "November Market Review research: three precious metals retreat",
+      "section": "Markets",
+      "dossier": "agdp-intelligence/dossiers/AGDP-20261202-010.md",
+      "sources": [
+        "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+        "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-November-2026.pdf",
+        "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-October-2026.pdf",
+        "https://www.gold.org/goldhub/gold-focus/2026/11/india-gold-market-update-gold-demand-gets-festive-boost"
+      ],
+      "checks": {
+        "source_readback": true,
+        "table_visual_checked": true,
+        "arithmetic_checked": true,
+        "publication": false
+      },
+      "report_period": "monthly-2026-11"
     }
   },
   "reports": {
@@ -273,9 +292,12 @@
     },
     "monthly-2026-11": {
       "type": "Market Review",
-      "state": "blocked",
-      "pending_reason": "November dossiers provide selected evidence, but no comparable month-end metals price series or broad monthly trade data.",
-      "checked_at": "2026-12-02"
+      "state": "sufficient",
+      "pending_reason": null,
+      "checked_at": "2026-12-02",
+      "previous_pending_reason": "November dossiers provide selected evidence, but no comparable month-end metals price series or broad monthly trade data.",
+      "research_dossier": "agdp-intelligence/dossiers/AGDP-20261202-010.md",
+      "scope": "November 2026 monthly average precious-metal reference prices; gold, silver, platinum; July–November context"
     },
     "quarterly-2026-Q3": {
       "type": "Sector Outlook",
