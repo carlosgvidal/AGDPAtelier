@@ -1,0 +1,36 @@
+{
+  "id": "AGDP-20261202-012",
+  "title": "Intelligence Briefing, 23–29 November: jewellery and its measures of value",
+  "section": "Research",
+  "type": "Intelligence Briefing",
+  "language": "en",
+  "slug": "intelligence-briefing-2026-11-23-29",
+  "status": "ready_for_review",
+  "author": "AGDP Intelligence",
+  "editorial_date": "2026-12-02",
+  "description": "Four events from 23–29 November connect corporate earnings, auction proceeds, rough-stone unit values and material history.",
+  "lede": "Four events from 23–29 November connect corporate earnings, auction proceeds, rough-stone unit values and material history.",
+  "sources": [
+    {
+      "name": "Chow Tai Fook HKEX interim results",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400276.pdf"
+    },
+    {
+      "name": "Christie's Hong Kong auction results",
+      "url": "https://press.christies.com/christies-hong-kong-magnificent-jewels-sale-totals-market-leading-hk5369m-us685m-91-sold-by-lot-125-hammer-over-low-estimate/"
+    },
+    {
+      "name": "Gemfields regulatory announcement",
+      "url": "https://www.lse.co.uk/rns/GEM/auction-results-higher-quality-emeralds-t6o8jquukvq58yi.html"
+    },
+    {
+      "name": "ICOM UK Smithfield opening",
+      "url": "https://uk.icom.museum/icom-uks-first-look-inside-the-london-museums-reimagined-smithfield-site/"
+    },
+    {
+      "name": "Goldsmiths' Company gallery announcement",
+      "url": "https://www.thegoldsmiths.co.uk/company-news/goldsmiths-gallery-prepares-to-dazzle-london-museums-first-visitors-this-weekend"
+    }
+  ],
+  "genre": "report"
+}

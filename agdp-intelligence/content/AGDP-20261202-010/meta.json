@@ -1,0 +1,32 @@
+{
+  "id": "AGDP-20261202-010",
+  "title": "November Market Review: silver leads the precious-metal decline",
+  "section": "Research",
+  "type": "Market Review",
+  "language": "en",
+  "slug": "november-2026-market-review-precious-metals",
+  "status": "ready_for_review",
+  "author": "AGDP Intelligence",
+  "editorial_date": "2026-12-02",
+  "description": "The World Bank's monthly average gold, silver and platinum reference prices fell again in November; silver declined 16.8% from October.",
+  "lede": "The World Bank's monthly average gold, silver and platinum reference prices fell again in November; silver declined 16.8% from October.",
+  "sources": [
+    {
+      "name": "World Bank December 2026 Pink Sheet",
+      "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf"
+    },
+    {
+      "name": "World Bank November 2026 Pink Sheet",
+      "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-November-2026.pdf"
+    },
+    {
+      "name": "World Bank October 2026 Pink Sheet",
+      "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-October-2026.pdf"
+    },
+    {
+      "name": "World Gold Council India market update",
+      "url": "https://www.gold.org/goldhub/gold-focus/2026/11/india-gold-market-update-gold-demand-gets-festive-boost"
+    }
+  ],
+  "genre": "report"
+}
