@@ -48,7 +48,7 @@
     },
     "AGDP-20261202-003": {
       "state": "sufficient",
-      "title": "Signet: declining sales, rising operating earnings",
+      "title": "Signet doubles operating income as sales retreat",
       "section": "Industry",
       "dossier": "agdp-intelligence/dossiers/AGDP-20261202-003.md",
       "sources": [
@@ -59,12 +59,31 @@
       "checks": {
         "source_readback": true,
         "arithmetic_checked": true,
-        "publication": false
-      }
+        "publication": false,
+        "editorial_revision": "2026-12-02 — second edit completed; claims narrowed and endings revised",
+        "fiche_readback": true,
+        "meta_blob_sha": "323feabd821ed822a6b855cb9ec31624a1ae2652",
+        "article_blob_sha": "6ea37c80486cee5b7d072965504c5307aa86425b",
+        "rendered_visual_review": false,
+        "generated_preview_pending": true,
+        "preview_runs": [
+          {
+            "id": 47052479592,
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "fiche": "agdp-intelligence/content/AGDP-20261202-003/meta.json",
+      "body": "agdp-intelligence/content/AGDP-20261202-003/article.md",
+      "latest_sha": "eef97b1ef3eddf24aaf24411e59736425ec6a0c1",
+      "visual_status": "visual_pending",
+      "pending_reason": "Original cover generation unavailable in editorial session; no asset uploaded or declared. Draft remains excluded from preview until cover verified.",
+      "calculations": "agdp-intelligence/dossiers/editorial-calculations-20261202.json"
     },
     "AGDP-20261202-004": {
       "state": "sufficient",
-      "title": "GIA separates fluorescence intensity from appearance",
+      "title": "What diamond fluorescence looks like in daylight",
       "section": "Materials",
       "dossier": "agdp-intelligence/dossiers/AGDP-20261202-004.md",
       "sources": [
@@ -77,12 +96,30 @@
       "checks": {
         "source_readback": true,
         "effective_date_conflict": true,
-        "publication": false
-      }
+        "publication": false,
+        "editorial_revision": "2026-12-02 — second edit completed; claims narrowed and endings revised",
+        "fiche_readback": true,
+        "meta_blob_sha": "3210707fae2cf7322802288ed9a8104570cf2a68",
+        "article_blob_sha": "477ee29ef02e52c85edbb098868dcca1439564eb",
+        "rendered_visual_review": false,
+        "generated_preview_pending": true,
+        "preview_runs": [
+          {
+            "id": 47052479592,
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "fiche": "agdp-intelligence/content/AGDP-20261202-004/meta.json",
+      "body": "agdp-intelligence/content/AGDP-20261202-004/article.md",
+      "latest_sha": "eef97b1ef3eddf24aaf24411e59736425ec6a0c1",
+      "visual_status": "visual_pending",
+      "pending_reason": "Original cover generation unavailable in editorial session; no asset uploaded or declared. Draft remains excluded from preview until cover verified."
     },
     "AGDP-20261202-005": {
       "state": "sufficient",
-      "title": "Kagem's November emerald auction: more rough, higher realised unit value",
+      "title": "Kagem's November emerald sale recovers on weight and unit value",
       "section": "Materials",
       "dossier": "agdp-intelligence/dossiers/AGDP-20261202-005.md",
       "sources": [
@@ -97,12 +134,31 @@
         "issuer_direct_challenge": true,
         "regulatory_reproduction_read": true,
         "arithmetic_checked": true,
-        "publication": false
-      }
+        "publication": false,
+        "editorial_revision": "2026-12-02 — second edit completed; claims narrowed and endings revised",
+        "fiche_readback": true,
+        "meta_blob_sha": "6a6744dcb01da2f7486804aa94b585b561a8640a",
+        "article_blob_sha": "abe0fd3958f1e598ff113a8922e937f24c9164ea",
+        "rendered_visual_review": false,
+        "generated_preview_pending": true,
+        "preview_runs": [
+          {
+            "id": 47052479592,
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "fiche": "agdp-intelligence/content/AGDP-20261202-005/meta.json",
+      "body": "agdp-intelligence/content/AGDP-20261202-005/article.md",
+      "latest_sha": "eef97b1ef3eddf24aaf24411e59736425ec6a0c1",
+      "visual_status": "visual_pending",
+      "pending_reason": "Original cover generation unavailable in editorial session; no asset uploaded or declared. Draft remains excluded from preview until cover verified.",
+      "calculations": "agdp-intelligence/dossiers/AGDP-20261202-005/inputs.json"
     },
     "AGDP-20261202-006": {
       "state": "sufficient",
-      "title": "Platinum's projected deficit returns without a jewellery recovery",
+      "title": "Platinum's forecast deficit returns while jewellery demand falls",
       "section": "Markets",
       "dossier": "agdp-intelligence/dossiers/AGDP-20261202-006.md",
       "sources": [
@@ -116,12 +172,31 @@
         "table_visual_checked": true,
         "arithmetic_checked": true,
         "forecast_vintage": "2026-11-18",
-        "publication": false
-      }
+        "publication": false,
+        "editorial_revision": "2026-12-02 — second edit completed; claims narrowed and endings revised",
+        "fiche_readback": true,
+        "meta_blob_sha": "5de5264b85e4a8a00599c7ae2c36cefa0f2ea593",
+        "article_blob_sha": "d3187fc16545bbc51d81a2bfbc447f50b15bd320",
+        "rendered_visual_review": false,
+        "generated_preview_pending": true,
+        "preview_runs": [
+          {
+            "id": 47052479592,
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "fiche": "agdp-intelligence/content/AGDP-20261202-006/meta.json",
+      "body": "agdp-intelligence/content/AGDP-20261202-006/article.md",
+      "latest_sha": "eef97b1ef3eddf24aaf24411e59736425ec6a0c1",
+      "visual_status": "visual_pending",
+      "pending_reason": "Original cover generation unavailable in editorial session; no asset uploaded or declared. Draft remains excluded from preview until cover verified.",
+      "calculations": "agdp-intelligence/dossiers/editorial-calculations-20261202.json"
     },
     "AGDP-20261202-007": {
       "state": "sufficient",
-      "title": "Doha: adornment beyond the precious-metal hierarchy",
+      "title": "Adornment beyond gold: a jewellery exhibition in Doha",
       "section": "Design",
       "dossier": "agdp-intelligence/dossiers/AGDP-20261202-007.md",
       "sources": [
@@ -134,10 +209,59 @@
       "checks": {
         "source_readback": true,
         "dates_checked": true,
-        "publication": false
-      }
+        "publication": false,
+        "editorial_revision": "2026-12-02 — second edit completed; claims narrowed and endings revised",
+        "fiche_readback": true,
+        "meta_blob_sha": "c1b2b1a2425b1a357dccd134245d10792f44c242",
+        "article_blob_sha": "6edbd9fe86735040f930f8566d2a7ce3730c9ac4",
+        "rendered_visual_review": false,
+        "generated_preview_pending": true,
+        "preview_runs": [
+          {
+            "id": 47052479592,
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "fiche": "agdp-intelligence/content/AGDP-20261202-007/meta.json",
+      "body": "agdp-intelligence/content/AGDP-20261202-007/article.md",
+      "latest_sha": "eef97b1ef3eddf24aaf24411e59736425ec6a0c1",
+      "visual_status": "visual_pending",
+      "pending_reason": "Original cover generation unavailable in editorial session; no asset uploaded or declared. Draft remains excluded from preview until cover verified."
     }
   },
-  "reports": {},
+  "reports": {
+    "daily-2026-12-02": {
+      "type": "Market Monitor",
+      "state": "blocked",
+      "pending_reason": "No dated benchmark observations acquired; no daily market series.",
+      "checked_at": "2026-12-02"
+    },
+    "weekly-2026-11-23": {
+      "type": "Intelligence Briefing",
+      "state": "blocked",
+      "pending_reason": "Completed week 23–29 November: insufficient period-specific cross-sector coverage; December 2 releases belong to current week.",
+      "checked_at": "2026-12-02"
+    },
+    "monthly-2026-11": {
+      "type": "Market Review",
+      "state": "blocked",
+      "pending_reason": "November dossiers provide selected evidence, but no comparable month-end metals price series or broad monthly trade data.",
+      "checked_at": "2026-12-02"
+    },
+    "quarterly-2026-Q3": {
+      "type": "Sector Outlook",
+      "state": "blocked",
+      "pending_reason": "No consolidated cross-sector quarterly evidence or prior report baseline.",
+      "checked_at": "2026-12-02"
+    },
+    "annual-2025": {
+      "type": "State of Jewellery",
+      "state": "blocked",
+      "pending_reason": "No annual cross-sector dataset assembled; calendar 2026 remains incomplete.",
+      "checked_at": "2026-12-02"
+    }
+  },
   "public_release_authorized": false
 }
