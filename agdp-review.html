@@ -58,8 +58,8 @@
 .works-intro-copy{font-size:clamp(15px,1.35vw,19px);line-height:1.55;color:#333;max-width:490px}
 .works-exhibition .works-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(38px,5vw,74px) clamp(24px,3vw,45px)}
 .exhibit{min-width:0;border-bottom:1px solid #aaa8a2;padding-bottom:clamp(22px,2.8vw,36px)}
-.exhibit-image{margin:0;aspect-ratio:4/3;background:#fff;display:flex;align-items:center;justify-content:center}
-.exhibit-image img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;object-position:center}
+.exhibit-image{margin:0;background:transparent;aspect-ratio:16/9}
+.exhibit-image img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;object-position:center}
 .exhibit-copy{padding-top:clamp(18px,2.1vw,30px)}
 .exhibit-index{color:var(--earth);margin-bottom:12px}
 .exhibit h3{font-size:clamp(32px,4vw,60px);font-weight:700;letter-spacing:-.055em;line-height:1.05}
@@ -94,48 +94,48 @@
 <section class="works-band" id="singular-works" aria-labelledby="works-title">
 <div class="wrap section works-exhibition">
 <header class="works-intro">
-<div><h2 id="works-title">Singular Works.</h2><p class="works-subtitle">An archive rather than a catalogue.</p></div>
-<p class="works-intro-copy">Four collections document the evolution of our design language. Each records a distinct investigation into geometry, repetition, matter and the body.</p>
+<div><h2 id="works-title">Singular Works.</h2></div>
+<p class="works-intro-copy">Four collections in sterling silver, each conceived around a distinct principle of form. The collections are no longer in production.</p>
 </header>
 <div class="works-grid">
 <article class="exhibit" id="work-cyprus" aria-labelledby="title-cyprus">
-<figure class="exhibit-image"><img src="archive-cyprus.JPG" alt="Cyprus — AGDP archived collection" loading="lazy" decoding="async"></figure>
+<figure class="exhibit-image"><img src="archive-cyprus.JPG" alt="Cyprus — AGDP collection" width="2224" height="1251" loading="lazy" decoding="async"></figure>
 <div class="exhibit-copy">
-<div class="kicker exhibit-index">01 — Archived collection</div>
+<div class="kicker exhibit-index">01</div>
 <h3 id="title-cyprus">Cyprus.</h3>
 <p class="exhibit-statement"><em>Growth became structure.</em></p>
-<p class="exhibit-description">Branching geometries and principles of organic growth translated into silver through repetition and controlled proliferation.</p>
+<p class="exhibit-description">Branching forms emerge through repetition, translating the logic of organic growth into silver.</p>
 </div>
 </article>
 <article class="exhibit" id="work-link" aria-labelledby="title-link">
-<figure class="exhibit-image"><img src="archive-link.JPG" alt="Link — AGDP archived collection" loading="lazy" decoding="async"></figure>
+<figure class="exhibit-image"><img src="archive-link.JPG" alt="Link — AGDP collection" width="2224" height="1251" loading="lazy" decoding="async"></figure>
 <div class="exhibit-copy">
-<div class="kicker exhibit-index">02 — Archived collection</div>
+<div class="kicker exhibit-index">02</div>
 <h3 id="title-link">Link.</h3>
 <p class="exhibit-statement"><em>Connection became architecture.</em></p>
-<p class="exhibit-description">An investigation into continuity and articulation, in which each element acquires meaning through its relationship with another.</p>
+<p class="exhibit-description">Each element depends on the next. The link itself becomes the structure.</p>
 </div>
 </article>
 <article class="exhibit" id="work-junction" aria-labelledby="title-junction">
-<figure class="exhibit-image"><img src="archive-junction.JPG" alt="Junction — AGDP archived collection" loading="lazy" decoding="async"></figure>
+<figure class="exhibit-image"><img src="archive-junction.JPG" alt="Junction — AGDP collection" width="2224" height="1251" loading="lazy" decoding="async"></figure>
 <div class="exhibit-copy">
-<div class="kicker exhibit-index">03 — Archived collection</div>
+<div class="kicker exhibit-index">03</div>
 <h3 id="title-junction">Junction.</h3>
 <p class="exhibit-statement"><em>Intersection became form.</em></p>
-<p class="exhibit-description">Multiple trajectories converge in concentrated structural nodes, producing objects defined by tension rather than symmetry.</p>
+<p class="exhibit-description">Separate trajectories meet at a point of tension, defining the geometry of the object.</p>
 </div>
 </article>
 <article class="exhibit" id="work-a-symmetry" aria-labelledby="title-a-symmetry">
-<figure class="exhibit-image"><img src="archive-a-symmetry.JPG" alt="(A) Symmetry — AGDP archived collection" loading="lazy" decoding="async"></figure>
+<figure class="exhibit-image"><img src="archive-a-symmetry.JPG" alt="(A) Symmetry — AGDP collection" width="2224" height="1251" loading="lazy" decoding="async"></figure>
 <div class="exhibit-copy">
-<div class="kicker exhibit-index">04 — Archived collection</div>
+<div class="kicker exhibit-index">04</div>
 <h3 id="title-a-symmetry">(A) Symmetry.</h3>
 <p class="exhibit-statement"><em>Difference became system.</em></p>
-<p class="exhibit-description">Controlled variation as a design methodology. Objects share a structural language while retaining their individual identities.</p>
+<p class="exhibit-description">Variation within a common set of rules gives each object a form of its own.</p>
 </div>
 </article>
 </div>
-<div class="works-closing"><p>These collections are preserved as completed investigations. They are no longer in production.</p><a class="action" href="singular-works.html">Full archive <span class="arrow" aria-hidden="true">→</span></a></div>
+
 </div>
 </section>
 <section class="dialogue-band" id="dialogue" aria-labelledby="dialogue-title">
@@ -149,4 +149,4 @@
 </div>
 </section>
 <section id="about" aria-labelledby="about-title"><div class="wrap section about"><figure class="founder-portrait"><img src="agdp-founder-portrait.jpeg" alt="Carlos Adolfo Gutiérrez Vidal" width="2138" height="1203" loading="lazy" decoding="async"></figure><div class="about-copy"><div class="kicker">About · A GROSS DOMESTIC PRODUCT.</div><h2 id="about-title">Carlos Adolfo Gutiérrez Vidal.</h2><p class="role">Founder and Creative Director</p><p>A Mexican poet, academic, cultural practitioner and conceptual designer whose work moves between semiotics, aesthetics, literature and material culture.</p><h3>Jewelry as Material Evidence.</h3><p>The work treats jewelry as architecture for the body and as material evidence of a decision. Computation defines the relationships. Sterling silver gives them weight, resistance and duration.</p><p class="about-principles">NO DECORATION. STRUCTURE.<br>NO EDITION. ONE OCCURRENCE.</p><div class="about-actions"><a class="action" href="manifesto.html">About the practice <span class="arrow" aria-hidden="true">→</span></a><a class="action" href="mailto:info@agrossdomesticproduct.com">Contact <span class="arrow" aria-hidden="true">↗</span></a></div></div></div></section>
-</main><footer class="foot"><div class="wrap"><div class="foot-row"><strong>A GROSS DOMESTIC PRODUCT.</strong><nav aria-label="Footer"><a href="#atelier">Atelier</a><a href="intelligence/">Intelligence</a><a href="singular-works.html">Singular Works</a><a href="manifesto.html">Manifesto</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a><a href="privacy-policy.html">Privacy Policy</a></nav></div><div class="review">Design review · 03 December 2026 · IV</div></div></footer></body></html>
+</main><footer class="foot"><div class="wrap"><div class="foot-row"><strong>A GROSS DOMESTIC PRODUCT.</strong><nav aria-label="Footer"><a href="#atelier">Atelier</a><a href="intelligence/">Intelligence</a><a href="#singular-works">Singular Works</a><a href="manifesto.html">Manifesto</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a><a href="privacy-policy.html">Privacy Policy</a></nav></div><div class="review">Design review · 03 December 2026 · IV</div></div></footer></body></html>
