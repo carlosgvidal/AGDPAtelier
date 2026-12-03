@@ -455,6 +455,25 @@
         "direct_full_page_readback": false,
         "publication": false
       }
+    },
+    "AGDP-20261203-005": {
+      "state": "sufficient",
+      "title": "Bucharest makes room for stone cutting as contemporary art",
+      "section": "Design",
+      "dossier": "agdp-intelligence/dossiers/AGDP-20261203-005.md",
+      "sources": [
+        "https://www.romanianjewelryweek.com/schedule-rojw-2026",
+        "https://bibnat.ro/romanian-jewelry-week-vii/",
+        "https://artjewelryforum.org/articles/romanian-jewelry-week-2026_auth-anna-wojcik-karbas_authnatl-poland_11-30-2026/",
+        "https://curatorial.ro/societate/romanian-jewelry-week-2026-repere/",
+        "https://www.romanianjewelryweek.com/"
+      ],
+      "checks": {
+        "indexed_source_read": true,
+        "direct_open_pending": true,
+        "dates_checked": true,
+        "publication": false
+      }
     }
   },
   "reports": {
