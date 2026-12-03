@@ -99,6 +99,25 @@
         "arithmetic_checked": true,
         "publication": false
       }
+    },
+    "AGDP-20261202-006": {
+      "state": "sufficient",
+      "title": "Platinum's projected deficit returns without a jewellery recovery",
+      "section": "Markets",
+      "dossier": "agdp-intelligence/dossiers/AGDP-20261202-006.md",
+      "sources": [
+        "https://platinuminvestment.com/files/841343/WPIC_Platinum_Quarterly_Q3_2026.pdf",
+        "https://platinuminvestment.com/news",
+        "https://platinuminvestment.com/supply-and-demand/platinum-quarterly/archive",
+        "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/jewellery"
+      ],
+      "checks": {
+        "source_readback": true,
+        "table_visual_checked": true,
+        "arithmetic_checked": true,
+        "forecast_vintage": "2026-11-18",
+        "publication": false
+      }
     }
   },
   "reports": {},
