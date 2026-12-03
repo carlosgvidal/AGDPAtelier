@@ -1,6 +1,24 @@
 {
   "schema_version": 1,
-  "records": {},
+  "records": {
+    "AGDP-20261202-001": {
+      "state": "ready_for_review",
+      "title": "Gold jewellery is losing volume while its value holds.",
+      "section": "Markets",
+      "dossier": "agdp-intelligence/dossiers/AGDP-20261202-001.md",
+      "candidate": "intelligence/markets/gold-jewellery-volume-value-q3-2026.html",
+      "sources": [
+        "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/jewellery",
+        "https://silverinstitute.org/silver-market-set-for-sixth-consecutive-annual-deficit-in-2026/"
+      ],
+      "checks": {
+        "source_readback": true,
+        "arithmetic_checked": true,
+        "publication": false,
+        "rendered_visual_review": false
+      }
+    }
+  },
   "reports": {},
   "public_release_authorized": false
 }
