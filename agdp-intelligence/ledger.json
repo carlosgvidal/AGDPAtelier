@@ -226,8 +226,8 @@
       "pending_reason": "Text ready for review; final publication approval unchanged."
     },
     "AGDP-20261202-008": {
-      "state": "sufficient",
-      "title": "Four jewels account for almost half of Christie's Hong Kong sale",
+      "state": "ready_for_review",
+      "title": "Four jewels account for 46.4% of Christie's Hong Kong sale",
       "section": "Markets",
       "dossier": "agdp-intelligence/dossiers/AGDP-20261202-008.md",
       "sources": [
@@ -241,12 +241,28 @@
         "arithmetic_checked": true,
         "publication": false,
         "primary_source_direct_read": true,
-        "premium_definition_checked": true
-      }
+        "premium_definition_checked": true,
+        "fiche_readback": true,
+        "meta_blob_sha": "e952b15313c6f4f37fd55de8fa1bc94ac9fb2d56",
+        "article_blob_sha": "701991a557daf02e0328101679c25cccada9e75d",
+        "editorial_revision": "2026-12-02 — second edit; bounded claims; text-led rule",
+        "executed_arithmetic": {
+          "four_lot_share": 46.44368235538664,
+          "pink_petal_share": 21.51291482673815,
+          "sell_through": 90.83333333333333,
+          "formula": "100*n/d",
+          "unit": "HKD million or lot counts",
+          "source": "https://press.christies.com/christies-hong-kong-magnificent-jewels-sale-totals-market-leading-hk5369m-us685m-91-sold-by-lot-125-hammer-over-low-estimate/"
+        }
+      },
+      "fiche": "agdp-intelligence/content/AGDP-20261202-008/meta.json",
+      "body": "agdp-intelligence/content/AGDP-20261202-008/article.md",
+      "latest_sha": "a5bf3fe51ab8d58e7856d6c74e73648480c6b340",
+      "pending_reason": null
     },
     "AGDP-20261202-009": {
-      "state": "sufficient",
-      "title": "Kering's jewellery expansion is also a manufacturing strategy",
+      "state": "ready_for_review",
+      "title": "Kering's jewellery growth strategy reaches the workshop",
       "section": "Industry",
       "dossier": "agdp-intelligence/dossiers/AGDP-20261202-009.md",
       "sources": [
@@ -258,13 +274,21 @@
       "checks": {
         "source_readback": true,
         "arithmetic_checked": true,
-        "publication": false
-      }
+        "publication": false,
+        "fiche_readback": true,
+        "meta_blob_sha": "f3c9a08370c0d15452ef6901a174bf12fb2e040b",
+        "article_blob_sha": "dbdc20b883459e18a39631f768a2d5351e272e14",
+        "editorial_revision": "2026-12-02 — second edit; bounded claims; text-led rule"
+      },
+      "fiche": "agdp-intelligence/content/AGDP-20261202-009/meta.json",
+      "body": "agdp-intelligence/content/AGDP-20261202-009/article.md",
+      "latest_sha": "a5bf3fe51ab8d58e7856d6c74e73648480c6b340",
+      "pending_reason": null
     },
     "AGDP-20261202-010": {
-      "state": "sufficient",
-      "title": "November Market Review research: three precious metals retreat",
-      "section": "Markets",
+      "state": "ready_for_review",
+      "title": "November Market Review: silver leads the precious-metal decline",
+      "section": "Research",
       "dossier": "agdp-intelligence/dossiers/AGDP-20261202-010.md",
       "sources": [
         "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
@@ -276,13 +300,22 @@
         "source_readback": true,
         "table_visual_checked": true,
         "arithmetic_checked": true,
-        "publication": false
+        "publication": false,
+        "fiche_readback": true,
+        "meta_blob_sha": "c9699036a72890968903f322fc865a2e5b90ff35",
+        "article_blob_sha": "21ecbaca527f191eeeb3afe111df775412ab2e91",
+        "editorial_revision": "2026-12-02 — second edit; bounded claims; text-led rule"
       },
-      "report_period": "monthly-2026-11"
+      "report_period": "monthly-2026-11",
+      "fiche": "agdp-intelligence/content/AGDP-20261202-010/meta.json",
+      "body": "agdp-intelligence/content/AGDP-20261202-010/article.md",
+      "latest_sha": "a5bf3fe51ab8d58e7856d6c74e73648480c6b340",
+      "pending_reason": null,
+      "calculations": "agdp-intelligence/dossiers/AGDP-20261202-010/derived.json"
     },
     "AGDP-20261202-011": {
-      "state": "sufficient",
-      "title": "Cheapside: a goldsmith's material world returns to public view",
+      "state": "ready_for_review",
+      "title": "The Cheapside Hoard: how goldsmiths transformed stones",
       "section": "Design",
       "dossier": "agdp-intelligence/dossiers/AGDP-20261202-011.md",
       "sources": [
@@ -295,12 +328,20 @@
       "checks": {
         "source_readback": true,
         "dates_checked": true,
-        "publication": false
-      }
+        "publication": false,
+        "fiche_readback": true,
+        "meta_blob_sha": "b49e27db33c5c53837ab41f52042fdcb79e8ec81",
+        "article_blob_sha": "20ed8be73e5e84288046cfbf03577871e90222e7",
+        "editorial_revision": "2026-12-02 — second edit; bounded claims; text-led rule"
+      },
+      "fiche": "agdp-intelligence/content/AGDP-20261202-011/meta.json",
+      "body": "agdp-intelligence/content/AGDP-20261202-011/article.md",
+      "latest_sha": "a5bf3fe51ab8d58e7856d6c74e73648480c6b340",
+      "pending_reason": null
     },
     "AGDP-20261202-012": {
-      "state": "sufficient",
-      "title": "Intelligence Briefing research: four different measures of jewellery value",
+      "state": "ready_for_review",
+      "title": "Intelligence Briefing, 23–29 November: jewellery and its measures of value",
       "section": "Research",
       "dossier": "agdp-intelligence/dossiers/AGDP-20261202-012.md",
       "sources": [
@@ -313,9 +354,17 @@
       "checks": {
         "source_readback": true,
         "dates_checked": true,
-        "publication": false
+        "publication": false,
+        "fiche_readback": true,
+        "meta_blob_sha": "ad74bc33b043f62e485db57916a254c9d7fa8e73",
+        "article_blob_sha": "e858c6d2c3587831e158ac7b02a0fa93101b219d",
+        "editorial_revision": "2026-12-02 — second edit; bounded claims; text-led rule"
       },
-      "report_period": "weekly-2026-11-23"
+      "report_period": "weekly-2026-11-23",
+      "fiche": "agdp-intelligence/content/AGDP-20261202-012/meta.json",
+      "body": "agdp-intelligence/content/AGDP-20261202-012/article.md",
+      "latest_sha": "a5bf3fe51ab8d58e7856d6c74e73648480c6b340",
+      "pending_reason": null
     }
   },
   "reports": {
@@ -327,21 +376,27 @@
     },
     "weekly-2026-11-23": {
       "type": "Intelligence Briefing",
-      "state": "sufficient",
+      "state": "ready_for_review",
       "pending_reason": null,
       "checked_at": "2026-12-02",
       "previous_pending_reason": "Completed week 23–29 November: insufficient period-specific cross-sector coverage; December 2 releases belong to current week.",
       "research_dossier": "agdp-intelligence/dossiers/AGDP-20261202-012.md",
-      "scope": "Four dated events, 23–29 November: retail reporting, rough emerald auction, finished jewellery auction, material culture"
+      "scope": "Four dated events, 23–29 November: retail reporting, rough emerald auction, finished jewellery auction, material culture",
+      "id": "AGDP-20261202-012",
+      "fiche": "agdp-intelligence/content/AGDP-20261202-012/meta.json",
+      "latest_sha": "a5bf3fe51ab8d58e7856d6c74e73648480c6b340"
     },
     "monthly-2026-11": {
       "type": "Market Review",
-      "state": "sufficient",
+      "state": "ready_for_review",
       "pending_reason": null,
       "checked_at": "2026-12-02",
       "previous_pending_reason": "November dossiers provide selected evidence, but no comparable month-end metals price series or broad monthly trade data.",
       "research_dossier": "agdp-intelligence/dossiers/AGDP-20261202-010.md",
-      "scope": "November 2026 monthly average precious-metal reference prices; gold, silver, platinum; July–November context"
+      "scope": "November 2026 monthly average precious-metal reference prices; gold, silver, platinum; July–November context",
+      "id": "AGDP-20261202-010",
+      "fiche": "agdp-intelligence/content/AGDP-20261202-010/meta.json",
+      "latest_sha": "a5bf3fe51ab8d58e7856d6c74e73648480c6b340"
     },
     "quarterly-2026-Q3": {
       "type": "Sector Outlook",
