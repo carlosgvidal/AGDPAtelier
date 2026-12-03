@@ -1,7 +1,7 @@
 {
-  "collected_at": "2026-12-03T04:33:27+00:00",
-  "new": 294,
-  "total": 406,
+  "collected_at": "2026-12-03T07:03:09+00:00",
+  "new": 56,
+  "total": 462,
   "sources": [
     {
       "id": "J01",
@@ -152,8 +152,9 @@
     },
     {
       "id": "OP008",
-      "state": "error",
-      "error": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+      "state": "ok",
+      "feed": "https://www.thejewelleryeditor.com/feed.xml",
+      "items": 50
     },
     {
       "id": "OP009",
@@ -430,5 +431,5 @@
     }
   ],
   "manual_sources": 28,
-  "healthy_feeds": 31
+  "healthy_feeds": 32
 }
