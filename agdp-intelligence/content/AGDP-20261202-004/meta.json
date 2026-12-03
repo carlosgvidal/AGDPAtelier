@@ -1,0 +1,43 @@
+{
+  "id": "AGDP-20261202-004",
+  "title": "Diamond fluorescence gains a second description",
+  "section": "Materials",
+  "type": "Analysis",
+  "language": "en",
+  "slug": "gia-diamond-fluorescence-daylight-appearance",
+  "status": "draft",
+  "author": "AGDP Intelligence",
+  "editorial_date": "2026-12-02",
+  "description": "GIA's proposed report comments distinguish blue fluorescence from the appearance of a diamond in daylight.",
+  "lede": "GIA plans to describe the daylight appearance of eligible fluorescent natural diamonds alongside the intensity of their response to ultraviolet light.",
+  "tags": [
+    "diamonds",
+    "gemology",
+    "fluorescence"
+  ],
+  "sources": [
+    {
+      "name": "GIA — announcement",
+      "url": "https://www.gia.edu/gia-news-press/gia-to-add-fluorescence-comment-to-reports-for-qualifying-diamonds"
+    },
+    {
+      "name": "GIA — report FAQ",
+      "url": "https://www.gia.edu/FAQ/gia-faq-what-is-changing-report-diamond-fluorescence"
+    },
+    {
+      "name": "Gems & Gemology — 2021 fluorescence study",
+      "url": "https://www.gia.edu/gems-gemology/summer-2021-measurement-and-characterization-of-the-effects-of-blue-fluorescence-on-diamond-appearance"
+    },
+    {
+      "name": "Gems & Gemology — 1997 observer study",
+      "url": "https://www.gia.edu/gems-gemology/winter-1997-fluorescence-diamonds-moses"
+    },
+    {
+      "name": "Rapaport — announcement coverage",
+      "url": "https://rapaport.com/news/gia-to-launch-fluorescence-comments-in-january/"
+    }
+  ],
+  "assets": [],
+  "visual_status": "visual_pending",
+  "visual_concept": "A close study of one faceted stone bisected by a narrow sheet of light, crisp facet edges on one side and diffuse graphite scattering on the other; an optical bench fragment, asymmetrical white space."
+}

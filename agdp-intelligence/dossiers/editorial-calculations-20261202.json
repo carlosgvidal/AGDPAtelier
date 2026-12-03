@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-02",
+  "runtime": "JavaScript executed in editorial session",
+  "method": "pct=(n,o)=>(n/o-1)*100; margin=operating income/sales*100; gaps=current-guidance boundary",
+  "inputs": {
+    "signet": {
+      "source": "https://www.sec.gov/Archives/edgar/data/832988/000083298826000291/sig-20261031.htm",
+      "guidance": "https://www.signetjewelers.com/investors/financial-news-releases/financial-news-release/2026/Signet-Jewelers-Reports-Second-Quarter-Fiscal-2027-Results/default.aspx",
+      "sales": 1346.3,
+      "operatingIncome": [
+        48.2,
+        23.9
+      ],
+      "adjustedOperatingIncome": [
+        49.6,
+        32
+      ],
+      "salesGuidanceLower": 1370,
+      "adjustedGuidanceUpper": 48,
+      "unit": "USD million",
+      "period": "13 weeks ended 2026-10-31"
+    },
+    "platinum": {
+      "source": "https://platinuminvestment.com/files/841343/WPIC_Platinum_Quarterly_Q3_2026.pdf",
+      "locator": "Table 1 p. 5; Table 2 p. 21",
+      "jewellery": [
+        2214,
+        1771,
+        1710
+      ],
+      "netInvestment": [
+        -398,
+        513
+      ],
+      "balance": [
+        468,
+        -279
+      ],
+      "unit": "thousand troy ounces",
+      "vintage": "2026-11-18"
+    }
+  },
+  "outputs": {
+    "signet": {
+      "operatingIncomeGrowth": 101.67364016736404,
+      "adjustedOperatingIncomeGrowth": 55.00000000000001,
+      "margin": 3.5801827230186443,
+      "salesGuidanceGap": -23.700000000000045,
+      "adjustedGuidanceGap": 1.6000000000000014
+    },
+    "platinum": {
+      "jewellery2027vs2025": -22.764227642276424,
+      "jewellery2027vs2026": -3.444381705251276,
+      "investmentSwing": 911,
+      "balanceSwing": -747
+    }
+  },
+  "diagnostics": "Signet consolidated nominal figures; adjusted operating income is issuer non-GAAP. Platinum 2026/27 forecasts, 2025 revised estimate; published balance retained despite 1 koz rounding difference. No estimation model."
+}
