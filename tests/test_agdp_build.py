@@ -11,13 +11,19 @@ class BuildTests(unittest.TestCase):
    self.assertGreaterEqual(r['articles'],1)
    self.assertIn('noindex,nofollow',(out/'index.html').read_text())
    for page in out.rglob('*.html'):
-    s=page.read_text();self.assertIn('class="site-header"',s);self.assertIn('AGDPLogo.png',s);self.assertIn('agdp-site.css',s);self.assertIn('Singular Works',s);self.assertIn('Commissions',s);self.assertIn('class="site-footer"',s);self.assertIn('aria-label="Intelligence topics"',s);self.assertNotIn('class="masthead"',s)
+    s=page.read_text()
+    if 'http-equiv="refresh"' in s:continue
+    self.assertIn('class="site-header"',s);self.assertIn('AGDPLogo.png',s);self.assertIn('agdp-site.css',s);self.assertIn('Singular Works',s);self.assertIn('Commissions',s);self.assertIn('class="site-footer"',s);self.assertIn('aria-label="Intelligence topics"',s);self.assertNotIn('class="masthead"',s)
    self.assertTrue((out.parent/'AGDPLogo.png').exists())
    home=(out/'index.html').read_text();self.assertIn('news-opening',home);self.assertIn('news-ribbon',home);self.assertIn('news-research',home);self.assertIn('news-lead',home)
    self.assertIn('312.9',(out/'markets/gold-jewellery-volume-value-q3-2026.html').read_text())
    self.assertEqual(len(ET.parse(out/'feed.xml').findall('./channel/item')),0)
    self.assertTrue((out/'search/index.html').exists())
-   self.assertTrue((out/'research/index.html').exists())
+   self.assertIn('url=../archive/index.html',(out/'research/index.html').read_text())
+   self.assertIn('news-cover',home);self.assertIn('article-cover',(out/'markets/gold-jewellery-volume-value-q3-2026.html').read_text())
+   self.assertTrue((out/'assets/AGDP-20261202-001/editorial-cover.webp').exists())
+   self.assertNotIn('>Markets</a><a href=',home)
+   self.assertIn('archive-list',(out/'archive/index.html').read_text())
  def test_public_locked(self):
   with tempfile.TemporaryDirectory() as tmp:
    with self.assertRaises(ValueError):build(ROOT,Path(tmp)/'site',False)

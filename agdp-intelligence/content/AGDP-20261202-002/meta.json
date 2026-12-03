@@ -36,5 +36,19 @@
       "label": "Issuer-defined operating profit, year on year"
     }
   ],
-  "assets": []
+  "assets": [
+    {
+      "file": "editorial-cover.webp",
+      "kind": "editorial_illustration",
+      "origin": "AI-generated original; reduced web preview"
+    }
+  ],
+  "cover": {
+    "file": "editorial-cover.webp",
+    "alt": "A charcoal profile, faceted gemstone and angular planes suggesting the tension between jewellery sales and commercial returns.",
+    "credit": "Original editorial illustration · AGDP Intelligence / AI-generated",
+    "width": 384,
+    "height": 256,
+    "concept": "Human desire, precious objects and the conflicting forces of the jewellery economy."
+  }
 }

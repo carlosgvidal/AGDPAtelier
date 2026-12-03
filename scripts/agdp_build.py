@@ -78,7 +78,7 @@ def layout(repo,title,description,rel,content,preview,home=False,article_meta=No
     canonical=DOMAIN+'/intelligence/'+('' if rel=='index.html' else rel)
     robots='noindex,nofollow' if preview else 'index,follow'
     active=rel.split('/')[0] if '/' in rel else ''
-    nav=''.join(f'<a href="{prefix}{s.lower()}/index.html"'+(' aria-current="true"' if active==s.lower() else '')+f'>{s}</a>' for s in SECTIONS)+f'<a href="{prefix}archive/index.html">Archive</a><a href="{prefix}search/index.html">Search</a>'
+    nav=''.join(f'<a href="{prefix}{target}"'+(' aria-current="page"' if (home and name=='Home') or active==name.lower() else '')+f'>{name}</a>' for name,target in [('Home','index.html'),('Archive','archive/index.html'),('Search','search/index.html')])
     jsonld=''
     if article_meta and not preview:
         m=article_meta
@@ -94,9 +94,17 @@ def layout(repo,title,description,rel,content,preview,home=False,article_meta=No
     note='<p class="preview-label intel-inner">Editorial preview — not published.</p>' if preview else ''
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(title)} | A GROSS DOMESTIC PRODUCT.</title><meta name="description" content="{esc(description)}"><meta name="robots" content="{robots}"><link rel="canonical" href="{esc(canonical)}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{esc(canonical)}"><link rel="alternate" type="application/rss+xml" title="AGDP Intelligence" href="{prefix}feed.xml"><link rel="stylesheet" href="{root}agdp-site.css"><link rel="stylesheet" href="{prefix}assets/intelligence.css">{jsonld}</head><body class="intel-page">{header}{intro}{subnav}{note}<main class="intel-main intel-inner">{content}<div class="intel-disclosure"><p>{DISCLOSURE}</p><a href="{prefix}feed.xml">RSS</a></div></main>{footer}</body></html>'''
 
+def cover(m,prefix='',hero=False):
+    a=m.get('cover')
+    if not a:return ''
+    name=filename(a['file'])
+    url=prefix+'assets/'+m['id']+'/'+name
+    img=f'<img src="{esc(url)}" width="{int(a["width"])}" height="{int(a["height"])}" alt="{esc(a["alt"])}" decoding="async"'+(' fetchpriority="high"' if hero else ' loading="lazy"')+'>'
+    if hero:return '<figure class="article-cover">'+img+'<figcaption>'+esc(a['credit'])+'</figcaption></figure>'
+    return f'<a class="news-cover" href="{prefix}{href(m)}" aria-label="{esc(m["title"])}">{img}</a>'
 def card(m,prefix='',feature=False):
-    visual=''
-    if feature and m.get('highlights'):
+    visual=cover(m,prefix)
+    if not visual and feature and m.get('highlights'):
         visual='<div class="news-figures" aria-label="Key figures">'+''.join('<div><strong>'+esc(x['value'])+'</strong><small>'+esc(x['label'])+'</small></div>' for x in m['highlights'])+'</div>'
     return f'<article class="news-card"><div class="eyebrow">{esc(m["section"])} · {esc(m["type"])}</div>{visual}<h3><a href="{prefix}{href(m)}">{esc(m["title"])}</a></h3><p>{esc(m["description"])}</p><div class="news-meta">{display_day(m["editorial_date"])} · AGDP Intelligence</div></article>'
 def wire_card(x,compact=False):
@@ -121,9 +129,9 @@ def newspaper(items,wire):
     for section in SECTIONS:
         stories=[m for m in rest if m['section']==section]
         links=[x for x in remaining[5:] if x['section']==section]
-        if stories or links:top+=section_head(section,'',section.lower()+'/index.html')+'<div class="news-grid">'+''.join(card(m) for m in stories[:4])+''.join(wire_card(x) for x in links[:4])+'</div>'
+        if stories or links:top+=section_head(section,'','archive/index.html')+'<div class="news-grid">'+''.join(card(m) for m in stories[:4])+''.join(wire_card(x) for x in links[:4])+'</div>'
     if wire['reading_room']:
-        top+='<section class="news-research">'+section_head('Research & reference','Primary data, scientific literature and criticism','research/index.html')+'<div class="news-grid">'+''.join(wire_card(x) for x in wire['reading_room'])+'</div></section>'
+        top+='<section class="news-research">'+section_head('Research & reference','Primary data, scientific literature and criticism','archive/index.html')+'<div class="news-grid">'+''.join(wire_card(x) for x in wire['reading_room'])+'</div></section>'
     return top
 def validate(m):
     for k in ('id','title','section','type','language','slug','status','author','editorial_date','description','lede','sources'):
@@ -160,6 +168,9 @@ def build(repo,out,preview):
             shutil.copyfile(repo/name,out.parent/name)
     for m in items:
         p=dirs[m['id']];rel=href(m);assets={}
+        if m.get('cover'):
+            cv=m['cover'];fn=filename(cv['file'])
+            if fn not in {a['file'] for a in m.get('assets',[])} or not cv.get('alt') or not cv.get('credit') or int(cv['width'])<=0 or int(cv['height'])<=0:raise ValueError('Invalid cover metadata '+m['id'])
         for a in m.get('assets',[]):
             name=filename(a['file'])
             if Path(name).suffix.lower() not in ('.png','.jpg','.jpeg','.webp','.gif'):raise ValueError('Only raster image assets supported initially')
@@ -168,7 +179,7 @@ def build(repo,out,preview):
         sources='<h2>Sources</h2><ul>'+''.join(f'<li><a href="{http(s["url"])}">{esc(s["name"])}</a></li>' for s in m['sources'])+'</ul>'
         related=[x for x in items if x['id']!=m['id'] and x['section']==m['section']][:3]
         related_html='<h2>Related reading</h2><div class="wire">'+''.join(card(x,'../') for x in related)+'</div>' if related else ''
-        article=f'<article class="article"><div class="eyebrow">{esc(m["section"])} · {esc(m["type"])} · {date_label}</div><h1>{esc(m["title"])}</h1><p class="lede">{esc(m["lede"])}</p><p class="byline">{esc(m["author"])}</p>'+markdown((p/'article.md').read_text(encoding='utf-8'),assets)+sources+related_html+'</article>'
+        article=f'<article class="article"><div class="eyebrow">{esc(m["section"])} · {esc(m["type"])} · {date_label}</div><h1>{esc(m["title"])}</h1><p class="lede">{esc(m["lede"])}</p><p class="byline">{esc(m["author"])}</p>'+cover(m,'../',True)+markdown((p/'article.md').read_text(encoding='utf-8'),assets)+sources+related_html+'</article>'
         write(out/rel,layout(repo,m['title'],m['description'],rel,article,preview,article_meta=m))
     wire=read(store/'wire'/'curated.json')
     # Only explicit reviewed link selection, never the raw feed archive.
@@ -176,19 +187,15 @@ def build(repo,out,preview):
         actual=hashlib.sha256((store/'wire'/'curated.json').read_bytes()).hexdigest()
         if release.get('wire_sha256')!=actual:wire={'items':[],'reading_room':[]}
     home=newspaper(items,wire)
+    # Retain previous category URLs as short, noindex redirects. Article routes stay permanent.
     for section in SECTIONS:
-        subset=[m for m in items if m['section']==section]
-        links=[x for x in wire['items'] if x['section']==section]
-        references=[x for x in wire['reading_room'] if x['section']==section or section=='Research']
-        rel=section.lower()+'/index.html';content=f'<h1 class="news-category-title">{section}</h1>'
-        if subset:content+='<div class="news-grid">'+''.join(card(m,'../',True) for m in subset)+'</div>'
-        if links:content+=section_head('Industry Wire','External coverage and source documents')+'<div class="news-grid">'+''.join(wire_card(x) for x in links)+'</div>'
-        if references:content+=section_head('Reference','')+'<div class="news-grid">'+''.join(wire_card(x) for x in references)+'</div>'
-        if not (subset or links or references):content+='<p>No articles in this edition.</p>'
-        write(out/rel,layout(repo,section,'AGDP Intelligence — '+section,rel,content,preview))
+        rel=section.lower()+'/index.html'
+        target='../archive/index.html'
+        redirect='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url='+target+'"><title>Archive | AGDP Intelligence</title></head><body><p><a href="'+target+'">Browse the Intelligence archive</a></p></body></html>'
+        write(out/rel,redirect)
     write(out/'index.html',layout(repo,'Intelligence','International jewellery industry, precious metals, gems, design and research.','index.html',home,preview,home=True))
     listing=''.join(card(m,'../') for m in items)
-    write(out/'archive/index.html',layout(repo,'Archive','All articles in this edition.','archive/index.html','<h1>Archive</h1><div class="wire">'+listing+'</div>',preview))
+    write(out/'archive/index.html',layout(repo,'Archive','All articles in this edition.','archive/index.html','<h1 class="news-category-title">Archive</h1><div class="archive-list">'+listing+'</div>',preview))
     search='<h1>Search</h1><label for="q">Search titles and descriptions</label><input id="q" type="search"><p id="count" aria-live="polite"></p><div id="results" class="wire">'+listing+'</div><script src="../assets/search.js" defer></script>'
     write(out/'search/index.html',layout(repo,'Search','Search Intelligence articles.','search/index.html',search,preview))
     write(out/'assets/search.js',"const q=document.getElementById('q'), cards=[...document.querySelectorAll('#results article')];function filter(){let n=0;for(const c of cards){c.hidden=!c.textContent.toLowerCase().includes(q.value.toLowerCase().trim());if(!c.hidden)n++;}document.getElementById('count').textContent=n+' results';}q.addEventListener('input',filter);filter();\n")
