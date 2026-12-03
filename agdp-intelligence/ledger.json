@@ -275,6 +275,24 @@
         "publication": false
       },
       "report_period": "monthly-2026-11"
+    },
+    "AGDP-20261202-011": {
+      "state": "sufficient",
+      "title": "Cheapside: a goldsmith's material world returns to public view",
+      "section": "Design",
+      "dossier": "agdp-intelligence/dossiers/AGDP-20261202-011.md",
+      "sources": [
+        "https://www.londonmuseum.org.uk/collections/london-stories/cheapside-hoard/",
+        "https://www.londonmuseum.org.uk/collections/london-stories/jewels-cheapside-hoard/",
+        "https://www.thegoldsmiths.co.uk/company-news/goldsmiths-gallery-prepares-to-dazzle-london-museums-first-visitors-this-weekend",
+        "https://uk.icom.museum/icom-uks-first-look-inside-the-london-museums-reimagined-smithfield-site/",
+        "https://www.thejewelleryeditor.com/articles/cheapside-hoard-london-museum-goldsmiths-gallery"
+      ],
+      "checks": {
+        "source_readback": true,
+        "dates_checked": true,
+        "publication": false
+      }
     }
   },
   "reports": {
