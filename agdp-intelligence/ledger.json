@@ -47,7 +47,7 @@
       "body": "agdp-intelligence/content/AGDP-20261202-002/article.md"
     },
     "AGDP-20261202-003": {
-      "state": "sufficient",
+      "state": "ready_for_review",
       "title": "Signet doubles operating income as sales retreat",
       "section": "Industry",
       "dossier": "agdp-intelligence/dossiers/AGDP-20261202-003.md",
@@ -78,11 +78,11 @@
       "body": "agdp-intelligence/content/AGDP-20261202-003/article.md",
       "latest_sha": "eef97b1ef3eddf24aaf24411e59736425ec6a0c1",
       "visual_status": "visual_pending",
-      "pending_reason": "Original cover generation unavailable in editorial session; no asset uploaded or declared. Draft remains excluded from preview until cover verified.",
+      "pending_reason": "Text ready for public review; original illustration remains pending. No final publication approval.",
       "calculations": "agdp-intelligence/dossiers/editorial-calculations-20261202.json"
     },
     "AGDP-20261202-004": {
-      "state": "sufficient",
+      "state": "ready_for_review",
       "title": "What diamond fluorescence looks like in daylight",
       "section": "Materials",
       "dossier": "agdp-intelligence/dossiers/AGDP-20261202-004.md",
@@ -115,10 +115,10 @@
       "body": "agdp-intelligence/content/AGDP-20261202-004/article.md",
       "latest_sha": "eef97b1ef3eddf24aaf24411e59736425ec6a0c1",
       "visual_status": "visual_pending",
-      "pending_reason": "Original cover generation unavailable in editorial session; no asset uploaded or declared. Draft remains excluded from preview until cover verified."
+      "pending_reason": "Text ready for public review; original illustration remains pending. No final publication approval."
     },
     "AGDP-20261202-005": {
-      "state": "sufficient",
+      "state": "ready_for_review",
       "title": "Kagem's November emerald sale recovers on weight and unit value",
       "section": "Materials",
       "dossier": "agdp-intelligence/dossiers/AGDP-20261202-005.md",
@@ -153,11 +153,11 @@
       "body": "agdp-intelligence/content/AGDP-20261202-005/article.md",
       "latest_sha": "eef97b1ef3eddf24aaf24411e59736425ec6a0c1",
       "visual_status": "visual_pending",
-      "pending_reason": "Original cover generation unavailable in editorial session; no asset uploaded or declared. Draft remains excluded from preview until cover verified.",
+      "pending_reason": "Text ready for public review; original illustration remains pending. No final publication approval.",
       "calculations": "agdp-intelligence/dossiers/AGDP-20261202-005/inputs.json"
     },
     "AGDP-20261202-006": {
-      "state": "sufficient",
+      "state": "ready_for_review",
       "title": "Platinum's forecast deficit returns while jewellery demand falls",
       "section": "Markets",
       "dossier": "agdp-intelligence/dossiers/AGDP-20261202-006.md",
@@ -191,11 +191,11 @@
       "body": "agdp-intelligence/content/AGDP-20261202-006/article.md",
       "latest_sha": "eef97b1ef3eddf24aaf24411e59736425ec6a0c1",
       "visual_status": "visual_pending",
-      "pending_reason": "Original cover generation unavailable in editorial session; no asset uploaded or declared. Draft remains excluded from preview until cover verified.",
+      "pending_reason": "Text ready for public review; original illustration remains pending. No final publication approval.",
       "calculations": "agdp-intelligence/dossiers/editorial-calculations-20261202.json"
     },
     "AGDP-20261202-007": {
-      "state": "sufficient",
+      "state": "ready_for_review",
       "title": "Adornment beyond gold: a jewellery exhibition in Doha",
       "section": "Design",
       "dossier": "agdp-intelligence/dossiers/AGDP-20261202-007.md",
@@ -228,7 +228,7 @@
       "body": "agdp-intelligence/content/AGDP-20261202-007/article.md",
       "latest_sha": "eef97b1ef3eddf24aaf24411e59736425ec6a0c1",
       "visual_status": "visual_pending",
-      "pending_reason": "Original cover generation unavailable in editorial session; no asset uploaded or declared. Draft remains excluded from preview until cover verified."
+      "pending_reason": "Text ready for public review; original illustration remains pending. No final publication approval."
     }
   },
   "reports": {

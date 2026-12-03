@@ -16,10 +16,10 @@ on:
       - 'tests/test_agdp_build.py'
       - '.github/workflows/agdp-build.yml'
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: agdp-intelligence-build
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   preview:
     runs-on: ubuntu-latest
@@ -27,16 +27,59 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: intelligence-editorial
+          ref: ${{ github.sha }}
+          fetch-depth: 0
       - name: Test static generator and release gate
         run: python3 -m unittest discover -s tests -p test_agdp_build.py
       - name: Build review edition
         run: |
           mkdir -p preview
           python3 scripts/agdp_build.py --mode preview --out preview/intelligence > preview/build.json
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          p=Path('preview/build.json')
+          j=json.loads(p.read_text())
+          assert j['mode']=='preview'
+          j['source_commit']=os.environ['GITHUB_SHA']
+          p.write_text(json.dumps(j,indent=2)+'\n')
+          for f in Path('preview/intelligence').rglob('*.html'):
+              assert 'noindex' in f.read_text(), str(f)
+          PY
           cat preview/build.json
       - uses: actions/upload-artifact@v4
         with:
           name: agdp-intelligence-preview
           path: preview/
           retention-days: 14
+      - name: Export tested review snapshot to editorial branch
+        if: github.ref == 'refs/heads/intelligence-editorial'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp -r preview /tmp/agdp-review-export
+          git fetch origin intelligence-editorial
+          git checkout -B intelligence-editorial FETCH_HEAD
+          git config user.name 'AGDP Intelligence builder'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git merge-base --is-ancestor "$GITHUB_SHA" HEAD
+          for attempt in 1 2 3 4; do
+            git fetch origin intelligence-editorial
+            git reset --hard FETCH_HEAD
+            if test -f agdp-intelligence/site-review/build.json; then
+              previous=$(python3 -c 'import json; print(json.load(open("agdp-intelligence/site-review/build.json")).get("source_commit",""))')
+              if test -n "$previous" && test "$previous" != "$GITHUB_SHA" && git merge-base --is-ancestor "$GITHUB_SHA" "$previous"; then
+                echo 'A newer tested snapshot already exists'; exit 0
+              fi
+            fi
+            rm -rf agdp-intelligence/site-review/intelligence
+            mkdir -p agdp-intelligence/site-review
+            cp -r /tmp/agdp-review-export/intelligence agdp-intelligence/site-review/
+            cp /tmp/agdp-review-export/build.json agdp-intelligence/site-review/
+            git add agdp-intelligence/site-review
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'AGDP: export tested review edition'
+            if git push origin HEAD:refs/heads/intelligence-editorial; then exit 0; fi
+            test "$attempt" -lt 4 || exit 1
+            sleep 2
+          done
