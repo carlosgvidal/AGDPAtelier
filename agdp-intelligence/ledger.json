@@ -436,6 +436,25 @@
         "arithmetic_checked": true,
         "publication": false
       }
+    },
+    "AGDP-20261203-004": {
+      "state": "sufficient",
+      "title": "Digital diamond certificates enter live use alongside paper",
+      "section": "Industry",
+      "dossier": "agdp-intelligence/dossiers/AGDP-20261203-004.md",
+      "sources": [
+        "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2343921&lang=1&reg=1",
+        "https://www.zawya.com/en/press-release/companies-news/uae-issues-its-first-live-digital-kimberley-process-certificate-2661227",
+        "https://rapaport.com/news/india-minister-outlines-priorities-for-kimberley-process-as-plenary-opens/",
+        "https://jewelleryoutlook.com/diamonds-uae-kimberley-process-office-is-set-to-become-first-kp-office-to-integrate-independent-digital-valuation-into-its-rough-diamond-import-and-export-procedures/",
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2333238&lang=1&reg=48",
+        "https://dmcc.ae/latest-news/tag/diamonds"
+      ],
+      "checks": {
+        "indexed_primary_evidence": true,
+        "direct_full_page_readback": false,
+        "publication": false
+      }
     }
   },
   "reports": {
