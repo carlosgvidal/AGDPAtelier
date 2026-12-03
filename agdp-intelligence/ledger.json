@@ -367,8 +367,8 @@
       "pending_reason": null
     },
     "AGDP-20261203-001": {
-      "state": "sufficient",
-      "title": "State of Jewellery 2025 research: gold consumption and fabrication",
+      "state": "ready_for_review",
+      "title": "State of Jewellery 2025: less gold, greater nominal value",
       "section": "Research",
       "dossier": "agdp-intelligence/dossiers/AGDP-20261203-001.md",
       "sources": [
@@ -381,8 +381,16 @@
       "checks": {
         "indexed_source_read": true,
         "arithmetic_checked": true,
-        "publication": false
-      }
+        "publication": false,
+        "fiche_readback": true,
+        "meta_blob_sha": "911c06583fa0826748f441a100c0476667be4c9b",
+        "article_blob_sha": "fc4eaa9a9ef327337c67e19d84a9334501a999a4",
+        "editorial_revision": "2026-12-03 — second edit, bounded scope and subject-led ending"
+      },
+      "fiche": "agdp-intelligence/content/AGDP-20261203-001/meta.json",
+      "body": "agdp-intelligence/content/AGDP-20261203-001/article.md",
+      "latest_sha": "c41b4873dc4bb2e1f765de23aff38c313004f939",
+      "pending_reason": null
     },
     "AGDP-20261203-002": {
       "state": "sufficient",
@@ -446,12 +454,15 @@
     },
     "annual-2025": {
       "type": "State of Jewellery",
-      "state": "sufficient",
+      "state": "ready_for_review",
       "pending_reason": null,
       "checked_at": "2026-12-03",
       "previous_pending_reason": "No annual cross-sector dataset assembled; calendar 2026 remains incomplete.",
       "research_dossier": "agdp-intelligence/dossiers/AGDP-20261203-001.md",
-      "scope": "2025 annual gold jewellery consumption and fabrication, geographic contribution and demand composition"
+      "scope": "2025 annual gold jewellery consumption and fabrication, geographic contribution and demand composition",
+      "id": "AGDP-20261203-001",
+      "fiche": "agdp-intelligence/content/AGDP-20261203-001/meta.json",
+      "latest_sha": "c41b4873dc4bb2e1f765de23aff38c313004f939"
     }
   },
   "public_release_authorized": false
