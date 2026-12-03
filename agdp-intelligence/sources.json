@@ -8,8 +8,24 @@
       "url": "https://www.jewellermagazine.com/rss/",
       "mode": "feed",
       "feed": "https://www.jewellermagazine.com/rss/jewellery-business.xml",
-      "verification": "publisher_advertised_endpoint_not_runtime_tested",
-      "rights": "metadata and links only; verify terms before further reuse"
+      "verification": "feed_parsed_with_items",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_finanzas_negocios_joyeria.xml",
+          "group": "Negocios, Retail y Estrategia Corporativa",
+          "section": "Industry",
+          "title": "Jeweller Magazine - Business News",
+          "htmlUrl": "https://www.jewellermagazine.com/"
+        }
+      ],
+      "sections": [
+        "Industry"
+      ],
+      "last_observed": {
+        "at": "2026-12-03T04:01:48+00:00",
+        "items": 30
+      }
     },
     {
       "id": "J02",
@@ -26,40 +42,117 @@
       "name": "Rapaport",
       "section": "Markets",
       "url": "https://rapaport.com/news/",
-      "mode": "discover",
-      "feed": null,
-      "verification": "discovery_candidate",
-      "rights": "metadata and links only; verify terms before further reuse"
+      "mode": "feed",
+      "feed": "https://www.rapaport.com/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "prior_mode": "discover",
+      "opml_memberships": [
+        {
+          "file": "feeds_finanzas_negocios_joyeria.xml",
+          "group": "Mercados Financieros, Subastas y Valoración",
+          "section": "Markets",
+          "title": "Rapaport News",
+          "htmlUrl": "https://www.rapaport.com/news"
+        }
+      ],
+      "sections": [
+        "Markets"
+      ]
     },
     {
       "id": "J04",
       "name": "JCK",
       "section": "Industry",
       "url": "https://www.jckonline.com/",
-      "mode": "discover",
-      "feed": null,
-      "verification": "discovery_candidate",
-      "rights": "metadata and links only; verify terms before further reuse"
+      "mode": "feed",
+      "feed": "https://www.jckonline.com/feed/",
+      "verification": "feed_parsed_zero_items",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "prior_mode": "discover",
+      "opml_memberships": [
+        {
+          "file": "feeds_finanzas_negocios_joyeria.xml",
+          "group": "Negocios, Retail y Estrategia Corporativa",
+          "section": "Industry",
+          "title": "JCK Online",
+          "htmlUrl": "https://www.jckonline.com/"
+        },
+        {
+          "file": "feeds_joyeria.xml",
+          "group": "Industria, Mercado y Gemología",
+          "section": "Industry",
+          "title": "JCK Online",
+          "htmlUrl": "https://www.jckonline.com/"
+        }
+      ],
+      "sections": [
+        "Industry"
+      ],
+      "last_observed": {
+        "at": "2026-12-03T04:01:48+00:00",
+        "items": 0
+      }
     },
     {
       "id": "J05",
       "name": "National Jeweler",
       "section": "Industry",
       "url": "https://nationaljeweler.com/",
-      "mode": "discover",
-      "feed": null,
-      "verification": "discovery_candidate",
-      "rights": "metadata and links only; verify terms before further reuse"
+      "mode": "feed",
+      "feed": "https://nationaljeweler.com/rss",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "prior_mode": "discover",
+      "opml_memberships": [
+        {
+          "file": "feeds_finanzas_negocios_joyeria.xml",
+          "group": "Negocios, Retail y Estrategia Corporativa",
+          "section": "Industry",
+          "title": "National Jeweler",
+          "htmlUrl": "https://nationaljeweler.com/"
+        },
+        {
+          "file": "feeds_joyeria.xml",
+          "group": "Industria, Mercado y Gemología",
+          "section": "Industry",
+          "title": "National Jeweler",
+          "htmlUrl": "https://nationaljeweler.com/"
+        }
+      ],
+      "sections": [
+        "Industry"
+      ]
     },
     {
       "id": "J06",
       "name": "Professional Jeweller",
       "section": "Industry",
       "url": "https://www.professionaljeweller.com/",
-      "mode": "discover",
-      "feed": null,
-      "verification": "discovery_candidate",
-      "rights": "metadata and links only; verify terms before further reuse"
+      "mode": "feed",
+      "feed": "https://www.professionaljeweller.com/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "prior_mode": "discover",
+      "opml_memberships": [
+        {
+          "file": "feeds_finanzas_negocios_joyeria.xml",
+          "group": "Negocios, Retail y Estrategia Corporativa",
+          "section": "Industry",
+          "title": "Professional Jeweller",
+          "htmlUrl": "https://www.professionaljeweller.com/"
+        },
+        {
+          "file": "feeds_joyeria.xml",
+          "group": "Industria, Mercado y Gemología",
+          "section": "Industry",
+          "title": "Professional Jeweller",
+          "htmlUrl": "https://www.professionaljeweller.com/"
+        }
+      ],
+      "sections": [
+        "Industry"
+      ]
     },
     {
       "id": "J07",
@@ -86,20 +179,46 @@
       "name": "The Business of Fashion",
       "section": "Industry",
       "url": "https://www.businessoffashion.com/",
-      "mode": "manual",
-      "feed": null,
-      "verification": "manual_source_candidate",
-      "rights": "metadata and links only; verify terms before further reuse"
+      "mode": "feed",
+      "feed": "https://www.businessoffashion.com/arc/outboundfeeds/rss/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "prior_mode": "manual",
+      "opml_memberships": [
+        {
+          "file": "feeds_lujo_consumo_joyas_accesorios.xml",
+          "group": "Negocio del Lujo, Conglomerados y Bienes de Consumo",
+          "section": "Industry",
+          "title": "Business of Fashion (BoF - Luxury & Retail)",
+          "htmlUrl": "https://www.businessoffashion.com/"
+        }
+      ],
+      "sections": [
+        "Industry"
+      ]
     },
     {
       "id": "J10",
       "name": "Vogue Business",
       "section": "Industry",
       "url": "https://www.voguebusiness.com/",
-      "mode": "manual",
-      "feed": null,
-      "verification": "manual_source_candidate",
-      "rights": "metadata and links only; verify terms before further reuse"
+      "mode": "feed",
+      "feed": "https://www.voguebusiness.com/feed/rss",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "prior_mode": "manual",
+      "opml_memberships": [
+        {
+          "file": "feeds_lujo_consumo_joyas_accesorios.xml",
+          "group": "Accesorios, Moda, Tendencias de Consumo y Editorial",
+          "section": "Industry",
+          "title": "Vogue Business (Luxury & Consumer Trends)",
+          "htmlUrl": "https://www.voguebusiness.com/"
+        }
+      ],
+      "sections": [
+        "Industry"
+      ]
     },
     {
       "id": "J11",
@@ -146,10 +265,32 @@
       "name": "Silver Institute — news",
       "section": "Markets",
       "url": "https://silverinstitute.org/",
-      "mode": "discover",
-      "feed": null,
-      "verification": "discovery_candidate",
-      "rights": "metadata and links only; verify terms before further reuse"
+      "mode": "feed",
+      "feed": "https://silverinstitute.org/feed/",
+      "verification": "previously_observed_endpoint_alias_to_validate",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "prior_mode": "discover",
+      "opml_memberships": [
+        {
+          "file": "feeds_finanzas_negocios_joyeria.xml",
+          "group": "Cadenas de Suministro, Minería y Comercio Global",
+          "section": "Materials",
+          "title": "The Silver Institute",
+          "htmlUrl": "https://www.silverinstitute.org/"
+        },
+        {
+          "file": "feeds_materiales_joyeria.xml",
+          "group": "Metales Preciosos, Plata y Platino (Mercado y Metalurgia)",
+          "section": "Markets",
+          "title": "The Silver Institute",
+          "htmlUrl": "https://www.silverinstitute.org/"
+        }
+      ],
+      "sections": [
+        "Markets",
+        "Materials"
+      ],
+      "supplied_feed_alias": "https://www.silverinstitute.org/feed/"
     },
     {
       "id": "M05",
@@ -206,30 +347,84 @@
       "name": "SSEF",
       "section": "Materials",
       "url": "https://www.ssef.ch/",
-      "mode": "discover",
-      "feed": null,
-      "verification": "discovery_candidate",
-      "rights": "metadata and links only; verify terms before further reuse"
+      "mode": "feed",
+      "feed": "https://www.ssef.ch/feed/",
+      "verification": "feed_parsed_with_items",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "prior_mode": "discover",
+      "opml_memberships": [
+        {
+          "file": "feeds_materiales_joyeria.xml",
+          "group": "Gemología Científica e Investigación",
+          "section": "Materials",
+          "title": "SSEF (Swiss Gemmological Institute)",
+          "htmlUrl": "https://www.ssef.ch/"
+        }
+      ],
+      "sections": [
+        "Materials"
+      ],
+      "last_observed": {
+        "at": "2026-12-03T04:01:48+00:00",
+        "items": 10
+      }
     },
     {
       "id": "G03",
       "name": "Gübelin Gem Lab",
       "section": "Materials",
       "url": "https://www.gubelingemlab.com/",
-      "mode": "manual",
-      "feed": null,
-      "verification": "manual_source_candidate",
-      "rights": "metadata and links only; verify terms before further reuse"
+      "mode": "feed",
+      "feed": "https://www.gubelingemlab.com/en/news/rss",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "prior_mode": "manual",
+      "opml_memberships": [
+        {
+          "file": "feeds_finanzas_negocios_joyeria.xml",
+          "group": "Regulación, Trazabilidad y Normativa Sectorial",
+          "section": "Materials",
+          "title": "Gübelin Gem Lab",
+          "htmlUrl": "https://www.gubelingemlab.com/"
+        },
+        {
+          "file": "feeds_materiales_joyeria.xml",
+          "group": "Gemología Científica e Investigación",
+          "section": "Materials",
+          "title": "Gübelin Gem Lab",
+          "htmlUrl": "https://www.gubelingemlab.com/"
+        }
+      ],
+      "sections": [
+        "Materials"
+      ]
     },
     {
       "id": "G04",
       "name": "Gem-A",
       "section": "Materials",
       "url": "https://gem-a.com/",
-      "mode": "discover",
-      "feed": null,
-      "verification": "discovery_candidate",
-      "rights": "metadata and links only; verify terms before further reuse"
+      "mode": "feed",
+      "feed": "https://gem-a.com/feed/",
+      "verification": "feed_parsed_with_items",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "prior_mode": "discover",
+      "opml_memberships": [
+        {
+          "file": "feeds_materiales_joyeria.xml",
+          "group": "Gemología Científica e Investigación",
+          "section": "Materials",
+          "title": "Gem-A (The Gemmological Association of Great Britain)",
+          "htmlUrl": "https://gem-a.com/"
+        }
+      ],
+      "sections": [
+        "Materials"
+      ],
+      "last_observed": {
+        "at": "2026-12-03T04:01:48+00:00",
+        "items": 10
+      }
     },
     {
       "id": "G05",
@@ -376,50 +571,135 @@
       "name": "Art Jewelry Forum",
       "section": "Design",
       "url": "https://artjewelryforum.org/articles/",
-      "mode": "discover",
-      "feed": null,
-      "verification": "discovery_candidate",
-      "rights": "metadata and links only; verify terms before further reuse"
+      "mode": "feed",
+      "feed": "https://artjewelryforum.org/feed/",
+      "verification": "feed_parsed_with_items",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "prior_mode": "discover",
+      "opml_memberships": [
+        {
+          "file": "feeds_joyeria.xml",
+          "group": "Diseño Contemporáneo, Arte y Crítica",
+          "section": "Design",
+          "title": "Art Jewelry Forum (AJF)",
+          "htmlUrl": "https://artjewelryforum.org/"
+        }
+      ],
+      "sections": [
+        "Design"
+      ],
+      "last_observed": {
+        "at": "2026-12-03T04:01:48+00:00",
+        "items": 12
+      }
     },
     {
       "id": "D02",
       "name": "Klimt02",
       "section": "Design",
       "url": "https://klimt02.net/",
-      "mode": "manual",
-      "feed": null,
-      "verification": "manual_source_candidate",
-      "rights": "metadata and links only; verify terms before further reuse"
+      "mode": "feed",
+      "feed": "https://klimt02.net/rss",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "prior_mode": "manual",
+      "opml_memberships": [
+        {
+          "file": "feeds_joyeria.xml",
+          "group": "Diseño Contemporáneo, Arte y Crítica",
+          "section": "Design",
+          "title": "Klimt02",
+          "htmlUrl": "https://klimt02.net/"
+        }
+      ],
+      "sections": [
+        "Design"
+      ]
     },
     {
       "id": "D03",
       "name": "Wallpaper*",
       "section": "Design",
       "url": "https://www.wallpaper.com/",
-      "mode": "manual",
-      "feed": null,
-      "verification": "manual_source_candidate",
-      "rights": "metadata and links only; verify terms before further reuse"
+      "mode": "feed",
+      "feed": "https://www.wallpaper.com/watches-and-jewellery/feed",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "prior_mode": "manual",
+      "opml_memberships": [
+        {
+          "file": "feeds_lujo_consumo_joyas_accesorios.xml",
+          "group": "Accesorios, Moda, Tendencias de Consumo y Editorial",
+          "section": "Industry",
+          "title": "Wallpaper* (Watches & Jewellery)",
+          "htmlUrl": "https://www.wallpaper.com/watches-and-jewellery"
+        }
+      ],
+      "sections": [
+        "Design",
+        "Industry"
+      ]
     },
     {
       "id": "D04",
       "name": "Dezeen",
       "section": "Design",
       "url": "https://www.dezeen.com/",
-      "mode": "manual",
-      "feed": null,
-      "verification": "manual_source_candidate",
-      "rights": "metadata and links only; verify terms before further reuse"
+      "mode": "feed",
+      "feed": "https://www.dezeen.com/design/jewellery/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "prior_mode": "manual",
+      "opml_memberships": [
+        {
+          "file": "feeds_joyeria.xml",
+          "group": "Diseño Contemporáneo, Arte y Crítica",
+          "section": "Design",
+          "title": "Dezeen (Sección Joyería)",
+          "htmlUrl": "https://www.dezeen.com/design/jewellery/"
+        }
+      ],
+      "sections": [
+        "Design"
+      ]
     },
     {
       "id": "A01",
       "name": "Sotheby’s",
       "section": "Markets",
       "url": "https://www.sothebys.com/",
-      "mode": "manual",
-      "feed": null,
-      "verification": "manual_source_candidate",
-      "rights": "metadata and links only; verify terms before further reuse"
+      "mode": "feed",
+      "feed": "https://www.sothebys.com/en/articles.rss",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "prior_mode": "manual",
+      "opml_memberships": [
+        {
+          "file": "feeds_antiguedades_joyeria_vintage.xml",
+          "group": "Casas de Subastas y Mercado de Antigüedades",
+          "section": "Markets",
+          "title": "Sotheby’s Articles",
+          "htmlUrl": "https://www.sothebys.com/"
+        },
+        {
+          "file": "feeds_finanzas_negocios_joyeria.xml",
+          "group": "Mercados Financieros, Subastas y Valoración",
+          "section": "Markets",
+          "title": "Sotheby’s Articles",
+          "htmlUrl": "https://www.sothebys.com/"
+        },
+        {
+          "file": "feeds_joyeria.xml",
+          "group": "Alta Joyería, Historia y Coleccionismo",
+          "section": "Design",
+          "title": "Sotheby’s (Sección Joyería)",
+          "htmlUrl": "https://www.sothebys.com/"
+        }
+      ],
+      "sections": [
+        "Markets",
+        "Design"
+      ]
     },
     {
       "id": "A02",
@@ -436,10 +716,23 @@
       "name": "Bonhams",
       "section": "Markets",
       "url": "https://www.bonhams.com/",
-      "mode": "manual",
-      "feed": null,
-      "verification": "manual_source_candidate",
-      "rights": "metadata and links only; verify terms before further reuse"
+      "mode": "feed",
+      "feed": "https://www.bonhams.com/rss/news.xml",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "prior_mode": "manual",
+      "opml_memberships": [
+        {
+          "file": "feeds_antiguedades_joyeria_vintage.xml",
+          "group": "Casas de Subastas y Mercado de Antigüedades",
+          "section": "Markets",
+          "title": "Bonhams (Magazine & News)",
+          "htmlUrl": "https://www.bonhams.com/"
+        }
+      ],
+      "sections": [
+        "Markets"
+      ]
     },
     {
       "id": "A04",
@@ -480,6 +773,1389 @@
       "feed": null,
       "verification": "manual_source_candidate",
       "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "OP001",
+      "name": "Jing Daily (Luxury Consumer & China Market)",
+      "section": "Industry",
+      "url": "https://jingdaily.com/",
+      "mode": "feed",
+      "feed": "https://jingdaily.com/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_lujo_consumo_joyas_accesorios.xml",
+          "group": "Negocio del Lujo, Conglomerados y Bienes de Consumo",
+          "section": "Industry",
+          "title": "Jing Daily (Luxury Consumer & China Market)",
+          "htmlUrl": "https://jingdaily.com/"
+        }
+      ],
+      "sections": [
+        "Industry"
+      ]
+    },
+    {
+      "id": "OP002",
+      "name": "CPP-Luxury (Luxury Business Intelligence)",
+      "section": "Industry",
+      "url": "https://cpp-luxury.com/",
+      "mode": "feed",
+      "feed": "https://cpp-luxury.com/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_lujo_consumo_joyas_accesorios.xml",
+          "group": "Negocio del Lujo, Conglomerados y Bienes de Consumo",
+          "section": "Industry",
+          "title": "CPP-Luxury (Luxury Business Intelligence)",
+          "htmlUrl": "https://cpp-luxury.com/"
+        }
+      ],
+      "sections": [
+        "Industry"
+      ]
+    },
+    {
+      "id": "OP003",
+      "name": "Glossy (Fashion, Luxury & Beauty Business)",
+      "section": "Industry",
+      "url": "https://www.glossy.co/",
+      "mode": "feed",
+      "feed": "https://www.glossy.co/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_lujo_consumo_joyas_accesorios.xml",
+          "group": "Negocio del Lujo, Conglomerados y Bienes de Consumo",
+          "section": "Industry",
+          "title": "Glossy (Fashion, Luxury & Beauty Business)",
+          "htmlUrl": "https://www.glossy.co/"
+        }
+      ],
+      "sections": [
+        "Industry"
+      ]
+    },
+    {
+      "id": "OP004",
+      "name": "FashionNetwork (Luxury & Accessories)",
+      "section": "Industry",
+      "url": "https://us.fashionnetwork.com/",
+      "mode": "feed",
+      "feed": "https://us.fashionnetwork.com/rss/news.xml",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_lujo_consumo_joyas_accesorios.xml",
+          "group": "Negocio del Lujo, Conglomerados y Bienes de Consumo",
+          "section": "Industry",
+          "title": "FashionNetwork (Luxury & Accessories)",
+          "htmlUrl": "https://us.fashionnetwork.com/"
+        }
+      ],
+      "sections": [
+        "Industry"
+      ]
+    },
+    {
+      "id": "OP005",
+      "name": "Luxus Plus (Luxury Economy & Culture)",
+      "section": "Industry",
+      "url": "https://luxus-plus.com/en/",
+      "mode": "feed",
+      "feed": "https://luxus-plus.com/en/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_lujo_consumo_joyas_accesorios.xml",
+          "group": "Negocio del Lujo, Conglomerados y Bienes de Consumo",
+          "section": "Industry",
+          "title": "Luxus Plus (Luxury Economy & Culture)",
+          "htmlUrl": "https://luxus-plus.com/en/"
+        }
+      ],
+      "sections": [
+        "Industry"
+      ]
+    },
+    {
+      "id": "OP006",
+      "name": "Hodinkee (Watches & Luxury Objects)",
+      "section": "Design",
+      "url": "https://www.hodinkee.com/",
+      "mode": "feed",
+      "feed": "https://www.hodinkee.com/articles.rss",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_lujo_consumo_joyas_accesorios.xml",
+          "group": "Alta Joyería, Casas de Place Vendôme y Relojería",
+          "section": "Design",
+          "title": "Hodinkee (Watches & Luxury Objects)",
+          "htmlUrl": "https://www.hodinkee.com/"
+        }
+      ],
+      "sections": [
+        "Design"
+      ]
+    },
+    {
+      "id": "OP007",
+      "name": "Monochrome Watches (Haute Horlogerie)",
+      "section": "Design",
+      "url": "https://monochrome-watches.com/",
+      "mode": "feed",
+      "feed": "https://monochrome-watches.com/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_lujo_consumo_joyas_accesorios.xml",
+          "group": "Alta Joyería, Casas de Place Vendôme y Relojería",
+          "section": "Design",
+          "title": "Monochrome Watches (Haute Horlogerie)",
+          "htmlUrl": "https://monochrome-watches.com/"
+        }
+      ],
+      "sections": [
+        "Design"
+      ]
+    },
+    {
+      "id": "OP008",
+      "name": "The Jewellery Editor (High Jewelry & Watches)",
+      "section": "Design",
+      "url": "https://www.thejewelleryeditor.com/",
+      "mode": "feed",
+      "feed": "https://www.thejewelleryeditor.com/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_lujo_consumo_joyas_accesorios.xml",
+          "group": "Alta Joyería, Casas de Place Vendôme y Relojería",
+          "section": "Design",
+          "title": "The Jewellery Editor (High Jewelry & Watches)",
+          "htmlUrl": "https://www.thejewelleryeditor.com/"
+        },
+        {
+          "file": "feeds_joyeria.xml",
+          "group": "Alta Joyería, Historia y Coleccionismo",
+          "section": "Design",
+          "title": "The Jewellery Editor",
+          "htmlUrl": "https://www.thejewelleryeditor.com/"
+        }
+      ],
+      "sections": [
+        "Design"
+      ]
+    },
+    {
+      "id": "OP009",
+      "name": "WatchPro (Luxury Watch & Jewelry Retail)",
+      "section": "Design",
+      "url": "https://www.watchpro.com/",
+      "mode": "feed",
+      "feed": "https://www.watchpro.com/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_lujo_consumo_joyas_accesorios.xml",
+          "group": "Alta Joyería, Casas de Place Vendôme y Relojería",
+          "section": "Design",
+          "title": "WatchPro (Luxury Watch & Jewelry Retail)",
+          "htmlUrl": "https://www.watchpro.com/"
+        }
+      ],
+      "sections": [
+        "Design"
+      ]
+    },
+    {
+      "id": "OP010",
+      "name": "Robb Report (Jewelry & Watches)",
+      "section": "Design",
+      "url": "https://robbreport.com/style/jewelry/",
+      "mode": "feed",
+      "feed": "https://robbreport.com/style/jewelry/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_lujo_consumo_joyas_accesorios.xml",
+          "group": "Alta Joyería, Casas de Place Vendôme y Relojería",
+          "section": "Design",
+          "title": "Robb Report (Jewelry & Watches)",
+          "htmlUrl": "https://robbreport.com/style/jewelry/"
+        }
+      ],
+      "sections": [
+        "Design"
+      ]
+    },
+    {
+      "id": "OP011",
+      "name": "Hypebeast (Jewelry & Accessories)",
+      "section": "Industry",
+      "url": "https://hypebeast.com/tags/jewelry",
+      "mode": "feed",
+      "feed": "https://hypebeast.com/tags/jewelry/feed",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_lujo_consumo_joyas_accesorios.xml",
+          "group": "Accesorios, Moda, Tendencias de Consumo y Editorial",
+          "section": "Industry",
+          "title": "Hypebeast (Jewelry & Accessories)",
+          "htmlUrl": "https://hypebeast.com/tags/jewelry"
+        }
+      ],
+      "sections": [
+        "Industry"
+      ]
+    },
+    {
+      "id": "OP012",
+      "name": "Highsnobiety (Luxury & Accessories)",
+      "section": "Industry",
+      "url": "https://www.highsnobiety.com/",
+      "mode": "feed",
+      "feed": "https://www.highsnobiety.com/feeds/rss",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_lujo_consumo_joyas_accesorios.xml",
+          "group": "Accesorios, Moda, Tendencias de Consumo y Editorial",
+          "section": "Industry",
+          "title": "Highsnobiety (Luxury & Accessories)",
+          "htmlUrl": "https://www.highsnobiety.com/"
+        }
+      ],
+      "sections": [
+        "Industry"
+      ]
+    },
+    {
+      "id": "OP013",
+      "name": "PurseBlog (Luxury Leather Goods & Accessories)",
+      "section": "Industry",
+      "url": "https://www.purseblog.com/",
+      "mode": "feed",
+      "feed": "https://www.purseblog.com/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_lujo_consumo_joyas_accesorios.xml",
+          "group": "Accesorios, Moda, Tendencias de Consumo y Editorial",
+          "section": "Industry",
+          "title": "PurseBlog (Luxury Leather Goods & Accessories)",
+          "htmlUrl": "https://www.purseblog.com/"
+        }
+      ],
+      "sections": [
+        "Industry"
+      ]
+    },
+    {
+      "id": "OP014",
+      "name": "The RealReal (RealStyle - Luxury Resale)",
+      "section": "Markets",
+      "url": "https://www.therealreal.com/realstyle",
+      "mode": "feed",
+      "feed": "https://www.therealreal.com/realstyle/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_lujo_consumo_joyas_accesorios.xml",
+          "group": "Reventa de Lujo, Mercado Secundario y Autenticación",
+          "section": "Markets",
+          "title": "The RealReal (RealStyle - Luxury Resale)",
+          "htmlUrl": "https://www.therealreal.com/realstyle"
+        }
+      ],
+      "sections": [
+        "Markets"
+      ]
+    },
+    {
+      "id": "OP015",
+      "name": "Fashionphile (Ultra-Luxury Resale & Jewelry)",
+      "section": "Markets",
+      "url": "https://blog.fashionphile.com/",
+      "mode": "feed",
+      "feed": "https://blog.fashionphile.com/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_lujo_consumo_joyas_accesorios.xml",
+          "group": "Reventa de Lujo, Mercado Secundario y Autenticación",
+          "section": "Markets",
+          "title": "Fashionphile (Ultra-Luxury Resale & Jewelry)",
+          "htmlUrl": "https://blog.fashionphile.com/"
+        }
+      ],
+      "sections": [
+        "Markets"
+      ]
+    },
+    {
+      "id": "OP016",
+      "name": "Rebag (Clair Report & Luxury Resale)",
+      "section": "Markets",
+      "url": "https://www.rebag.com/thevault/",
+      "mode": "feed",
+      "feed": "https://www.rebag.com/thevault/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_lujo_consumo_joyas_accesorios.xml",
+          "group": "Reventa de Lujo, Mercado Secundario y Autenticación",
+          "section": "Markets",
+          "title": "Rebag (Clair Report & Luxury Resale)",
+          "htmlUrl": "https://www.rebag.com/thevault/"
+        }
+      ],
+      "sections": [
+        "Markets"
+      ]
+    },
+    {
+      "id": "OP017",
+      "name": "Gem Gossip",
+      "section": "Design",
+      "url": "https://gemgossip.com/",
+      "mode": "feed",
+      "feed": "https://gemgossip.com/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_antiguedades_joyeria_vintage.xml",
+          "group": "Joyería Antigua, Vintage y de Época",
+          "section": "Design",
+          "title": "Gem Gossip",
+          "htmlUrl": "https://gemgossip.com/"
+        },
+        {
+          "file": "feeds_joyeria.xml",
+          "group": "Alta Joyería, Historia y Coleccionismo",
+          "section": "Design",
+          "title": "Gem Gossip",
+          "htmlUrl": "https://gemgossip.com/"
+        }
+      ],
+      "sections": [
+        "Design"
+      ]
+    },
+    {
+      "id": "OP018",
+      "name": "The Court Jeweller",
+      "section": "Design",
+      "url": "https://www.thecourtjeweller.com/",
+      "mode": "feed",
+      "feed": "https://www.thecourtjeweller.com/feed",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_antiguedades_joyeria_vintage.xml",
+          "group": "Joyería Antigua, Vintage y de Época",
+          "section": "Design",
+          "title": "The Court Jeweller",
+          "htmlUrl": "https://www.thecourtjeweller.com/"
+        }
+      ],
+      "sections": [
+        "Design"
+      ]
+    },
+    {
+      "id": "OP019",
+      "name": "A Journey Through Time (Lang Antiques)",
+      "section": "Design",
+      "url": "https://www.langantiques.com/university/",
+      "mode": "feed",
+      "feed": "https://www.langantiques.com/university/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_antiguedades_joyeria_vintage.xml",
+          "group": "Joyería Antigua, Vintage y de Época",
+          "section": "Design",
+          "title": "A Journey Through Time (Lang Antiques)",
+          "htmlUrl": "https://www.langantiques.com/university/"
+        }
+      ],
+      "sections": [
+        "Design"
+      ]
+    },
+    {
+      "id": "OP020",
+      "name": "Bentley & Skinner (Journal)",
+      "section": "Design",
+      "url": "https://www.bentley-skinner.co.uk/",
+      "mode": "feed",
+      "feed": "https://www.bentley-skinner.co.uk/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_antiguedades_joyeria_vintage.xml",
+          "group": "Joyería Antigua, Vintage y de Época",
+          "section": "Design",
+          "title": "Bentley & Skinner (Journal)",
+          "htmlUrl": "https://www.bentley-skinner.co.uk/"
+        }
+      ],
+      "sections": [
+        "Design"
+      ]
+    },
+    {
+      "id": "OP021",
+      "name": "Berganza (Antique Jewellery)",
+      "section": "Design",
+      "url": "https://www.berganza.com/blog/",
+      "mode": "feed",
+      "feed": "https://www.berganza.com/blog/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_antiguedades_joyeria_vintage.xml",
+          "group": "Joyería Antigua, Vintage y de Época",
+          "section": "Design",
+          "title": "Berganza (Antique Jewellery)",
+          "htmlUrl": "https://www.berganza.com/blog/"
+        }
+      ],
+      "sections": [
+        "Design"
+      ]
+    },
+    {
+      "id": "OP022",
+      "name": "Doyle New York (Jewelry & Antiques)",
+      "section": "Design",
+      "url": "https://doyle.com/",
+      "mode": "feed",
+      "feed": "https://doyle.com/feed",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_antiguedades_joyeria_vintage.xml",
+          "group": "Joyería Antigua, Vintage y de Época",
+          "section": "Design",
+          "title": "Doyle New York (Jewelry & Antiques)",
+          "htmlUrl": "https://doyle.com/"
+        }
+      ],
+      "sections": [
+        "Design"
+      ]
+    },
+    {
+      "id": "OP023",
+      "name": "Antiques Trade Gazette",
+      "section": "Markets",
+      "url": "https://www.antiquestradegazette.com/",
+      "mode": "feed",
+      "feed": "https://www.antiquestradegazette.com/rss/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_antiguedades_joyeria_vintage.xml",
+          "group": "Casas de Subastas y Mercado de Antigüedades",
+          "section": "Markets",
+          "title": "Antiques Trade Gazette",
+          "htmlUrl": "https://www.antiquestradegazette.com/"
+        }
+      ],
+      "sections": [
+        "Markets"
+      ]
+    },
+    {
+      "id": "OP024",
+      "name": "Maine Antique Digest",
+      "section": "Markets",
+      "url": "https://www.maineantiquedigest.com/",
+      "mode": "feed",
+      "feed": "https://www.maineantiquedigest.com/rss",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_antiguedades_joyeria_vintage.xml",
+          "group": "Casas de Subastas y Mercado de Antigüedades",
+          "section": "Markets",
+          "title": "Maine Antique Digest",
+          "htmlUrl": "https://www.maineantiquedigest.com/"
+        }
+      ],
+      "sections": [
+        "Markets"
+      ]
+    },
+    {
+      "id": "OP025",
+      "name": "Antiques and The Arts Weekly",
+      "section": "Markets",
+      "url": "https://www.antiquesandthearts.com/",
+      "mode": "feed",
+      "feed": "https://www.antiquesandthearts.com/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_antiguedades_joyeria_vintage.xml",
+          "group": "Casas de Subastas y Mercado de Antigüedades",
+          "section": "Markets",
+          "title": "Antiques and The Arts Weekly",
+          "htmlUrl": "https://www.antiquesandthearts.com/"
+        }
+      ],
+      "sections": [
+        "Markets"
+      ]
+    },
+    {
+      "id": "OP026",
+      "name": "1stDibs (The Study)",
+      "section": "Markets",
+      "url": "https://www.1stdibs.com/blogs/the-study/",
+      "mode": "feed",
+      "feed": "https://www.1stdibs.com/blogs/the-study/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_antiguedades_joyeria_vintage.xml",
+          "group": "Casas de Subastas y Mercado de Antigüedades",
+          "section": "Markets",
+          "title": "1stDibs (The Study)",
+          "htmlUrl": "https://www.1stdibs.com/blogs/the-study/"
+        }
+      ],
+      "sections": [
+        "Markets"
+      ]
+    },
+    {
+      "id": "OP027",
+      "name": "Victoria and Albert Museum (V&A Blog)",
+      "section": "Design",
+      "url": "https://www.vam.ac.uk/blog",
+      "mode": "feed",
+      "feed": "https://www.vam.ac.uk/blog/feed",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_antiguedades_joyeria_vintage.xml",
+          "group": "Museos, Artes Decorativas e Historia del Objeto",
+          "section": "Design",
+          "title": "Victoria and Albert Museum (V&A Blog)",
+          "htmlUrl": "https://www.vam.ac.uk/blog"
+        }
+      ],
+      "sections": [
+        "Design"
+      ]
+    },
+    {
+      "id": "OP028",
+      "name": "The Metropolitan Museum of Art (The Met)",
+      "section": "Design",
+      "url": "https://www.metmuseum.org/",
+      "mode": "feed",
+      "feed": "https://www.metmuseum.org/blogs/now-at-the-met/rss",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_antiguedades_joyeria_vintage.xml",
+          "group": "Museos, Artes Decorativas e Historia del Objeto",
+          "section": "Design",
+          "title": "The Metropolitan Museum of Art (The Met)",
+          "htmlUrl": "https://www.metmuseum.org/"
+        }
+      ],
+      "sections": [
+        "Design"
+      ]
+    },
+    {
+      "id": "OP029",
+      "name": "Cooper Hewitt, Smithsonian Design Museum",
+      "section": "Design",
+      "url": "https://www.cooperhewitt.org/",
+      "mode": "feed",
+      "feed": "https://www.cooperhewitt.org/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_antiguedades_joyeria_vintage.xml",
+          "group": "Museos, Artes Decorativas e Historia del Objeto",
+          "section": "Design",
+          "title": "Cooper Hewitt, Smithsonian Design Museum",
+          "htmlUrl": "https://www.cooperhewitt.org/"
+        }
+      ],
+      "sections": [
+        "Design"
+      ]
+    },
+    {
+      "id": "OP030",
+      "name": "Museo Nacional de Artes Decorativas (España)",
+      "section": "Design",
+      "url": "https://www.cultura.gob.es/mnartesdecorativas/",
+      "mode": "feed",
+      "feed": "https://www.cultura.gob.es/mnartesdecorativas/rss.xml",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_antiguedades_joyeria_vintage.xml",
+          "group": "Museos, Artes Decorativas e Historia del Objeto",
+          "section": "Design",
+          "title": "Museo Nacional de Artes Decorativas (España)",
+          "htmlUrl": "https://www.cultura.gob.es/mnartesdecorativas/"
+        }
+      ],
+      "sections": [
+        "Design"
+      ]
+    },
+    {
+      "id": "OP031",
+      "name": "Apollo Magazine (Art & Antiques)",
+      "section": "Design",
+      "url": "https://www.apollo-magazine.com/",
+      "mode": "feed",
+      "feed": "https://www.apollo-magazine.com/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_antiguedades_joyeria_vintage.xml",
+          "group": "Museos, Artes Decorativas e Historia del Objeto",
+          "section": "Design",
+          "title": "Apollo Magazine (Art & Antiques)",
+          "htmlUrl": "https://www.apollo-magazine.com/"
+        }
+      ],
+      "sections": [
+        "Design"
+      ]
+    },
+    {
+      "id": "OP032",
+      "name": "The Burlington Magazine",
+      "section": "Design",
+      "url": "https://www.burlington.org.uk/",
+      "mode": "feed",
+      "feed": "https://www.burlington.org.uk/rss",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_antiguedades_joyeria_vintage.xml",
+          "group": "Museos, Artes Decorativas e Historia del Objeto",
+          "section": "Design",
+          "title": "The Burlington Magazine",
+          "htmlUrl": "https://www.burlington.org.uk/"
+        }
+      ],
+      "sections": [
+        "Design"
+      ]
+    },
+    {
+      "id": "OP033",
+      "name": "INSTORE Magazine",
+      "section": "Industry",
+      "url": "https://www.instoremag.com/",
+      "mode": "feed",
+      "feed": "https://www.instoremag.com/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_finanzas_negocios_joyeria.xml",
+          "group": "Negocios, Retail y Estrategia Corporativa",
+          "section": "Industry",
+          "title": "INSTORE Magazine",
+          "htmlUrl": "https://www.instoremag.com/"
+        }
+      ],
+      "sections": [
+        "Industry"
+      ]
+    },
+    {
+      "id": "OP034",
+      "name": "Jewellery Focus",
+      "section": "Industry",
+      "url": "https://jewelleryfocus.co.uk/",
+      "mode": "feed",
+      "feed": "https://jewelleryfocus.co.uk/feed",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_finanzas_negocios_joyeria.xml",
+          "group": "Negocios, Retail y Estrategia Corporativa",
+          "section": "Industry",
+          "title": "Jewellery Focus",
+          "htmlUrl": "https://jewelleryfocus.co.uk/"
+        }
+      ],
+      "sections": [
+        "Industry"
+      ]
+    },
+    {
+      "id": "OP035",
+      "name": "IDEX Online",
+      "section": "Markets",
+      "url": "https://www.idexonline.com/",
+      "mode": "feed",
+      "feed": "https://www.idexonline.com/rss/news.xml",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_finanzas_negocios_joyeria.xml",
+          "group": "Mercados Financieros, Subastas y Valoración",
+          "section": "Markets",
+          "title": "IDEX Online",
+          "htmlUrl": "https://www.idexonline.com/"
+        },
+        {
+          "file": "feeds_materiales_joyeria.xml",
+          "group": "Diamantes Naturales, Sintéticos y Trazabilidad",
+          "section": "Materials",
+          "title": "IDEX Online (Diamond Prices & News)",
+          "htmlUrl": "https://www.idexonline.com/"
+        }
+      ],
+      "sections": [
+        "Markets",
+        "Materials"
+      ]
+    },
+    {
+      "id": "OP036",
+      "name": "Gemworld International (GemGuide)",
+      "section": "Markets",
+      "url": "https://www.gemguide.com/",
+      "mode": "feed",
+      "feed": "https://www.gemguide.com/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_finanzas_negocios_joyeria.xml",
+          "group": "Mercados Financieros, Subastas y Valoración",
+          "section": "Markets",
+          "title": "Gemworld International (GemGuide)",
+          "htmlUrl": "https://www.gemguide.com/"
+        }
+      ],
+      "sections": [
+        "Markets"
+      ]
+    },
+    {
+      "id": "OP037",
+      "name": "BullionVault - Gold & Silver News",
+      "section": "Markets",
+      "url": "https://www.bullionvault.com/gold-news",
+      "mode": "feed",
+      "feed": "https://www.bullionvault.com/gold-news/rss.xml",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_finanzas_negocios_joyeria.xml",
+          "group": "Mercados Financieros, Subastas y Valoración",
+          "section": "Markets",
+          "title": "BullionVault - Gold & Silver News",
+          "htmlUrl": "https://www.bullionvault.com/gold-news"
+        },
+        {
+          "file": "feeds_materiales_joyeria.xml",
+          "group": "Metales Preciosos, Plata y Platino (Mercado y Metalurgia)",
+          "section": "Markets",
+          "title": "BullionVault (Gold & Silver News)",
+          "htmlUrl": "https://www.bullionvault.com/gold-news"
+        }
+      ],
+      "sections": [
+        "Markets"
+      ]
+    },
+    {
+      "id": "OP038",
+      "name": "Mining.com - Precious Metals",
+      "section": "Materials",
+      "url": "https://www.mining.com/commodity/precious-metals/",
+      "mode": "feed",
+      "feed": "https://www.mining.com/commodity/precious-metals/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_finanzas_negocios_joyeria.xml",
+          "group": "Cadenas de Suministro, Minería y Comercio Global",
+          "section": "Materials",
+          "title": "Mining.com - Precious Metals",
+          "htmlUrl": "https://www.mining.com/commodity/precious-metals/"
+        },
+        {
+          "file": "feeds_materiales_joyeria.xml",
+          "group": "Metales Preciosos, Plata y Platino (Mercado y Metalurgia)",
+          "section": "Markets",
+          "title": "Precious Metals (Mining.com)",
+          "htmlUrl": "https://www.mining.com/commodity/precious-metals/"
+        }
+      ],
+      "sections": [
+        "Materials",
+        "Markets"
+      ]
+    },
+    {
+      "id": "OP039",
+      "name": "Rough&Polished",
+      "section": "Materials",
+      "url": "https://www.rough-polished.com/",
+      "mode": "feed",
+      "feed": "https://www.rough-polished.com/en/rss/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_finanzas_negocios_joyeria.xml",
+          "group": "Cadenas de Suministro, Minería y Comercio Global",
+          "section": "Materials",
+          "title": "Rough&Polished",
+          "htmlUrl": "https://www.rough-polished.com/"
+        },
+        {
+          "file": "feeds_materiales_joyeria.xml",
+          "group": "Diamantes Naturales, Sintéticos y Trazabilidad",
+          "section": "Materials",
+          "title": "Rough&Polished (Diamond Market)",
+          "htmlUrl": "https://www.rough-polished.com/"
+        }
+      ],
+      "sections": [
+        "Materials"
+      ]
+    },
+    {
+      "id": "OP040",
+      "name": "World Gold Council (Goldhub)",
+      "section": "Materials",
+      "url": "https://www.gold.org/",
+      "mode": "feed",
+      "feed": "https://www.gold.org/rss.xml",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_finanzas_negocios_joyeria.xml",
+          "group": "Cadenas de Suministro, Minería y Comercio Global",
+          "section": "Materials",
+          "title": "World Gold Council (Goldhub)",
+          "htmlUrl": "https://www.gold.org/"
+        },
+        {
+          "file": "feeds_materiales_joyeria.xml",
+          "group": "Metales Preciosos, Plata y Platino (Mercado y Metalurgia)",
+          "section": "Markets",
+          "title": "World Gold Council (Goldhub)",
+          "htmlUrl": "https://www.gold.org/"
+        }
+      ],
+      "sections": [
+        "Materials",
+        "Markets"
+      ]
+    },
+    {
+      "id": "OP041",
+      "name": "Kitco News - Commodities",
+      "section": "Materials",
+      "url": "https://www.kitco.com/",
+      "mode": "feed",
+      "feed": "https://www.kitco.com/rss/category/commodities",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_finanzas_negocios_joyeria.xml",
+          "group": "Cadenas de Suministro, Minería y Comercio Global",
+          "section": "Materials",
+          "title": "Kitco News - Commodities",
+          "htmlUrl": "https://www.kitco.com/"
+        },
+        {
+          "file": "feeds_materiales_joyeria.xml",
+          "group": "Metales Preciosos, Plata y Platino (Mercado y Metalurgia)",
+          "section": "Markets",
+          "title": "Kitco News (Gold, Silver, Platinum)",
+          "htmlUrl": "https://www.kitco.com/"
+        }
+      ],
+      "sections": [
+        "Materials",
+        "Markets"
+      ]
+    },
+    {
+      "id": "OP042",
+      "name": "National Association of Jewellers (NAJ)",
+      "section": "Materials",
+      "url": "https://www.naj.co.uk/",
+      "mode": "feed",
+      "feed": "https://www.naj.co.uk/news/rss",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_finanzas_negocios_joyeria.xml",
+          "group": "Regulación, Trazabilidad y Normativa Sectorial",
+          "section": "Materials",
+          "title": "National Association of Jewellers (NAJ)",
+          "htmlUrl": "https://www.naj.co.uk/"
+        },
+        {
+          "file": "feeds_joyeria.xml",
+          "group": "Industria, Mercado y Gemología",
+          "section": "Industry",
+          "title": "The Jeweller Blog (NAJ)",
+          "htmlUrl": "https://www.naj.co.uk/"
+        }
+      ],
+      "sections": [
+        "Materials",
+        "Industry"
+      ]
+    },
+    {
+      "id": "OP043",
+      "name": "AGTA (American Gem Trade Association)",
+      "section": "Materials",
+      "url": "https://agta.org/",
+      "mode": "feed",
+      "feed": "https://agta.org/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_finanzas_negocios_joyeria.xml",
+          "group": "Regulación, Trazabilidad y Normativa Sectorial",
+          "section": "Materials",
+          "title": "AGTA (American Gem Trade Association)",
+          "htmlUrl": "https://agta.org/"
+        },
+        {
+          "file": "feeds_materiales_joyeria.xml",
+          "group": "Piedras Preciosas, Semipreciosas y Mineralogía",
+          "section": "Materials",
+          "title": "AGTA (American Gem Trade Association)",
+          "htmlUrl": "https://agta.org/"
+        }
+      ],
+      "sections": [
+        "Materials"
+      ]
+    },
+    {
+      "id": "OP044",
+      "name": "Johnson Matthey (PGM & Platinum)",
+      "section": "Markets",
+      "url": "https://matthey.com/",
+      "mode": "feed",
+      "feed": "https://matthey.com/rss",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_materiales_joyeria.xml",
+          "group": "Metales Preciosos, Plata y Platino (Mercado y Metalurgia)",
+          "section": "Markets",
+          "title": "Johnson Matthey (PGM & Platinum)",
+          "htmlUrl": "https://matthey.com/"
+        }
+      ],
+      "sections": [
+        "Markets"
+      ]
+    },
+    {
+      "id": "OP045",
+      "name": "GIA (Gemological Institute of America)",
+      "section": "Materials",
+      "url": "https://www.gia.edu/gia-news-research",
+      "mode": "feed",
+      "feed": "https://www.gia.edu/gia-news-research/rss",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_materiales_joyeria.xml",
+          "group": "Gemología Científica e Investigación",
+          "section": "Materials",
+          "title": "GIA (Gemological Institute of America)",
+          "htmlUrl": "https://www.gia.edu/gia-news-research"
+        }
+      ],
+      "sections": [
+        "Materials"
+      ]
+    },
+    {
+      "id": "OP046",
+      "name": "International Gem Society (IGS)",
+      "section": "Materials",
+      "url": "https://www.gemsociety.org/",
+      "mode": "feed",
+      "feed": "https://www.gemsociety.org/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_materiales_joyeria.xml",
+          "group": "Gemología Científica e Investigación",
+          "section": "Materials",
+          "title": "International Gem Society (IGS)",
+          "htmlUrl": "https://www.gemsociety.org/"
+        }
+      ],
+      "sections": [
+        "Materials"
+      ]
+    },
+    {
+      "id": "OP047",
+      "name": "Mindat.org (Mineralogy & Gemstones)",
+      "section": "Materials",
+      "url": "https://www.mindat.org/",
+      "mode": "feed",
+      "feed": "https://www.mindat.org/rss.php",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_materiales_joyeria.xml",
+          "group": "Piedras Preciosas, Semipreciosas y Mineralogía",
+          "section": "Materials",
+          "title": "Mindat.org (Mineralogy & Gemstones)",
+          "htmlUrl": "https://www.mindat.org/"
+        }
+      ],
+      "sections": [
+        "Materials"
+      ]
+    },
+    {
+      "id": "OP048",
+      "name": "Gemfields (Emeralds & Rubies)",
+      "section": "Materials",
+      "url": "https://gemfields.com/",
+      "mode": "feed",
+      "feed": "https://gemfields.com/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_materiales_joyeria.xml",
+          "group": "Piedras Preciosas, Semipreciosas y Mineralogía",
+          "section": "Materials",
+          "title": "Gemfields (Emeralds & Rubies)",
+          "htmlUrl": "https://gemfields.com/"
+        }
+      ],
+      "sections": [
+        "Materials"
+      ]
+    },
+    {
+      "id": "OP049",
+      "name": "InColor Magazine (ICA - Colored Gemstones)",
+      "section": "Materials",
+      "url": "https://www.gemstone.org/",
+      "mode": "feed",
+      "feed": "https://www.gemstone.org/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_materiales_joyeria.xml",
+          "group": "Piedras Preciosas, Semipreciosas y Mineralogía",
+          "section": "Materials",
+          "title": "InColor Magazine (ICA - Colored Gemstones)",
+          "htmlUrl": "https://www.gemstone.org/"
+        }
+      ],
+      "sections": [
+        "Materials"
+      ]
+    },
+    {
+      "id": "OP050",
+      "name": "Geology.com (Gemstones & Minerals)",
+      "section": "Materials",
+      "url": "https://geology.com/",
+      "mode": "feed",
+      "feed": "https://geology.com/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_materiales_joyeria.xml",
+          "group": "Piedras Preciosas, Semipreciosas y Mineralogía",
+          "section": "Materials",
+          "title": "Geology.com (Gemstones & Minerals)",
+          "htmlUrl": "https://geology.com/"
+        }
+      ],
+      "sections": [
+        "Materials"
+      ]
+    },
+    {
+      "id": "OP051",
+      "name": "Natural Diamond Council",
+      "section": "Materials",
+      "url": "https://www.naturaldiamonds.com/",
+      "mode": "feed",
+      "feed": "https://www.naturaldiamonds.com/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_materiales_joyeria.xml",
+          "group": "Diamantes Naturales, Sintéticos y Trazabilidad",
+          "section": "Materials",
+          "title": "Natural Diamond Council",
+          "htmlUrl": "https://www.naturaldiamonds.com/"
+        }
+      ],
+      "sections": [
+        "Materials"
+      ]
+    },
+    {
+      "id": "OP052",
+      "name": "Current Obsession",
+      "section": "Design",
+      "url": "https://current-obsession.com/",
+      "mode": "feed",
+      "feed": "https://current-obsession.com/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_joyeria.xml",
+          "group": "Diseño Contemporáneo, Arte y Crítica",
+          "section": "Design",
+          "title": "Current Obsession",
+          "htmlUrl": "https://current-obsession.com/"
+        }
+      ],
+      "sections": [
+        "Design"
+      ]
+    },
+    {
+      "id": "OP053",
+      "name": "Designboom (Sección Joyería)",
+      "section": "Design",
+      "url": "https://www.designboom.com/tag/jewelry/",
+      "mode": "feed",
+      "feed": "https://www.designboom.com/tag/jewelry/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_joyeria.xml",
+          "group": "Diseño Contemporáneo, Arte y Crítica",
+          "section": "Design",
+          "title": "Designboom (Sección Joyería)",
+          "htmlUrl": "https://www.designboom.com/tag/jewelry/"
+        }
+      ],
+      "sections": [
+        "Design"
+      ]
+    },
+    {
+      "id": "OP054",
+      "name": "Rapaport (Diamonds.net)",
+      "section": "Industry",
+      "url": "https://www.diamonds.net/",
+      "mode": "feed",
+      "feed": "https://www.diamonds.net/Rss/News.aspx",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_joyeria.xml",
+          "group": "Industria, Mercado y Gemología",
+          "section": "Industry",
+          "title": "Rapaport (Diamonds.net)",
+          "htmlUrl": "https://www.diamonds.net/"
+        }
+      ],
+      "sections": [
+        "Industry"
+      ]
+    },
+    {
+      "id": "OP055",
+      "name": "A Collected Man (Journal)",
+      "section": "Design",
+      "url": "https://www.acollectedman.com/blogs/journal",
+      "mode": "feed",
+      "feed": "https://www.acollectedman.com/blogs/journal.atom",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_joyeria.xml",
+          "group": "Alta Joyería, Historia y Coleccionismo",
+          "section": "Design",
+          "title": "A Collected Man (Journal)",
+          "htmlUrl": "https://www.acollectedman.com/blogs/journal"
+        }
+      ],
+      "sections": [
+        "Design"
+      ]
+    },
+    {
+      "id": "OP056",
+      "name": "Katerina Perez",
+      "section": "Design",
+      "url": "https://www.katerinaperez.com/",
+      "mode": "feed",
+      "feed": "https://www.katerinaperez.com/rss",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_joyeria.xml",
+          "group": "Alta Joyería, Historia y Coleccionismo",
+          "section": "Design",
+          "title": "Katerina Perez",
+          "htmlUrl": "https://www.katerinaperez.com/"
+        }
+      ],
+      "sections": [
+        "Design"
+      ]
+    },
+    {
+      "id": "OP057",
+      "name": "Ganoksin (Orchid)",
+      "section": "Materials",
+      "url": "https://www.ganoksin.com/",
+      "mode": "feed",
+      "feed": "https://www.ganoksin.com/feed/",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_joyeria.xml",
+          "group": "Técnica, Taller y Oficio (Orfebrería)",
+          "section": "Materials",
+          "title": "Ganoksin (Orchid)",
+          "htmlUrl": "https://www.ganoksin.com/"
+        }
+      ],
+      "sections": [
+        "Materials"
+      ]
+    },
+    {
+      "id": "OP058",
+      "name": "Rio Grande (The Studio)",
+      "section": "Materials",
+      "url": "https://www.riogrande.com/knowledge-hub",
+      "mode": "feed",
+      "feed": "https://www.riogrande.com/knowledge-hub/rss",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_joyeria.xml",
+          "group": "Técnica, Taller y Oficio (Orfebrería)",
+          "section": "Materials",
+          "title": "Rio Grande (The Studio)",
+          "htmlUrl": "https://www.riogrande.com/knowledge-hub"
+        }
+      ],
+      "sections": [
+        "Materials"
+      ]
+    },
+    {
+      "id": "OP059",
+      "name": "Halstead Bead Blog",
+      "section": "Materials",
+      "url": "https://www.halsteadbead.com/blogs/news",
+      "mode": "feed",
+      "feed": "https://www.halsteadbead.com/blogs/news.atom",
+      "verification": "user_supplied_endpoint_pending_runtime_test",
+      "rights": "metadata and links only; verify terms before further reuse",
+      "opml_memberships": [
+        {
+          "file": "feeds_joyeria.xml",
+          "group": "Técnica, Taller y Oficio (Orfebrería)",
+          "section": "Materials",
+          "title": "Halstead Bead Blog",
+          "htmlUrl": "https://www.halsteadbead.com/blogs/news"
+        }
+      ],
+      "sections": [
+        "Materials"
+      ]
     }
-  ]
+  ],
+  "opml_import": {
+    "date": "2026-12-02",
+    "entries": 93,
+    "distinct_supplied_endpoints": 76,
+    "previous_catalog_size": 48,
+    "merged_existing": 17,
+    "added": 59,
+    "total": 107,
+    "scope": "Intake only; the presence of a URL does not establish availability, completeness, relevance or redistribution rights."
+  }
 }
