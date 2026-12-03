@@ -1,0 +1,75 @@
+{
+  "collected_at": "2026-12-03T04:01:48+00:00",
+  "new": 112,
+  "total": 112,
+  "sources": [
+    {
+      "id": "J01",
+      "state": "ok",
+      "feed": "https://www.jewellermagazine.com/rss/jewellery-business.xml",
+      "items": 30
+    },
+    {
+      "id": "J02",
+      "state": "ok",
+      "feed": "https://www.jewellermagazine.com/rss/jewellery-trends.xml",
+      "items": 30
+    },
+    {
+      "id": "J03",
+      "state": "error",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "J04",
+      "state": "ok",
+      "feed": "https://www.jckonline.com/feed/",
+      "items": 0
+    },
+    {
+      "id": "J05",
+      "state": "no_discovered_feed"
+    },
+    {
+      "id": "J06",
+      "state": "error",
+      "error": "HTTP Error 403: HTTP Forbidden"
+    },
+    {
+      "id": "J07",
+      "state": "ok",
+      "feed": "https://jewelleryoutlook.com/feed/",
+      "items": 10
+    },
+    {
+      "id": "J08",
+      "state": "no_discovered_feed"
+    },
+    {
+      "id": "M04",
+      "state": "ok",
+      "feed": "https://silverinstitute.org/feed/",
+      "items": 10
+    },
+    {
+      "id": "G02",
+      "state": "ok",
+      "feed": "https://www.ssef.ch/feed/",
+      "items": 10
+    },
+    {
+      "id": "G04",
+      "state": "ok",
+      "feed": "https://gem-a.com/feed/",
+      "items": 10
+    },
+    {
+      "id": "D01",
+      "state": "ok",
+      "feed": "https://artjewelryforum.org/feed/",
+      "items": 12
+    }
+  ],
+  "manual_sources": 36,
+  "healthy_feeds": 8
+}
