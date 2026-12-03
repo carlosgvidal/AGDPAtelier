@@ -240,3 +240,7 @@ Dirección recuerda que generación y encargos pertenecen a una misma sección. 
 ### Edición de la definición de la práctica — 3 de diciembre de 2026
 
 Por aprobación de Dirección, se sustituye el titular del bloque de identidad por «An independent practice devoted to the design and study of jewelry.» El texto establece la relación entre Atelier e Intelligence: «Through Atelier, we give form to ideas in sterling silver. Through Intelligence, we examine the materials, techniques, economies and cultural meanings of jewelry.» La segunda frase articula forma, significado, valor y vida cotidiana: «Our work begins with an interest in how objects acquire form, meaning and value, and how they become part of our lives.» Los tres accesos se denominan «Enter Atelier», «Explore Intelligence» y «Discover Singular Works»; conservan las anclas #dialogue, #intelligence y #singular-works. Se conserva la composición asimétrica y no se intervienen otras secciones ni el sitio oficial. La comprobación visual queda pendiente.
+
+### Edición de Intelligence — 3 de diciembre de 2026
+
+Por aprobación de Dirección, la bajada editorial de Intelligence pasa de «Original reporting & analysis» a «Understanding jewelry beyond the object.» El enlace «The edition» se sustituye por «Read Intelligence», conservando el destino intelligence/. Se mantienen el titular, la retícula y todos los contenidos periodísticos sin modificaciones. La comprobación visual queda pendiente.
