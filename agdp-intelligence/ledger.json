@@ -365,6 +365,24 @@
       "body": "agdp-intelligence/content/AGDP-20261202-012/article.md",
       "latest_sha": "a5bf3fe51ab8d58e7856d6c74e73648480c6b340",
       "pending_reason": null
+    },
+    "AGDP-20261203-001": {
+      "state": "sufficient",
+      "title": "State of Jewellery 2025 research: gold consumption and fabrication",
+      "section": "Research",
+      "dossier": "agdp-intelligence/dossiers/AGDP-20261203-001.md",
+      "sources": [
+        "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2025",
+        "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2025/jewellery",
+        "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2024",
+        "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2024/jewellery"
+      ],
+      "report_period": "annual-2025",
+      "checks": {
+        "indexed_source_read": true,
+        "arithmetic_checked": true,
+        "publication": false
+      }
     }
   },
   "reports": {
@@ -406,9 +424,12 @@
     },
     "annual-2025": {
       "type": "State of Jewellery",
-      "state": "blocked",
-      "pending_reason": "No annual cross-sector dataset assembled; calendar 2026 remains incomplete.",
-      "checked_at": "2026-12-02"
+      "state": "sufficient",
+      "pending_reason": null,
+      "checked_at": "2026-12-03",
+      "previous_pending_reason": "No annual cross-sector dataset assembled; calendar 2026 remains incomplete.",
+      "research_dossier": "agdp-intelligence/dossiers/AGDP-20261203-001.md",
+      "scope": "2025 annual gold jewellery consumption and fabrication, geographic contribution and demand composition"
     }
   },
   "public_release_authorized": false
