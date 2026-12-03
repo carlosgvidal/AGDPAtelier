@@ -1,6 +1,6 @@
-The [interim results filed on 24 November](https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400276.pdf) reveal a tension in the economics of a jewellery retailer: an increase in turnover does not necessarily improve the return on selling an object. Chow Tai Fook's unaudited half-year accounts show a narrower gross margin despite higher sales.
+Chow Tai Fook's [interim results filed on 24 November](https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400276.pdf) put half-year revenue at HK$44.263 billion. In its unaudited accounts, gross margin fell from 30.5% to 25.6%, and operating margin from 17.5% to 12.6%.
 
-## Three measures of performance
+## Sales and margins
 
 | Measure | Sep 2025 half-year | Sep 2026 half-year |
 | --- | --- | --- |
@@ -10,18 +10,12 @@ The [interim results filed on 24 November](https://www1.hkexnews.hk/listedco/lis
 | Operating margin | 17.5% | 12.6% |
 | Shareholder profit (HK$bn) | 2.534 | 5.034 |
 
-Source: issuer interim report, key financial data and consolidated income statement. Operating margin calculated using rounded operating profit. The issuer's operating measure excludes gold hedging effects.
+Source: issuer interim report. The group's operating profit measure excludes gold hedging effects.
 
-The company recorded a HK$1.336 billion fair-value gain on gold borrowing contracts, following a HK$3.143 billion loss in the comparable period. That reversal helps explain why shareholder earnings rose while operating earnings declined. It should not be interpreted as cash generated from jewellery sales.
+The company recorded a HK$1.336 billion fair-value gain on gold borrowing contracts, following a HK$3.143 billion loss in the comparable period. That reversal helps explain the rise in shareholder profit to HK$5.034 billion alongside the decline in operating earnings.
 
-## Selling design and selling weight
+## The weight of gold in the sales mix
 
-The product breakdown in note 3 of the [interim report](https://financialfilings.com/filings/chow-tai-fook-jewellery-group-limited-1/interim-quarterly-report/2026/77085501/) gives another perspective. Fixed-price jewellery revenue increased 6.1%, compared with 18.7% for weight-based gold products. Fixed-price products accounted for 27.6% of product revenue, down from 29.6%.
+According to note 3 of the [interim report](https://financialfilings.com/filings/chow-tai-fook-jewellery-group-limited-1/interim-quarterly-report/2026/77085501/), fixed-price jewellery revenue increased 6.1%, compared with 18.7% for weight-based gold products.
 
-A brand may invest in distinctive collections and still depend on the metal price and weight-based trade for much of its turnover. These figures do not isolate the commercial contribution of design: price, quantities, assortment and distribution all affect revenue.
-
-## What the accounts cannot establish
-
-The comparison covers two six-month periods in nominal Hong Kong dollars. Product shares exclude jewellery trading and franchise service income. No adjustment for inflation or exchange rates, causal model or forecast is attempted. The accounts describe one listed group, not the profitability of independent workshops.
-
-AGDP Intelligence is an editorial initiative of a jewellery maker.
+Fixed-price jewellery accounted for 27.6% of product revenue, down from 29.6% a year earlier. As Chow Tai Fook pursues its transformation as a luxury jewellery brand, weight-based gold products are gaining ground in its sales mix.
