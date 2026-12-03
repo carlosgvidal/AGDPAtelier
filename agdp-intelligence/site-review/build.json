@@ -1,12 +1,23 @@
 {
   "mode": "preview",
-  "articles": 2,
+  "articles": 7,
   "routes": [
+    "design/doha-around-the-world-in-jewellery-material-culture.html",
+    "markets/platinum-deficit-jewellery-fabrication-2027-outlook.html",
+    "materials/kagem-emerald-auction-november-2026.html",
+    "materials/gia-diamond-fluorescence-daylight-appearance.html",
+    "industry/signet-sales-operating-profit-q3-fy2027.html",
     "industry/chow-tai-fook-interim-operating-margin-2026.html",
     "markets/gold-jewellery-volume-value-q3-2026.html"
   ],
   "versions": {
     "AGDP-20261202-001": "523fc859113af04d80387c414bdf0df4178f0c9c6a9d46d29c31d825c2269609",
-    "AGDP-20261202-002": "410df4b1eaba714977ad061efbd604eccad3c59b64a6982aefd13688b6efa205"
-  }
+    "AGDP-20261202-002": "410df4b1eaba714977ad061efbd604eccad3c59b64a6982aefd13688b6efa205",
+    "AGDP-20261202-003": "41e749acbfaa37ed145375916dd340fa96ff0af743c59b97791dab40895783dd",
+    "AGDP-20261202-004": "c0bf49962d30171a319a4262069f0a50cfedb3c425f9517e7c6d09f44fdbbd9e",
+    "AGDP-20261202-005": "df1fe13b3fa14ceac13b4ac2184474887be74a721f2790c9f08e7a2f645f0af5",
+    "AGDP-20261202-006": "b020e18eb6e03c35c309da3139723542ff839e71ada86a81bf76023f809c5016",
+    "AGDP-20261202-007": "9930ef62e8f4859f2ad7b4f4e8b21b9266ba24bc3bd5fdb295a969666870b4a2"
+  },
+  "source_commit": "35f368169520b71795d4936581122ac8dd893a19"
 }
