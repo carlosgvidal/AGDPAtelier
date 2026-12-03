@@ -43,6 +43,22 @@
       },
       "fiche": "agdp-intelligence/content/AGDP-20261202-002/meta.json",
       "body": "agdp-intelligence/content/AGDP-20261202-002/article.md"
+    },
+    "AGDP-20261202-003": {
+      "state": "sufficient",
+      "title": "Signet: declining sales, rising operating earnings",
+      "section": "Industry",
+      "dossier": "agdp-intelligence/dossiers/AGDP-20261202-003.md",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/832988/000083298826000291/sig-20261031.htm",
+        "https://www.sec.gov/Archives/edgar/data/832988/000083298826000290/fy27ex99112x02x26pressrele.htm",
+        "https://www.signetjewelers.com/investors/financial-news-releases/financial-news-release/2026/Signet-Jewelers-Reports-Second-Quarter-Fiscal-2027-Results/default.aspx"
+      ],
+      "checks": {
+        "source_readback": true,
+        "arithmetic_checked": true,
+        "publication": false
+      }
     }
   },
   "reports": {},
