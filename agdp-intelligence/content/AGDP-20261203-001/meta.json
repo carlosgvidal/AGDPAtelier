@@ -1,0 +1,32 @@
+{
+  "id": "AGDP-20261203-001",
+  "title": "State of Jewellery 2025: less gold, greater nominal value",
+  "section": "Research",
+  "type": "State of Jewellery",
+  "genre": "report",
+  "language": "en",
+  "slug": "state-of-jewellery-2025-gold-demand",
+  "status": "ready_for_review",
+  "author": "AGDP Intelligence",
+  "editorial_date": "2026-12-03",
+  "description": "Global gold jewellery consumption fell 18.3% in 2025, yet its nominal demand value rose 18% to US$172 billion, according to the World Gold Council.",
+  "lede": "Global gold jewellery consumption fell 18.3% in 2025, yet its nominal demand value rose 18% to US$172 billion, according to the World Gold Council.",
+  "sources": [
+    {
+      "name": "World Gold Council — annual or quarterly report",
+      "url": "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2025"
+    },
+    {
+      "name": "World Gold Council — jewellery analysis",
+      "url": "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2025/jewellery"
+    },
+    {
+      "name": "World Gold Council — comparative report or outlook",
+      "url": "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2024"
+    },
+    {
+      "name": "World Gold Council — supporting report",
+      "url": "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2024/jewellery"
+    }
+  ]
+}
