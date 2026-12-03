@@ -1,7 +1,7 @@
 {
-  "collected_at": "2026-12-03T04:01:48+00:00",
-  "new": 112,
-  "total": 112,
+  "collected_at": "2026-12-03T04:33:27+00:00",
+  "new": 294,
+  "total": 406,
   "sources": [
     {
       "id": "J01",
@@ -28,7 +28,8 @@
     },
     {
       "id": "J05",
-      "state": "no_discovered_feed"
+      "state": "error",
+      "error": "HTTP Error 404: Not Found"
     },
     {
       "id": "J06",
@@ -46,6 +47,16 @@
       "state": "no_discovered_feed"
     },
     {
+      "id": "J09",
+      "state": "error",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "J10",
+      "state": "error",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
       "id": "M04",
       "state": "ok",
       "feed": "https://silverinstitute.org/feed/",
@@ -58,6 +69,11 @@
       "items": 10
     },
     {
+      "id": "G03",
+      "state": "error",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
       "id": "G04",
       "state": "ok",
       "feed": "https://gem-a.com/feed/",
@@ -68,8 +84,351 @@
       "state": "ok",
       "feed": "https://artjewelryforum.org/feed/",
       "items": 12
+    },
+    {
+      "id": "D02",
+      "state": "error",
+      "error": "DTD/entity not permitted"
+    },
+    {
+      "id": "D03",
+      "state": "error",
+      "error": "DTD/entity not permitted"
+    },
+    {
+      "id": "D04",
+      "state": "error",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "A01",
+      "state": "error",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "A03",
+      "state": "error",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "OP001",
+      "state": "error",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "OP002",
+      "state": "ok",
+      "feed": "https://cpp-luxury.com/feed/",
+      "items": 40
+    },
+    {
+      "id": "OP003",
+      "state": "ok",
+      "feed": "https://www.glossy.co/feed/",
+      "items": 20
+    },
+    {
+      "id": "OP004",
+      "state": "error",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "OP005",
+      "state": "ok",
+      "feed": "https://luxus-plus.com/en/feed/",
+      "items": 10
+    },
+    {
+      "id": "OP006",
+      "state": "ok",
+      "feed": "https://www.hodinkee.com/articles/rss.xml",
+      "items": 10
+    },
+    {
+      "id": "OP007",
+      "state": "ok",
+      "feed": "https://monochrome-watches.com/feed/",
+      "items": 10
+    },
+    {
+      "id": "OP008",
+      "state": "error",
+      "error": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+    },
+    {
+      "id": "OP009",
+      "state": "error",
+      "error": "HTTP Error 403: HTTP Forbidden"
+    },
+    {
+      "id": "OP010",
+      "state": "ok",
+      "feed": "https://robbreport.com/style/jewelry/feed/",
+      "items": 10
+    },
+    {
+      "id": "OP011",
+      "state": "error",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "OP012",
+      "state": "ok",
+      "feed": "https://www.highsnobiety.com/feeds/rss",
+      "items": 10
+    },
+    {
+      "id": "OP013",
+      "state": "error",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "OP014",
+      "state": "error",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "OP015",
+      "state": "error",
+      "error": "no element found: line 1, column 0"
+    },
+    {
+      "id": "OP016",
+      "state": "ok",
+      "feed": "https://www.rebag.com/thevault/feed/",
+      "items": 10
+    },
+    {
+      "id": "OP017",
+      "state": "ok",
+      "feed": "https://gemgossip.com/feed/",
+      "items": 10
+    },
+    {
+      "id": "OP018",
+      "state": "ok",
+      "feed": "https://www.thecourtjeweller.com/feed",
+      "items": 10
+    },
+    {
+      "id": "OP019",
+      "state": "ok",
+      "feed": "https://www.langantiques.com/university/feed/",
+      "items": 10
+    },
+    {
+      "id": "OP020",
+      "state": "error",
+      "error": "DTD/entity not permitted"
+    },
+    {
+      "id": "OP021",
+      "state": "error",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "OP022",
+      "state": "error",
+      "error": "DTD/entity not permitted"
+    },
+    {
+      "id": "OP023",
+      "state": "error",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "OP024",
+      "state": "error",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "OP025",
+      "state": "ok",
+      "feed": "https://antiquesandthearts.com/feed/",
+      "items": 10
+    },
+    {
+      "id": "OP026",
+      "state": "ok",
+      "feed": "https://www.1stdibs.com/blogs/the-study/feed/",
+      "items": 10
+    },
+    {
+      "id": "OP027",
+      "state": "ok",
+      "feed": "https://www.vam.ac.uk/blog/feed",
+      "items": 12
+    },
+    {
+      "id": "OP028",
+      "state": "error",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "id": "OP029",
+      "state": "ok",
+      "feed": "https://www.cooperhewitt.org/feed/",
+      "items": 10
+    },
+    {
+      "id": "OP030",
+      "state": "error",
+      "error": "DTD/entity not permitted"
+    },
+    {
+      "id": "OP031",
+      "state": "error",
+      "error": "HTTP Error 500: Internal Server Error"
+    },
+    {
+      "id": "OP032",
+      "state": "error",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "OP033",
+      "state": "ok",
+      "feed": "https://instoremag.com/feed/",
+      "items": 10
+    },
+    {
+      "id": "OP034",
+      "state": "ok",
+      "feed": "https://www.jewelleryfocus.co.uk/feed",
+      "items": 10
+    },
+    {
+      "id": "OP035",
+      "state": "error",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "OP036",
+      "state": "error",
+      "error": "junk after document element: line 441, column 0"
+    },
+    {
+      "id": "OP037",
+      "state": "error",
+      "error": "HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "OP038",
+      "state": "error",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "OP039",
+      "state": "error",
+      "error": "DTD/entity not permitted"
+    },
+    {
+      "id": "OP040",
+      "state": "ok",
+      "feed": "https://www.gold.org/rss.xml",
+      "items": 10
+    },
+    {
+      "id": "OP041",
+      "state": "error",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "OP042",
+      "state": "error",
+      "error": "DTD/entity not permitted"
+    },
+    {
+      "id": "OP043",
+      "state": "ok",
+      "feed": "https://agta.org/feed/",
+      "items": 12
+    },
+    {
+      "id": "OP044",
+      "state": "error",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "OP045",
+      "state": "error",
+      "error": "The read operation timed out"
+    },
+    {
+      "id": "OP046",
+      "state": "ok",
+      "feed": "https://www.gemsociety.org/feed/",
+      "items": 10
+    },
+    {
+      "id": "OP047",
+      "state": "error",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "OP048",
+      "state": "error",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "OP049",
+      "state": "error",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "OP050",
+      "state": "error",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "OP051",
+      "state": "ok",
+      "feed": "https://thediamondcollective.world/feed/",
+      "items": 10
+    },
+    {
+      "id": "OP052",
+      "state": "ok",
+      "feed": "https://current-obsession.com/feed/",
+      "items": 10
+    },
+    {
+      "id": "OP053",
+      "state": "error",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "OP054",
+      "state": "error",
+      "error": "<urlopen error [Errno -2] Name or service not known>"
+    },
+    {
+      "id": "OP055",
+      "state": "ok",
+      "feed": "https://www.acollectedman.com/blogs/journal.atom",
+      "items": 30
+    },
+    {
+      "id": "OP056",
+      "state": "error",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "OP057",
+      "state": "error",
+      "error": "not well-formed (invalid token): line 76, column 70"
+    },
+    {
+      "id": "OP058",
+      "state": "error",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "OP059",
+      "state": "error",
+      "error": "HTTP Error 404: Not Found"
     }
   ],
-  "manual_sources": 36,
-  "healthy_feeds": 8
+  "manual_sources": 28,
+  "healthy_feeds": 31
 }
