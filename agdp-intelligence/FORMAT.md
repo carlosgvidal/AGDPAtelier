@@ -4,3 +4,5 @@ Each ID directory contains meta.json (copy AGDP-20261202-001/meta.json as exampl
 Cover illustration: declare cover {file,alt,credit,width,height,concept}; file must exist in assets/ and be listed in meta.assets. Original generated illustrations credited accurately. Follow ART-DIRECTION.md. Do not duplicate cover in article.md. Cover automatically appears in home, archive and article. Section labels stay as metadata; public navigation Home/Archive/Search.
 
 For original reports, set `genre` to `report` and use the actual report type in `type`. Reports follow the same editorial approval and cover standards as articles; the homepage selects them separately.
+
+Current rule: no cover or illustration required; do not create visual_pending or new illustrative assets. Historical assets may remain. Actual research tables/analytical graphics only when warranted.

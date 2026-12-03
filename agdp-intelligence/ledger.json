@@ -15,11 +15,10 @@
         "source_readback": true,
         "arithmetic_checked": true,
         "publication": false,
-        "rendered_visual_review": false,
         "generated_preview_pending": true,
         "preview_run": 47036073199,
         "editorial_revision": "2026-12-02 — non-defensive prose; actual second edit",
-        "cover": "actual verified 384px review WebP; visual review pending"
+        "cover_history": "actual verified 384px review WebP; visual review pending"
       },
       "fiche": "agdp-intelligence/content/AGDP-20261202-001/meta.json",
       "body": "agdp-intelligence/content/AGDP-20261202-001/article.md"
@@ -39,9 +38,8 @@
         "official_exchange_url_pending": false,
         "publication": false,
         "generated_preview_pending": true,
-        "rendered_visual_review": false,
         "editorial_revision": "2026-12-02 — non-defensive prose; actual second edit",
-        "cover": "actual verified 384px review WebP; visual review pending"
+        "cover_history": "actual verified 384px review WebP; visual review pending"
       },
       "fiche": "agdp-intelligence/content/AGDP-20261202-002/meta.json",
       "body": "agdp-intelligence/content/AGDP-20261202-002/article.md"
@@ -64,7 +62,6 @@
         "fiche_readback": true,
         "meta_blob_sha": "323feabd821ed822a6b855cb9ec31624a1ae2652",
         "article_blob_sha": "6ea37c80486cee5b7d072965504c5307aa86425b",
-        "rendered_visual_review": false,
         "generated_preview_pending": true,
         "preview_runs": [
           {
@@ -77,8 +74,8 @@
       "fiche": "agdp-intelligence/content/AGDP-20261202-003/meta.json",
       "body": "agdp-intelligence/content/AGDP-20261202-003/article.md",
       "latest_sha": "eef97b1ef3eddf24aaf24411e59736425ec6a0c1",
-      "visual_status": "visual_pending",
-      "pending_reason": "Text ready for public review; original illustration remains pending. No final publication approval.",
+      "visual_status": "not_required",
+      "pending_reason": "Text ready for review; final publication approval unchanged.",
       "calculations": "agdp-intelligence/dossiers/editorial-calculations-20261202.json"
     },
     "AGDP-20261202-004": {
@@ -101,7 +98,6 @@
         "fiche_readback": true,
         "meta_blob_sha": "3210707fae2cf7322802288ed9a8104570cf2a68",
         "article_blob_sha": "477ee29ef02e52c85edbb098868dcca1439564eb",
-        "rendered_visual_review": false,
         "generated_preview_pending": true,
         "preview_runs": [
           {
@@ -114,8 +110,8 @@
       "fiche": "agdp-intelligence/content/AGDP-20261202-004/meta.json",
       "body": "agdp-intelligence/content/AGDP-20261202-004/article.md",
       "latest_sha": "eef97b1ef3eddf24aaf24411e59736425ec6a0c1",
-      "visual_status": "visual_pending",
-      "pending_reason": "Text ready for public review; original illustration remains pending. No final publication approval."
+      "visual_status": "not_required",
+      "pending_reason": "Text ready for review; final publication approval unchanged."
     },
     "AGDP-20261202-005": {
       "state": "ready_for_review",
@@ -139,7 +135,6 @@
         "fiche_readback": true,
         "meta_blob_sha": "6a6744dcb01da2f7486804aa94b585b561a8640a",
         "article_blob_sha": "abe0fd3958f1e598ff113a8922e937f24c9164ea",
-        "rendered_visual_review": false,
         "generated_preview_pending": true,
         "preview_runs": [
           {
@@ -152,8 +147,8 @@
       "fiche": "agdp-intelligence/content/AGDP-20261202-005/meta.json",
       "body": "agdp-intelligence/content/AGDP-20261202-005/article.md",
       "latest_sha": "eef97b1ef3eddf24aaf24411e59736425ec6a0c1",
-      "visual_status": "visual_pending",
-      "pending_reason": "Text ready for public review; original illustration remains pending. No final publication approval.",
+      "visual_status": "not_required",
+      "pending_reason": "Text ready for review; final publication approval unchanged.",
       "calculations": "agdp-intelligence/dossiers/AGDP-20261202-005/inputs.json"
     },
     "AGDP-20261202-006": {
@@ -177,7 +172,6 @@
         "fiche_readback": true,
         "meta_blob_sha": "5de5264b85e4a8a00599c7ae2c36cefa0f2ea593",
         "article_blob_sha": "d3187fc16545bbc51d81a2bfbc447f50b15bd320",
-        "rendered_visual_review": false,
         "generated_preview_pending": true,
         "preview_runs": [
           {
@@ -190,8 +184,8 @@
       "fiche": "agdp-intelligence/content/AGDP-20261202-006/meta.json",
       "body": "agdp-intelligence/content/AGDP-20261202-006/article.md",
       "latest_sha": "eef97b1ef3eddf24aaf24411e59736425ec6a0c1",
-      "visual_status": "visual_pending",
-      "pending_reason": "Text ready for public review; original illustration remains pending. No final publication approval.",
+      "visual_status": "not_required",
+      "pending_reason": "Text ready for review; final publication approval unchanged.",
       "calculations": "agdp-intelligence/dossiers/editorial-calculations-20261202.json"
     },
     "AGDP-20261202-007": {
@@ -214,7 +208,6 @@
         "fiche_readback": true,
         "meta_blob_sha": "c1b2b1a2425b1a357dccd134245d10792f44c242",
         "article_blob_sha": "6edbd9fe86735040f930f8566d2a7ce3730c9ac4",
-        "rendered_visual_review": false,
         "generated_preview_pending": true,
         "preview_runs": [
           {
@@ -227,8 +220,8 @@
       "fiche": "agdp-intelligence/content/AGDP-20261202-007/meta.json",
       "body": "agdp-intelligence/content/AGDP-20261202-007/article.md",
       "latest_sha": "eef97b1ef3eddf24aaf24411e59736425ec6a0c1",
-      "visual_status": "visual_pending",
-      "pending_reason": "Text ready for public review; original illustration remains pending. No final publication approval."
+      "visual_status": "not_required",
+      "pending_reason": "Text ready for review; final publication approval unchanged."
     },
     "AGDP-20261202-008": {
       "state": "sufficient",

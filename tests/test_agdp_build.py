@@ -20,7 +20,7 @@ class BuildTests(unittest.TestCase):
    self.assertEqual(len(ET.parse(out/'feed.xml').findall('./channel/item')),0)
    self.assertTrue((out/'search/index.html').exists())
    self.assertIn('url=../archive/index.html',(out/'research/index.html').read_text())
-   self.assertIn('news-cover',home);self.assertIn('article-cover',(out/'markets/gold-jewellery-volume-value-q3-2026.html').read_text())
+   self.assertNotIn('class="news-cover"',home);self.assertNotIn('class="article-cover"',(out/'markets/gold-jewellery-volume-value-q3-2026.html').read_text());self.assertNotIn('class="news-figures"',home);self.assertLessEqual(home.count('class="news-card external"'),4)
    self.assertTrue((out/'assets/AGDP-20261202-001/editorial-cover.webp').exists())
    self.assertNotIn('>Markets</a><a href=',home)
    self.assertIn('archive-list',(out/'archive/index.html').read_text())
@@ -35,6 +35,9 @@ class BuildTests(unittest.TestCase):
   self.assertIn('Original report',s.split('news-research',1)[1])
   self.assertNotIn('>Original report</a>',s.split('news-research',1)[0])
   self.assertIn('External source',footer_wire(w))
+  crowded={'items':[dict(w['items'][0],title='External '+str(i),date='2026-12-0'+str(i+1)) for i in range(6)]}
+  self.assertEqual(footer_wire(crowded).count('class="news-card external"'),4)
+  self.assertNotIn('External 0',footer_wire(crowded))
   self.assertIn('news-opening-two',newspaper(news[:2],w))
   self.assertNotIn('news-secondary-right',newspaper(news[:2],w))
   self.assertNotIn('news-research',newspaper(news[:2],w))

@@ -104,9 +104,7 @@ def cover(m,prefix='',hero=False):
     if hero:return '<figure class="article-cover">'+img+'<figcaption>'+esc(a['credit'])+'</figcaption></figure>'
     return f'<a class="news-cover" href="{prefix}{href(m)}" aria-label="{esc(m["title"])}">{img}</a>'
 def card(m,prefix='',feature=False):
-    visual=cover(m,prefix)
-    if not visual and feature and m.get('highlights'):
-        visual='<div class="news-figures" aria-label="Key figures">'+''.join('<div><strong>'+esc(x['value'])+'</strong><small>'+esc(x['label'])+'</small></div>' for x in m['highlights'])+'</div>'
+    visual=''  # Text-led edition; numerical evidence remains in article body.
     return f'<article class="news-card"><div class="eyebrow">{esc(m["section"])} · {esc(m["type"])}</div>{visual}<h3><a href="{prefix}{href(m)}">{esc(m["title"])}</a></h3><p>{esc(m["description"])}</p><div class="news-meta">{display_day(m["editorial_date"])} · AGDP Intelligence</div></article>'
 def wire_card(x,compact=False):
     if x['section'] not in SECTIONS:raise ValueError('Unknown wire section')
@@ -145,7 +143,7 @@ def newspaper(items,wire):
 def footer_wire(wire):
     external=sorted(wire['items'],key=lambda x:x.get('date',''),reverse=True)
     if not external:return ''
-    return '<section class="news-ribbon news-footer-wire" aria-label="Latest news from external sources"><div class="ribbon-label">Latest<br><span>From the wire</span></div><div class="ribbon-items">'+''.join(wire_card(x,True) for x in external)+'</div></section>'
+    return '<section class="news-ribbon news-footer-wire" aria-label="Latest news from external sources"><div class="ribbon-label">Latest<br><span>From the wire</span></div><div class="ribbon-items">'+''.join(wire_card(x,True) for x in external[:4])+'</div></section>'
 
 def validate(m):
     for k in ('id','title','section','type','language','slug','status','author','editorial_date','description','lede','sources'):
@@ -193,7 +191,7 @@ def build(repo,out,preview):
         sources='<h2>Sources</h2><ul>'+''.join(f'<li><a href="{http(s["url"])}">{esc(s["name"])}</a></li>' for s in m['sources'])+'</ul>'
         related=[x for x in items if x['id']!=m['id'] and x['section']==m['section']][:3]
         related_html='<h2>Related reading</h2><div class="wire">'+''.join(card(x,'../') for x in related)+'</div>' if related else ''
-        article=f'<article class="article"><div class="eyebrow">{esc(m["section"])} · {esc(m["type"])} · {date_label}</div><h1>{esc(m["title"])}</h1><p class="lede">{esc(m["lede"])}</p><p class="byline">{esc(m["author"])}</p>'+cover(m,'../',True)+markdown((p/'article.md').read_text(encoding='utf-8'),assets)+sources+related_html+'</article>'
+        article=f'<article class="article"><div class="eyebrow">{esc(m["section"])} · {esc(m["type"])} · {date_label}</div><h1>{esc(m["title"])}</h1><p class="lede">{esc(m["lede"])}</p><p class="byline">{esc(m["author"])}</p>'+markdown((p/'article.md').read_text(encoding='utf-8'),assets)+sources+related_html+'</article>'
         write(out/rel,layout(repo,m['title'],m['description'],rel,article,preview,article_meta=m))
     wire=read(store/'wire'/'curated.json')
     # Only explicit reviewed link selection, never the raw feed archive.
