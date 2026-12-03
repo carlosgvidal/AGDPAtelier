@@ -118,6 +118,24 @@
         "forecast_vintage": "2026-11-18",
         "publication": false
       }
+    },
+    "AGDP-20261202-007": {
+      "state": "sufficient",
+      "title": "Doha: adornment beyond the precious-metal hierarchy",
+      "section": "Design",
+      "dossier": "agdp-intelligence/dossiers/AGDP-20261202-007.md",
+      "sources": [
+        "https://qm.org.qa/en/calendar/around-the-world-in-jewellery/",
+        "https://www.lecolevancleefarpels.com/me/en/exhibition/exhibition-around-world-jewellery-doha",
+        "https://thepeninsulaqatar.com/article/28/10/2026/jewellery-fashion-and-contemporary-craft-take-centre-stage-as-m7-opens-three-major-exhibitions",
+        "https://www.lecolevancleefarpels.com/me/en/online-talk/around-world-jewellery-inside-exhibition-online-talk",
+        "https://qm.org.qa/en/about-us/publications/exhibition-catalogues/around-the-world-in-jewellery/"
+      ],
+      "checks": {
+        "source_readback": true,
+        "dates_checked": true,
+        "publication": false
+      }
     }
   },
   "reports": {},
