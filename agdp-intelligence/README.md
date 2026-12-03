@@ -1,0 +1,2 @@
+# AGDP Intelligence
+Staging branch, not a private repository. All branches are public. No secrets or restricted documents. Test collector: python3 -m unittest discover -s tests -p test_agdp_collect.py. First real collection uses push-triggered Actions on intelligence-editorial. Recurring GitHub Actions requires workflow on default branch; release to main only after approval. Do not alter Atelier or EL DELTA.

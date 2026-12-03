@@ -1,0 +1,485 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "J01",
+      "name": "Jeweller Magazine",
+      "section": "Industry",
+      "url": "https://www.jewellermagazine.com/rss/",
+      "mode": "feed",
+      "feed": "https://www.jewellermagazine.com/rss/jewellery-business.xml",
+      "verification": "publisher_advertised_endpoint_not_runtime_tested",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "J02",
+      "name": "Jeweller Magazine — Trends",
+      "section": "Design",
+      "url": "https://www.jewellermagazine.com/rss/",
+      "mode": "feed",
+      "feed": "https://www.jewellermagazine.com/rss/jewellery-trends.xml",
+      "verification": "publisher_advertised_endpoint_not_runtime_tested",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "J03",
+      "name": "Rapaport",
+      "section": "Markets",
+      "url": "https://rapaport.com/news/",
+      "mode": "discover",
+      "feed": null,
+      "verification": "discovery_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "J04",
+      "name": "JCK",
+      "section": "Industry",
+      "url": "https://www.jckonline.com/",
+      "mode": "discover",
+      "feed": null,
+      "verification": "discovery_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "J05",
+      "name": "National Jeweler",
+      "section": "Industry",
+      "url": "https://nationaljeweler.com/",
+      "mode": "discover",
+      "feed": null,
+      "verification": "discovery_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "J06",
+      "name": "Professional Jeweller",
+      "section": "Industry",
+      "url": "https://www.professionaljeweller.com/",
+      "mode": "discover",
+      "feed": null,
+      "verification": "discovery_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "J07",
+      "name": "Jewellery Outlook",
+      "section": "Industry",
+      "url": "https://jewelleryoutlook.com/",
+      "mode": "discover",
+      "feed": null,
+      "verification": "discovery_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "J08",
+      "name": "JNA",
+      "section": "Industry",
+      "url": "https://www.jewellerynet.com/",
+      "mode": "discover",
+      "feed": null,
+      "verification": "discovery_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "J09",
+      "name": "The Business of Fashion",
+      "section": "Industry",
+      "url": "https://www.businessoffashion.com/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "J10",
+      "name": "Vogue Business",
+      "section": "Industry",
+      "url": "https://www.voguebusiness.com/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "J11",
+      "name": "Financial Times",
+      "section": "Industry",
+      "url": "https://www.ft.com/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "M01",
+      "name": "World Gold Council — demand",
+      "section": "Markets",
+      "url": "https://www.gold.org/goldhub/research/gold-demand-trends",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "M02",
+      "name": "World Gold Council — country data",
+      "section": "Markets",
+      "url": "https://www.gold.org/goldhub/data/gold-demand-by-country",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "M03",
+      "name": "Silver Institute — surveys",
+      "section": "Markets",
+      "url": "https://silverinstitute.org/all-world-silver-surveys/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "M04",
+      "name": "Silver Institute — news",
+      "section": "Markets",
+      "url": "https://silverinstitute.org/",
+      "mode": "discover",
+      "feed": null,
+      "verification": "discovery_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "M05",
+      "name": "World Bank — Pink Sheet",
+      "section": "Markets",
+      "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/world-bank-commodities-price-data-the-pink-sheet",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "M06",
+      "name": "USGS — Mineral Commodity Summaries",
+      "section": "Materials",
+      "url": "https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "M07",
+      "name": "LBMA",
+      "section": "Markets",
+      "url": "https://www.lbma.org.uk/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "M08",
+      "name": "World Platinum Investment Council",
+      "section": "Markets",
+      "url": "https://platinuminvestment.com/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "G01",
+      "name": "GIA — Gems & Gemology",
+      "section": "Materials",
+      "url": "https://www.gia.edu/gems-gemology",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "G02",
+      "name": "SSEF",
+      "section": "Materials",
+      "url": "https://www.ssef.ch/",
+      "mode": "discover",
+      "feed": null,
+      "verification": "discovery_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "G03",
+      "name": "Gübelin Gem Lab",
+      "section": "Materials",
+      "url": "https://www.gubelingemlab.com/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "G04",
+      "name": "Gem-A",
+      "section": "Materials",
+      "url": "https://gem-a.com/",
+      "mode": "discover",
+      "feed": null,
+      "verification": "discovery_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "G05",
+      "name": "Kimberley Process",
+      "section": "Materials",
+      "url": "https://www.kimberleyprocess.com/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "G06",
+      "name": "GJEPC",
+      "section": "Industry",
+      "url": "https://gjepc.org/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "G07",
+      "name": "Antwerp World Diamond Centre",
+      "section": "Industry",
+      "url": "https://www.awdc.be/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "G08",
+      "name": "De Beers Group",
+      "section": "Industry",
+      "url": "https://www.debeersgroup.com/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "T01",
+      "name": "UN Comtrade",
+      "section": "Markets",
+      "url": "https://comtradeplus.un.org/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "T02",
+      "name": "Eurostat",
+      "section": "Markets",
+      "url": "https://ec.europa.eu/eurostat/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "T03",
+      "name": "US Census Bureau — trade",
+      "section": "Markets",
+      "url": "https://www.census.gov/foreign-trade/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "T04",
+      "name": "INEGI",
+      "section": "Markets",
+      "url": "https://www.inegi.org.mx/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "C01",
+      "name": "Richemont",
+      "section": "Industry",
+      "url": "https://www.richemont.com/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "C02",
+      "name": "LVMH",
+      "section": "Industry",
+      "url": "https://www.lvmh.com/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "C03",
+      "name": "Kering",
+      "section": "Industry",
+      "url": "https://www.kering.com/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "C04",
+      "name": "Pandora Group",
+      "section": "Industry",
+      "url": "https://pandoragroup.com/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "C05",
+      "name": "Signet Jewelers",
+      "section": "Industry",
+      "url": "https://www.signetjewelers.com/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "C06",
+      "name": "Chow Tai Fook Jewellery Group",
+      "section": "Industry",
+      "url": "https://www.ctfjewellerygroup.com/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "D01",
+      "name": "Art Jewelry Forum",
+      "section": "Design",
+      "url": "https://artjewelryforum.org/articles/",
+      "mode": "discover",
+      "feed": null,
+      "verification": "discovery_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "D02",
+      "name": "Klimt02",
+      "section": "Design",
+      "url": "https://klimt02.net/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "D03",
+      "name": "Wallpaper*",
+      "section": "Design",
+      "url": "https://www.wallpaper.com/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "D04",
+      "name": "Dezeen",
+      "section": "Design",
+      "url": "https://www.dezeen.com/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "A01",
+      "name": "Sotheby’s",
+      "section": "Markets",
+      "url": "https://www.sothebys.com/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "A02",
+      "name": "Christie’s",
+      "section": "Markets",
+      "url": "https://www.christies.com/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "A03",
+      "name": "Bonhams",
+      "section": "Markets",
+      "url": "https://www.bonhams.com/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "A04",
+      "name": "Phillips",
+      "section": "Markets",
+      "url": "https://www.phillips.com/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "R01",
+      "name": "CIBJO",
+      "section": "Materials",
+      "url": "https://www.cibjo.org/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "R02",
+      "name": "Responsible Jewellery Council",
+      "section": "Materials",
+      "url": "https://www.responsiblejewellery.com/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    },
+    {
+      "id": "R03",
+      "name": "OECD",
+      "section": "Materials",
+      "url": "https://www.oecd.org/",
+      "mode": "manual",
+      "feed": null,
+      "verification": "manual_source_candidate",
+      "rights": "metadata and links only; verify terms before further reuse"
+    }
+  ]
+}
