@@ -39,7 +39,9 @@
         "publication": false,
         "generated_preview_pending": true,
         "editorial_revision": "2026-12-02 — non-defensive prose; actual second edit",
-        "cover_history": "actual verified 384px review WebP; visual review pending"
+        "cover_history": "actual verified 384px review WebP; visual review pending",
+        "primary_source_direct_read": true,
+        "table_visual_checked": true
       },
       "fiche": "agdp-intelligence/content/AGDP-20261202-002/meta.json",
       "body": "agdp-intelligence/content/AGDP-20261202-002/article.md"
@@ -237,7 +239,9 @@
       "checks": {
         "indexed_source_readback": true,
         "arithmetic_checked": true,
-        "publication": false
+        "publication": false,
+        "primary_source_direct_read": true,
+        "premium_definition_checked": true
       }
     },
     "AGDP-20261202-009": {
@@ -293,6 +297,25 @@
         "dates_checked": true,
         "publication": false
       }
+    },
+    "AGDP-20261202-012": {
+      "state": "sufficient",
+      "title": "Intelligence Briefing research: four different measures of jewellery value",
+      "section": "Research",
+      "dossier": "agdp-intelligence/dossiers/AGDP-20261202-012.md",
+      "sources": [
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400276.pdf",
+        "https://press.christies.com/christies-hong-kong-magnificent-jewels-sale-totals-market-leading-hk5369m-us685m-91-sold-by-lot-125-hammer-over-low-estimate/",
+        "https://www.lse.co.uk/rns/GEM/auction-results-higher-quality-emeralds-t6o8jquukvq58yi.html",
+        "https://uk.icom.museum/icom-uks-first-look-inside-the-london-museums-reimagined-smithfield-site/",
+        "https://www.thegoldsmiths.co.uk/company-news/goldsmiths-gallery-prepares-to-dazzle-london-museums-first-visitors-this-weekend"
+      ],
+      "checks": {
+        "source_readback": true,
+        "dates_checked": true,
+        "publication": false
+      },
+      "report_period": "weekly-2026-11-23"
     }
   },
   "reports": {
@@ -304,9 +327,12 @@
     },
     "weekly-2026-11-23": {
       "type": "Intelligence Briefing",
-      "state": "blocked",
-      "pending_reason": "Completed week 23–29 November: insufficient period-specific cross-sector coverage; December 2 releases belong to current week.",
-      "checked_at": "2026-12-02"
+      "state": "sufficient",
+      "pending_reason": null,
+      "checked_at": "2026-12-02",
+      "previous_pending_reason": "Completed week 23–29 November: insufficient period-specific cross-sector coverage; December 2 releases belong to current week.",
+      "research_dossier": "agdp-intelligence/dossiers/AGDP-20261202-012.md",
+      "scope": "Four dated events, 23–29 November: retail reporting, rough emerald auction, finished jewellery auction, material culture"
     },
     "monthly-2026-11": {
       "type": "Market Review",
