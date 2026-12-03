@@ -1,7 +1,8 @@
 {
   "mode": "preview",
-  "articles": 13,
+  "articles": 14,
   "routes": [
+    "research/q3-2026-sector-outlook-gold-fabrication.html",
     "research/state-of-jewellery-2025-gold-demand.html",
     "research/intelligence-briefing-2026-11-23-29.html",
     "design/cheapside-hoard-goldsmiths-gallery-london-museum.html",
@@ -29,7 +30,8 @@
     "AGDP-20261202-010": "157aa118836a995a307de09f35247b0c7989e3c344fb013cdc31e922ac7f24c7",
     "AGDP-20261202-011": "35348723bd8a4e3112d64d58c35b2bbeee11b8c9eb9064f5f59125241ae09456",
     "AGDP-20261202-012": "fededb4cd93b5328f29718ea5a194331f72e0cba0c5ea8803a32f06c7e5897fc",
-    "AGDP-20261203-001": "b15fefedbe70f22ab3626e018710d9f8acf8646d858a0160ca333a5a7e21ad7e"
+    "AGDP-20261203-001": "b15fefedbe70f22ab3626e018710d9f8acf8646d858a0160ca333a5a7e21ad7e",
+    "AGDP-20261203-002": "3da7f0094b8287b968bcd81fe3bd40f5b564f6271be2997fb4f27ea935e496c6"
   },
-  "source_commit": "22ad09fb1ea837ddadb29ebe52527cdad9b04006"
+  "source_commit": "a689c6988c04bbb4e9f5c6a49296e2773510d2dd"
 }
