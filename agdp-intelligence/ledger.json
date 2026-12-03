@@ -239,6 +239,23 @@
         "arithmetic_checked": true,
         "publication": false
       }
+    },
+    "AGDP-20261202-009": {
+      "state": "sufficient",
+      "title": "Kering's jewellery expansion is also a manufacturing strategy",
+      "section": "Industry",
+      "dossier": "agdp-intelligence/dossiers/AGDP-20261202-009.md",
+      "sources": [
+        "https://www.kering.com/en/news/kering-jewelry-day-accelerating-the-jewelry-journey/",
+        "https://www.kering.com/en/news/kering-completes-first-step-in-the-acquisition-of-raselli-franco-group/",
+        "https://www.kering.com/en/news/kering-announces-the-staged-acquisition-of-raselli-franco-group-a-leading-jewelry-manufacturer/",
+        "https://www.reuters.com/business/retail-consumer/kering-aims-double-jewellery-business-by-2030-2026-12-02/"
+      ],
+      "checks": {
+        "source_readback": true,
+        "arithmetic_checked": true,
+        "publication": false
+      }
     }
   },
   "reports": {
