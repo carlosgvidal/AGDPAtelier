@@ -2,7 +2,7 @@ The World Platinum Investment Council's 18 November outlook, prepared with Metal
 
 The latter figure would put annual jewellery fabrication approximately 23% below the revised estimate for 2025. The council attributes the contraction to conditions including the reversal of inventory building in China, weak spending and a shift toward gold within the trade.
 
-## Investment changes the balance
+## A reversal of investment flows
 
 | Global demand or balance | 2026 forecast (koz) | 2027 forecast (koz) |
 | --- | ---: | ---: |
@@ -15,4 +15,4 @@ Source: WPIC, *Platinum Quarterly Q3 2026*, 18 November. Figures in thousands of
 
 Net investment is projected to swing by 911,000 ounces, from net disinvestment to positive demand. Industrial demand also rises. The published global balance deteriorates by 747,000 ounces even though the forecast for jewellery fabrication declines.
 
-For a jewellery business, aggregate scarcity and the quantity of metal entering workshops are different measures. The 2027 outlook describes a market in which investment can absorb available platinum while jewellery fabricators continue to reduce their use of it.
+Under this forecast, demand for platinum as an investment increases while less metal enters jewellery workshops. The projected deficit reflects that divergence.
