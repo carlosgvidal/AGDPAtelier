@@ -236,3 +236,7 @@ Por aprobación de Dirección, se elimina la etiqueta «Atelier» situada antes 
 ### Acceso único a Atelier — 3 de diciembre de 2026
 
 Dirección recuerda que generación y encargos pertenecen a una misma sección. Se sustituyen los dos enlaces de la apertura («Generate a piece» y «Discuss a commission») por un único acceso «Enter Atelier», que conduce al módulo de diálogo de la revisión (ancla #dialogue), donde se conservan las rutas a la generación y al encargo. Esta solución de navegación no implica aún la fusión funcional de las páginas existentes; el motor y el sitio oficial permanecen intactos.
+
+### Edición de la definición de la práctica — 3 de diciembre de 2026
+
+Por aprobación de Dirección, se sustituye el titular del bloque de identidad por «An independent practice devoted to the design and study of jewelry.» El texto establece la relación entre Atelier e Intelligence: «Through Atelier, we give form to ideas in sterling silver. Through Intelligence, we examine the materials, techniques, economies and cultural meanings of jewelry.» La segunda frase articula forma, significado, valor y vida cotidiana: «Our work begins with an interest in how objects acquire form, meaning and value, and how they become part of our lives.» Los tres accesos se denominan «Enter Atelier», «Explore Intelligence» y «Discover Singular Works»; conservan las anclas #dialogue, #intelligence y #singular-works. Se conserva la composición asimétrica y no se intervienen otras secciones ni el sitio oficial. La comprobación visual queda pendiente.
