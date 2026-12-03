@@ -1,0 +1,36 @@
+{
+  "id": "AGDP-20261203-002",
+  "title": "Q3 Sector Outlook: gold workshops add less to inventory",
+  "section": "Research",
+  "type": "Sector Outlook",
+  "genre": "report",
+  "language": "en",
+  "slug": "q3-2026-sector-outlook-gold-fabrication",
+  "status": "ready_for_review",
+  "author": "AGDP Intelligence",
+  "editorial_date": "2026-12-03",
+  "description": "Global gold jewellery fabrication recovered from the second quarter of 2026 but remained 19.0% below its year-earlier level. Inventory additions slowed as consumption contracted.",
+  "lede": "Global gold jewellery fabrication recovered from the second quarter of 2026 but remained 19.0% below its year-earlier level. Inventory additions slowed as consumption contracted.",
+  "sources": [
+    {
+      "name": "World Gold Council",
+      "url": "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026"
+    },
+    {
+      "name": "World Gold Council",
+      "url": "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/jewellery"
+    },
+    {
+      "name": "World Gold Council",
+      "url": "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/outlook"
+    },
+    {
+      "name": "World Gold Council",
+      "url": "https://www.gold.org/sites/default/files/downloads/2026-11/Gold-Demand-Trends-Q3-2026.pdf"
+    },
+    {
+      "name": "World Gold Council",
+      "url": "https://china.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026"
+    }
+  ]
+}
