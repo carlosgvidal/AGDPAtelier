@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 919a74379f4334c7171cd6a3fad6e4763dba5613
+          ref: ada41e52fcca14b699bd4cd5ef39cbf32564b049
           fetch-depth: 0
       - name: Build exact reviewed snapshot
         run: |
@@ -38,6 +38,7 @@ jobs:
         run: |
           git fetch origin intelligence-editorial
           git checkout -B intelligence-editorial FETCH_HEAD
+          rm -rf agdp-intelligence/site-review/intelligence
           mkdir -p agdp-intelligence/site-review
           cp -r /tmp/agdp-review/intelligence agdp-intelligence/site-review/
           cp /tmp/agdp-review/build.json agdp-intelligence/site-review/
