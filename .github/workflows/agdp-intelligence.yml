@@ -7,6 +7,7 @@ on:
       - 'scripts/agdp_collect.py'
       - 'tests/test_agdp_collect.py'
       - 'agdp-intelligence/sources.json'
+      - 'agdp-intelligence/wire/request.json'
       - '.github/workflows/agdp-intelligence.yml'
   schedule:
     - cron: '5 * * * *'
