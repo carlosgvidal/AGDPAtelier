@@ -59,6 +59,6 @@
  .intel-page .intel-subnav nav{gap:12px 18px}
  .intel-page .intel-compact{align-items:flex-start;flex-direction:column;gap:4px}
  .intel-page .site-nav .brand img{max-width:calc(100vw - 90px);height:64px;object-fit:contain}
- .intel-page .site-nav .nav-links{top:92px;visibility:hidden}
- .intel-page .site-nav .nav-links.open{visibility:visible}
+ .intel-page .site-nav .nav-links{top:92px;display:none;transform:none;visibility:hidden}
+ .intel-page .site-nav .nav-links.open{display:flex;visibility:visible;transform:none}
 }
