@@ -229,6 +229,23 @@
       "latest_sha": "eef97b1ef3eddf24aaf24411e59736425ec6a0c1",
       "visual_status": "visual_pending",
       "pending_reason": "Text ready for public review; original illustration remains pending. No final publication approval."
+    },
+    "AGDP-20261202-008": {
+      "state": "sufficient",
+      "title": "Four jewels account for almost half of Christie's Hong Kong sale",
+      "section": "Markets",
+      "dossier": "agdp-intelligence/dossiers/AGDP-20261202-008.md",
+      "sources": [
+        "https://press.christies.com/christies-hong-kong-magnificent-jewels-sale-totals-market-leading-hk5369m-us685m-91-sold-by-lot-125-hammer-over-low-estimate/",
+        "https://press.christies.com/wp-content/uploads/2026/11/0607731bef79a1cc3886b370f55fb7dd.pdf",
+        "https://precious-trade.com/sales/2026-11-christies-hong-kong-24473",
+        "https://press.christies.com/christies-presents-highlights-from-the-hong-kong-magnificent-jewels-autumn-auction"
+      ],
+      "checks": {
+        "indexed_source_readback": true,
+        "arithmetic_checked": true,
+        "publication": false
+      }
     }
   },
   "reports": {
