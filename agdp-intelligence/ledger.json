@@ -79,6 +79,26 @@
         "effective_date_conflict": true,
         "publication": false
       }
+    },
+    "AGDP-20261202-005": {
+      "state": "sufficient",
+      "title": "Kagem's November emerald auction: more rough, higher realised unit value",
+      "section": "Materials",
+      "dossier": "agdp-intelligence/dossiers/AGDP-20261202-005.md",
+      "sources": [
+        "https://www.gemfieldsgroup.com/auction-results-higher-quality-emeralds-27-11-26/",
+        "https://www.lse.co.uk/rns/GEM/auction-results-higher-quality-emeralds-t6o8jquukvq58yi.html",
+        "https://www.gemfieldsgroup.com/2026/05/",
+        "https://www.gemfieldsgroup.com/assets/kagem-mining-limited-emerald-mines/page/21/",
+        "https://nationaljeweler.com/articles/15541-gemfields-higher-quality-emerald-auction-achieves-35m"
+      ],
+      "checks": {
+        "source_readback": true,
+        "issuer_direct_challenge": true,
+        "regulatory_reproduction_read": true,
+        "arithmetic_checked": true,
+        "publication": false
+      }
     }
   },
   "reports": {},
