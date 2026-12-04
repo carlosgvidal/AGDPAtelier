@@ -84,8 +84,11 @@
   const generateBtn=document.getElementById('agdpGenerateBtn');
   const orderBtn=document.getElementById('agdpOrderBtn');
   let currentSeed=SeededVariation.newSeed();
+  let collectionSeed=currentSeed;
   window.AGDP_currentSeed=currentSeed;
   const newSeedBtn=document.getElementById('agdpNewSeedBtn');
+  const collectionBtn=document.getElementById('agdpNewCollectionBtn');
+  function refreshCollection(){const dna=window.AGDP_CollectionGrammar.build(collectionSeed);document.getElementById('agdpCollectionInfo').textContent=(currentLang==='es'?'Colección · ':'Collection · ')+dna.label+' · '+dna.code;collectionBtn.textContent=currentLang==='es'?'Nueva colección':'New collection';newSeedBtn.textContent=currentLang==='es'?'Otra variante · misma colección':'Another variant · same collection';}
   const emptyState=document.getElementById('agdpEmptyState');
   const statusWrap=document.getElementById('agdpStatusWrap');
   const dimsPanel=document.getElementById('agdpDimsPanel');
@@ -205,6 +208,7 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
     document.querySelectorAll('[data-i18n]').forEach(el=>{ const label=el.querySelector&&el.querySelector('.agdp-type-label'); if(label)label.textContent=t(el.getAttribute('data-i18n')); else el.textContent=t(el.getAttribute('data-i18n')); });
     renderSizeOptions();
     refreshMetalLabels();
+    refreshCollection();
     if(productionPhase==='ready'&&window.AGDP_currentProductionQuote){
       const q=window.AGDP_currentProductionQuote;
       const p=formatQuotePrice(q.price,q.currency);
@@ -270,6 +274,7 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
     generateBtn.disabled = !selectedType;
   }
 
+  collectionBtn.addEventListener('click',()=>{if(generateBtn.dataset.busy==='1')return;collectionSeed=SeededVariation.newSeed();currentSeed=SeededVariation.newSeed();window.AGDP_currentSeed=currentSeed;refreshCollection();if(selectedType&&!generateBtn.disabled)runGenerate();});
   newSeedBtn.addEventListener('click',()=>{
     currentSeed=SeededVariation.newSeed();
     window.AGDP_currentSeed=currentSeed;
@@ -366,8 +371,9 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
   }
   async function runGenerate(){
     if(!selectedType)return;
-    resetProductionState();
     if(generateBtn.disabled&&generateBtn.dataset.busy==='1')return;
+    resetProductionState();
+    window.AGDP_currentMesh=null;
     await agdpMaybeResetEngineIfNeeded();
     const serial=++generationSerial;
     generateBtn.dataset.busy='1';
@@ -426,8 +432,9 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
       const candidateSeed=attempt===0?requestedSeed:SeededVariation.newSeed();
       let params=SeededVariation.apply(Object.assign({},baseAttemptParams),candidateSeed);
       params.seed=candidateSeed;
-      const loadGraph=window.LoadGraphEngine.buildLoadGraph(candidateSeed,selectedType);
+      const loadGraph=window.LoadGraphEngine.buildLoadGraph(collectionSeed,'coleccion');
       params=window.LoadGraphEngine.applyGraphToParams(params,loadGraph);
+      params=window.AGDP_CollectionGrammar.apply(params,collectionSeed);
       params=window.ProportionEngine.apply(params);
 
       try{
