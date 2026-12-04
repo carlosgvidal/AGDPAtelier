@@ -210,3 +210,24 @@
 .intel-page .news-grid:has(> .news-card:only-child){grid-template-columns:minmax(0,1fr)}
 .intel-page .news-grid>.news-card:only-child{border-right:0}
 @media(max-width:860px){.intel-page .news-grid,.intel-page .news-grid:has(> .news-card:nth-child(2):last-child){grid-template-columns:1fr}}
+
+/* AGDP editorial rhythm */
+.intel-page{--intel-line:var(--agdp-line);--intel-muted:var(--agdp-muted);--news-serif:var(--agdp-serif)}
+.intel-page .intel-inner{max-width:var(--agdp-max);padding-inline:var(--agdp-gutter)}
+.intel-page .intel-newspaper-head h1,.intel-page .intel-intro .hero-title{font-size:clamp(40px,5vw,72px);line-height:1;letter-spacing:-.055em}
+.intel-page .intel-subnav a,.intel-page .eyebrow{font-size:12px;letter-spacing:.075em}
+.intel-page .news-card h3{font-weight:400;font-size:clamp(24px,2.05vw,32px);line-height:1.15;letter-spacing:-.025em}
+.intel-page .news-lead h3{font-size:clamp(33px,3.7vw,54px);line-height:1.06}
+.intel-page .news-card p,.intel-page .wire p{font-size:16px;line-height:1.55}
+.intel-page .ribbon-items .news-card h3{font-size:14px;font-weight:600}
+.intel-page .news-rail .news-card h3{font-size:21px}
+.intel-page .news-section-head h2{font-family:var(--font-sans);font-size:clamp(28px,3vw,44px);font-weight:700;letter-spacing:-.045em;line-height:1.08}
+.intel-page .news-research,.intel-page .data{background:var(--agdp-mineral)}
+.intel-page .news-lead .news-figures{background:#101010;color:#fff}
+.intel-page .news-lead .news-figures small{color:#fff}
+.intel-page .article{max-width:780px}
+.intel-page .article h1{font-weight:400;font-size:clamp(36px,5vw,64px);line-height:1.08}
+.intel-page .article h2{font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.18}
+.intel-page .article p,.intel-page .article li{font-size:18px;line-height:1.72}
+.intel-page .article .lede{font-size:22px;line-height:1.5}
+@media(max-width:860px){.intel-page .news-card h3{font-size:27px}.intel-page .ribbon-items .news-card h3{font-size:14px}.intel-page .article p,.intel-page .article li{font-size:17px}.intel-page .article .lede{font-size:20px}}
