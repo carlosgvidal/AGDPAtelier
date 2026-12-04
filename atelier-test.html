@@ -78,33 +78,45 @@
 }
 @media(prefers-reduced-motion:reduce){#configurator #agdp-configurator-mount .agdp-status-badge.thinking::before{animation:none}}
 
-/* Experimental instrument — isolated from production. No changes to WebGL. */
-#configurator.configurator-section{background:var(--agdp-paper);padding-block:clamp(40px,5vw,72px)}
-#configurator .configurator-head{border-top:2px solid var(--agdp-ink);padding-top:20px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:end;margin-bottom:28px}
-#configurator .configurator-head h2{font-size:clamp(34px,4.6vw,66px);line-height:.98;max-width:13ch}
-#configurator .configurator-eyebrow{font-size:11px;letter-spacing:.12em}
-#configurator .configurator-head p{max-width:47ch;font-size:15px}
-#configurator #agdp-configurator-mount{border:1px solid var(--agdp-ink)}
-#configurator #agdp-configurator-mount .agdp-utilbar{background:var(--agdp-paper);border-bottom:1px solid var(--agdp-ink);padding:9px 18px;justify-content:space-between}
-#configurator #agdp-configurator-mount .agdp-utilbar::before{content:"AGDP / STRUCTURAL INSTRUMENT";font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--agdp-ink)}
-#configurator #agdp-configurator-mount .agdp-body{grid-template-columns:minmax(290px,29%) minmax(0,1fr)}
-#configurator #agdp-configurator-mount .agdp-form{background:var(--agdp-mineral);border-right:1px solid var(--agdp-ink);padding:22px;gap:15px}
-#configurator #agdp-configurator-mount .agdp-form::before{content:"01 / TYPOLOGY";font-size:11px;font-weight:700;letter-spacing:.1em}
-#configurator #agdp-configurator-mount .agdp-type-grid{gap:0;border-top:1px solid #bcbcb8;border-left:1px solid #bcbcb8}
-#configurator #agdp-configurator-mount .agdp-type-btn{border:0;border-right:1px solid #bcbcb8;border-bottom:1px solid #bcbcb8;min-height:54px;gap:4px;font-size:11px;background:transparent}
-#configurator #agdp-configurator-mount .agdp-type-btn.selected{background:var(--agdp-ink);color:white}
-#configurator #agdp-configurator-mount .agdp-type-btn:not(.selected):hover{background:white}
-#configurator #agdp-configurator-mount .agdp-type-icon{width:25px;height:20px}
-#configurator #agdp-configurator-mount .agdp-generate-btn{min-height:48px;font-size:12px;text-align:left;padding-inline:14px}
-#configurator #agdp-configurator-mount .agdp-generate-btn::after{content:"→";float:right}
-#configurator #agdp-configurator-mount .agdp-variant-btn{background:transparent;text-align:left;border:0;border-bottom:1px solid var(--agdp-line);padding-inline:0;min-height:44px}
-#configurator #agdp-configurator-mount .agdp-order-btn{min-height:48px}
-#configurator #agdp-configurator-mount .agdp-stage-wrap{min-height:clamp(420px,42vw,650px)}
+/* Study 02 — typographic instrument, uninterrupted material viewport. */
+#configurator.configurator-section{background:var(--agdp-paper);padding-block:clamp(32px,4vw,64px)}
+#configurator .configurator-head{border-top:2px solid var(--agdp-ink);padding-top:18px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:end;margin-bottom:26px}
+#configurator .configurator-head h2{font-size:clamp(36px,4.6vw,68px);line-height:.98;max-width:16ch}
+#configurator .configurator-head p{max-width:52ch;font-size:15px}
+#configurator #agdp-configurator-mount{border:0;background:#eae8e3}
+#configurator #agdp-configurator-mount .agdp-public{background:#eae8e3}
+#configurator #agdp-configurator-mount .agdp-utilbar{background:#101010;color:white;border:0;padding:12px 20px;justify-content:space-between}
+#configurator #agdp-configurator-mount .agdp-utilbar::before{content:"AGDP / ATELIER";font-size:12px;font-weight:700;letter-spacing:.075em}
+#configurator #agdp-configurator-mount .agdp-lang-switch{border:1px solid #777}
+#configurator #agdp-configurator-mount .agdp-lang-btn{color:white}
+#configurator #agdp-configurator-mount .agdp-lang-btn.selected{background:white;color:#101010}
+#configurator #agdp-configurator-mount .agdp-body{grid-template-columns:minmax(290px,30%) minmax(0,1fr);background:#eae8e3}
+#configurator #agdp-configurator-mount .agdp-form{background:#eae8e3;border:0;padding:clamp(18px,2vw,32px);gap:16px;box-shadow:none}
+#configurator #agdp-configurator-mount .agdp-form::before{content:"01 / TYPOLOGY";font-size:11px;font-weight:700;letter-spacing:.12em;border-bottom:1px solid #101010;padding-bottom:9px}
+#configurator #agdp-configurator-mount .agdp-type-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;border:0;counter-reset:typology}
+#configurator #agdp-configurator-mount .agdp-type-btn{counter-increment:typology;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;border:0;border-bottom:1px solid #bcbab5;min-height:44px;padding:7px 0;background:transparent;color:#101010;text-align:left;font-size:13px;line-height:1.15;letter-spacing:-.015em;text-transform:none;font-weight:600;box-shadow:none;transform:none}
+#configurator #agdp-configurator-mount .agdp-type-btn::before{content:counter(typology,decimal-leading-zero);font:400 10px/1.2 ui-monospace,monospace;flex:0 0 19px;color:#595959}
+#configurator #agdp-configurator-mount .agdp-type-icon{display:none}
+#configurator #agdp-configurator-mount .agdp-type-btn.selected{background:transparent;color:#101010;border-bottom:2px solid #101010;font-weight:700}
+#configurator #agdp-configurator-mount .agdp-type-btn.selected::before{background:#101010;color:#fff;padding:4px 2px;text-align:center}
+#configurator #agdp-configurator-mount .agdp-type-btn:not(.selected):hover{background:transparent;border-color:#101010}
+#configurator #agdp-configurator-mount .agdp-select{background:transparent;border:0;border-bottom:1px solid #101010;padding-inline:0}
+#configurator #agdp-configurator-mount .agdp-step-label{color:#101010;letter-spacing:.09em}
+#configurator #agdp-configurator-mount .agdp-generate-btn{min-height:48px;text-align:left;padding-inline:14px}
+#configurator #agdp-configurator-mount .agdp-generate-btn::after{content:"→";float:right;font-size:17px}
+#configurator #agdp-configurator-mount .agdp-variant-btn{background:transparent;text-align:left;border:0;border-bottom:1px solid #bcbab5;padding-inline:0}
+#configurator #agdp-configurator-mount .agdp-order-btn{min-height:48px;background:transparent}
+#configurator #agdp-configurator-mount .agdp-quote-ready .agdp-order-btn{background:#101010;color:#fff}
+#configurator #agdp-configurator-mount .agdp-dims-panel{background:transparent!important;border:0;border-top:1px solid #101010;padding:12px 0 0;margin:0;color:#101010}
+#configurator #agdp-configurator-mount .agdp-dims-panel .dims-title{font-size:11px;letter-spacing:.1em;color:#101010;margin-bottom:8px}
+#configurator #agdp-configurator-mount .agdp-dims-panel .dims-row{padding:5px 0;border-bottom:1px solid #c5c3bf;align-items:baseline;gap:8px}
+#configurator #agdp-configurator-mount .agdp-dims-panel .dims-val{font-variant-numeric:tabular-nums;font-family:var(--font-sans);font-size:14px;font-weight:600}
+#configurator #agdp-configurator-mount .agdp-stage-wrap{min-height:clamp(460px,45vw,680px);background:#fff}
 #configurator #agdp-configurator-mount .agdp-stage{padding:0;background:#fff}
-#configurator #agdp-configurator-mount .agdp-stage-wrap::after{content:"AGDP / MATERIAL STUDY";font-size:10px;font-weight:700;letter-spacing:.12em;padding:11px 18px;border-top:1px solid var(--agdp-line);background:#fff;flex:none}
-#configurator #agdp-configurator-mount .agdp-empty-state{font-size:15px;max-width:28ch;line-height:1.5}
-@media(max-width:820px){#configurator .configurator-head{grid-template-columns:1fr;gap:16px}#configurator #agdp-configurator-mount .agdp-body{grid-template-columns:1fr}#configurator #agdp-configurator-mount .agdp-stage-wrap{min-height:0;height:clamp(300px,55svh,480px)}#configurator #agdp-configurator-mount .agdp-form{border-right:0;padding:16px}#configurator #agdp-configurator-mount .agdp-utilbar::before{font-size:9px}}
-
+#configurator #agdp-configurator-mount .agdp-stage-wrap::after{content:"MATERIAL STUDY / AGDP";font-size:10px;font-weight:700;letter-spacing:.12em;padding:10px 18px;border-top:1px solid #d7d7d4;background:#fff;flex:none}
+#configurator #agdp-configurator-mount .agdp-status-badge{background:transparent;border:0;box-shadow:none}
+#configurator #agdp-configurator-mount .agdp-empty-state{font-size:15px;max-width:28ch}
+@media(max-width:820px){#configurator .configurator-head{grid-template-columns:1fr;gap:16px}#configurator #agdp-configurator-mount .agdp-body{grid-template-columns:1fr}#configurator #agdp-configurator-mount .agdp-stage-wrap{min-height:0;height:clamp(300px,55svh,480px)}#configurator #agdp-configurator-mount .agdp-form{padding:18px} }
 </style><link rel="stylesheet" href="/agdp-identity.css?v=20261203-3"><meta name="description" content="Generate a singular jewelry piece through structural design or discuss a commissioned object with A GROSS DOMESTIC PRODUCT."><meta property="og:title" content="Atelier | A GROSS DOMESTIC PRODUCT."><meta property="og:description" content="Generate a singular jewelry piece through structural design or discuss a commissioned object with A GROSS DOMESTIC PRODUCT."><meta property="og:url" content="https://www.agrossdomesticproduct.com/atelier.html"><meta property="og:site_name" content="A GROSS DOMESTIC PRODUCT."><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://www.agrossdomesticproduct.com/AtelierHero.webp"><meta name="twitter:image" content="https://www.agrossdomesticproduct.com/AtelierHero.webp"><link rel="icon" type="image/png" href="/AGDPLogo.png"><meta name="referrer" content="strict-origin-when-cross-origin"></head><body>
 <a class="atelier-skip" href="#main">Skip to content</a>
 <header class="agdp-global-header" id="site-header"><div class="agdp-shell"><a class="agdp-brand" href="/" aria-label="A GROSS DOMESTIC PRODUCT. — Home" title="A GROSS DOMESTIC PRODUCT. — Home"><img src="/assets/responsive/AGDPLogo-80.png" srcset="/assets/responsive/AGDPLogo-80.png 1x, /assets/responsive/AGDPLogo-160.png 2x" width="80" height="80" alt="A GROSS DOMESTIC PRODUCT."></a><nav aria-label="Primary"><a href="/atelier.html" title="Explore the AGDP Atelier" aria-current="page">Atelier</a><a href="/intelligence/" title="Explore AGDP Intelligence">Intelligence</a><a href="/manifesto.html" title="Read the AGDP manifesto">Manifesto</a><a href="/#about" title="About A GROSS DOMESTIC PRODUCT.">About</a></nav></div></header>
