@@ -557,6 +557,7 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
       body:JSON.stringify({modelId,material:metal})
     });
     const payload=await response.json().catch(()=>null);
+    if(metal!=='silver' && (response.status===404||response.status===405)){const e=new Error('Multimetal quote service not deployed');e.code='STUDY_ENDPOINT_PENDING';throw e;}
 
     if(!response.ok||!payload||payload.ok!==true){
       const message=payload&&payload.error&&payload.error.message
@@ -577,10 +578,10 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
 
       if(quote&&quote.status==='ready')return quote;
       if(quote&&quote.status==='unavailable'){
-        throw new Error('Selected material is unavailable for this model');
+        const e=new Error('Selected material is unavailable for this model');e.code='MODEL_UNAVAILABLE';throw e;
       }
       if(quote&&quote.status==='material_not_found'){
-        throw new Error('Selected material is not available');
+        const e=new Error('Selected material is not available');e.code='CATALOG_UNVERIFIED';throw e;
       }
 
       await wait(4000);
@@ -768,9 +769,7 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
       if(atelierMount)atelierMount.classList.remove('agdp-quote-ready');
       orderBtn.disabled=false;
       orderBtn.textContent=originalText;
-      statusBadge.textContent=currentLang==='es'
-        ?'No fue posible obtener la cotización. Intenta de nuevo.'
-        :'Quote unavailable for this material. Try again.';
+      statusBadge.textContent=error.code==='STUDY_ENDPOINT_PENDING'?(currentLang==='es'?'Cotización multimetal pendiente de activación.':'Multimetal quoting pending activation.'):error.code==='MODEL_UNAVAILABLE'?(currentLang==='es'?'El proveedor no admite esta pieza en el metal seleccionado.':'Supplier reports this model unavailable in the selected metal.'):error.code==='CATALOG_UNVERIFIED'?(currentLang==='es'?'Aleación o acabado aún no verificados en el catálogo.':'Alloy or finish not yet verified in supplier catalog.'):(currentLang==='es'?'No se obtuvo un precio verificado.':'No verified price received.');
       statusBadge.className='agdp-status-badge';
       generateBtn.disabled=false;
       newSeedBtn.disabled=false;
