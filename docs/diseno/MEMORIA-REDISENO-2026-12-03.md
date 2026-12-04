@@ -272,3 +272,7 @@ Por aprobación de Dirección, About adquiere un encabezado autónomo y dos ret�
 ### Apertura fotográfica y materiales — 3 de diciembre de 2026
 
 Por aprobación de Dirección se incorpora AGDPHeroRight.webp (1279 × 592 píxeles), visualización editorial aportada por Dirección, conservando exactamente los bytes del archivo. Hero con fondo carbón, tipografía blanca, transición gradual a la imagen y composición separada en móvil. Se mantiene la cabecera blanca, el titular y el acceso a Atelier. La apertura pasa a «Generate a piece through our design system and have it made to order in your choice of precious metal.» y la definición de la práctica a «Through Atelier, we give form to ideas in precious metals.» Dirección aclara que AGDP no trabajará exclusivamente en plata. La descripción histórica de las colecciones existentes permanece intacta. La imagen no se presenta como documentación de una pieza fabricada; queda pendiente verificar fidelidad al STL. No se altera el sitio oficial, el motor, las demás secciones ni la no indexación. Pendiente comprobar despliegue e inspección visual del sitio publicado.
+
+### Sustitución de la imagen de apertura — 3 de diciembre de 2026
+
+Por instrucción de Dirección, se sustituye únicamente la imagen del hero por el nuevo archivo AGDPHeroLeft(1).webp (1920 × 1080 píxeles), publicado como AGDPHeroLeft-v2.webp. Se conservan sus bytes originales, la composición, los textos y los accesos; se actualiza la relación de aspecto móvil. La portada oficial permanece intacta.
