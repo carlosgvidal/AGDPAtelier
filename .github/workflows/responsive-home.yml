@@ -4,14 +4,20 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/responsive-home.yml'
+      - 'scripts/responsive-home.py'
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: agdp-component-sync
+  cancel-in-progress: false
 jobs:
   optimize:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -20,6 +26,8 @@ jobs:
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add index.html assets/responsive
-          git diff --cached --quiet || git commit -m "Publish responsive photo derivatives and srcset"
-          git push origin HEAD:main
+          git add -- '*.html' assets/responsive
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish optimized responsive images and global logo"
+            git push origin HEAD:main
+          fi
