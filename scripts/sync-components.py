@@ -39,6 +39,11 @@ for path in sorted(root.rglob("*.html")):
     old = path.read_text(encoding="utf-8")
     new, headers = header_pattern.subn(lambda m: page_header(path, m.group(0)), old)
     new, footers = footer_pattern.subn(lambda _: footer, new)
+    # One site-owned measurement entry point, only on substantive pages.
+    if headers == 1 and footers == 1 and not re.search(r'http-equiv=["\']refresh', new, re.I):
+        tag = '<script src="/agdp-analytics.js" defer></script>'
+        new = re.sub(r'<script\b[^>]*\bsrc=["\']/agdp-analytics\.js(?:\?[^"\']*)?["\'][^>]*>\s*</script>\s*', '', new, flags=re.I)
+        new = re.sub(r'</head>', lambda _: tag + '\n</head>', new, count=1, flags=re.I)
     if headers > 1 or footers > 1:
         raise SystemExit(f"Multiple global components: {path}")
     if new != old:
