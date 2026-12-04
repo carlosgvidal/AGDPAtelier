@@ -296,23 +296,30 @@ const _material = new THREE.MeshPhysicalMaterial({
 });
 let _mesh3d = null;
 let _presentationAccessory = null;
-const studyMetals = Object.freeze({
-  silver: [0xeeeeee, .1], white_gold: [0xe5e0d5, .12],
-  rose_gold: [0xd69c87, .115], yellow_gold: [0xe7bd68, .115],
-  bronze: [0xb88a58, .16]
+// Approximate alloy reflectance presets, in linear RGB. Silver is the unchanged reference.
+const studyMetals=Object.freeze({
+ silver:{hex:0xeeeeee,rough:.1,env:.736},
+ white_gold:{rgb:[.83,.81,.76],rough:.095,env:.79},
+ rose_gold:{rgb:[.94,.71,.60],rough:.105,env:.79},
+ yellow_gold:{rgb:[.98,.79,.48],rough:.095,env:.79},
+ bronze:{rgb:[.78,.55,.37],rough:.14,env:.78}
 });
-let studyMetal = 'silver';
-window.AGDP_setStudyMetal = function(key) {
-  if (!Object.hasOwn(studyMetals,key)) return;
-  studyMetal=key;
-  const [color, roughness]=studyMetals[key];
-  _material.color.setHex(color); _material.roughness=roughness;
-  if (_presentationAccessory) _presentationAccessory.traverse(o=>{
-    if(o.isMesh && o.material && o.material.color){
-      o.material.color.setHex(key==='silver'?0xe8e8e8:color);
-      o.material.roughness=key==='silver'?.21:Math.min(.28,roughness+.08);
-    }
-  });
+let studyMetal='silver';
+window.AGDP_setStudyMetal=function(key){
+ if(!Object.hasOwn(studyMetals,key))return;
+ studyMetal=key;
+ const p=studyMetals[key];
+ if(key==='silver')_material.color.setHex(p.hex);
+ else _material.color.setRGB(...p.rgb);
+ _material.roughness=p.rough;
+ _material.envMapIntensity=p.env;
+ if(_presentationAccessory)_presentationAccessory.traverse(o=>{
+   if(o.isMesh&&o.material&&o.material.color){
+     if(key==='silver')o.material.color.setHex(0xe8e8e8);
+     else o.material.color.setRGB(...p.rgb);
+     o.material.roughness=key==='silver'?.21:Math.min(.24,p.rough+.075);
+   }
+ });
 };
 
 const AGDP_PRESENTATION_VIEWS=Object.freeze({
