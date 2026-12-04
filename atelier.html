@@ -140,7 +140,7 @@
 <div class="inquiry-label">Direct Contact</div>
 <h3>Begin the correspondence.</h3>
 <p>Share the context of your commission. The studio will review the request, discuss feasibility and outline the next stages of an author-led development process.</p>
-<a class="inquiry-button" href="mailto:info@agrossdomesticproduct.com?subject=Commission%20Inquiry">
+<a class="inquiry-button" href="/privacy-policy.html#contact" data-agdp-contact data-agdp-subject="Commission Inquiry">
 <span>Write to the studio</span><span>→</span>
 </a>
 <div class="inquiry-meta">All works are produced to order, in limited editions or as unique artefacts. Timelines and estimates are established after the initial review.</div>
@@ -181,4 +181,4 @@
  bind();
  window.addEventListener('load',sync,{once:true});
 })();
-</script></body></html>
+</script><script>(function(){var address=['info','agrossdomesticproduct.com'].join('@');document.querySelectorAll('[data-agdp-contact]').forEach(function(el){var subject=el.getAttribute('data-agdp-subject');el.href='mailto:'+address+(subject?'?subject='+encodeURIComponent(subject):'');if(el.hasAttribute('data-agdp-address'))el.textContent=address;});})();</script></body></html>
