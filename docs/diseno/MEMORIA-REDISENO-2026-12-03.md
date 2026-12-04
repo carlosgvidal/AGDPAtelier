@@ -306,3 +306,7 @@ Navegación global idéntica: Atelier e Intelligence abren sus páginas funciona
 ### Hero fotográfico de Atelier
 
 Se incorpora AtelierHero.webp, archivo original entregado por Dirección, sin alteración de sus bytes. La apertura de atelier.html utiliza la zona negra superior derecha para el titular y una banda carbón para el texto y los accesos. En móvil se conserva la imagen completa y se dispone el texto debajo. No se interviene el home, Intelligence ni el configurador.
+
+### Altura del configurador en Atelier
+
+Se sustituye la dependencia de alturas de ventana y el desbordamiento oculto por un contenedor de altura intrínseca. El formulario determina la altura de la retícula cuando requiere más espacio; el visor ocupa la misma fila y el canvas queda fuera del cálculo intrínseco para evitar crecimiento circular. En móvil el visor tiene altura acotada y los controles fluyen con la página. Se conserva el módulo remoto y no se modifica el motor. Pendiente verificación interactiva en navegador.

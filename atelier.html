@@ -34,6 +34,24 @@
 .atelier-hero-bottom a{color:#fff}
 @media(max-width:1000px){.atelier-hero-bottom{position:relative;flex-wrap:wrap}.atelier-hero-content{position:static}.atelier-hero-heading{top:24px;right:4.3vw;width:38%}.atelier-hero-bottom .atelier-routes{justify-content:flex-start}}
 @media(max-width:700px){.atelier-hero-content{display:flex;flex-direction:column}.atelier-hero-heading{position:static;width:auto;max-width:none;padding:28px 22px 0}.atelier-hero h1{font-size:clamp(34px,8vw,52px)}.atelier-hero-bottom{padding:22px}.atelier-hero-bottom .atelier-routes{gap:16px}}
+
+/* Configurator: intrinsic form height, aligned viewer, shared page grid.
+   The remote module injects its own stylesheet after page load. Scope these
+   overrides to the section so they win without changing the engine. */
+#configurator .configurator-inner{width:100%;max-width:calc(1500px - 2 * var(--agdp-gutter));margin-inline:auto;min-width:0}
+#configurator #agdp-configurator-mount{height:auto;min-height:0;max-height:none;overflow:visible}
+#configurator #agdp-configurator-mount .agdp-public{height:auto;min-height:0;overflow:visible}
+#configurator #agdp-configurator-mount .agdp-body{height:auto;min-height:clamp(500px,45vw,690px);grid-template-columns:minmax(280px,32%) minmax(0,1fr);grid-template-rows:auto;align-items:stretch;overflow:visible}
+#configurator #agdp-configurator-mount .agdp-form{min-width:0;min-height:0;overflow:visible}
+#configurator #agdp-configurator-mount .agdp-stage-wrap{min-width:0;min-height:0;max-height:none;position:relative;top:auto;align-self:stretch;box-shadow:none}
+#configurator #agdp-configurator-mount .agdp-stage{min-height:0;min-width:0;overflow:hidden}
+#configurator #agdp-configurator-mount .agdp-stage #view{position:absolute;inset:0;width:100%;height:100%}
+#configurator.configurator-section{padding-bottom:var(--agdp-section)}
+@media(max-width:820px){
+#configurator #agdp-configurator-mount .agdp-body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;min-height:0}
+#configurator #agdp-configurator-mount .agdp-stage-wrap{height:clamp(300px,48svh,460px);min-height:0;max-height:none;order:-1}
+#configurator #agdp-configurator-mount .agdp-form{order:1}
+}
 </style><link rel="stylesheet" href="/agdp-identity.css?v=20261203-3"></head><body>
 <a class="atelier-skip" href="#main">Skip to content</a>
 <header class="agdp-global-header" id="site-header"><div class="agdp-shell"><a class="agdp-brand" href="/" aria-label="A GROSS DOMESTIC PRODUCT. — Home"><img src="/AGDPLogo.png" width="80" height="80" alt="A GROSS DOMESTIC PRODUCT."></a><nav aria-label="Primary"><a href="/atelier.html" aria-current="page">Atelier</a><a href="/intelligence/">Intelligence</a><a href="/#singular-works">Singular Works</a><a href="/#about">About</a></nav></div></header>
