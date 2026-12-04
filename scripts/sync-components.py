@@ -34,7 +34,7 @@ parser.add_argument("--check", action="store_true")
 args = parser.parse_args()
 changed = []
 for path in sorted(root.rglob("*.html")):
-    if path in (header_path, footer_path) or any(part.startswith(".") for part in path.relative_to(root).parts):
+    if path in (header_path, footer_path, root / "atelier-test.html") or any(part.startswith(".") for part in path.relative_to(root).parts):
         continue
     old = path.read_text(encoding="utf-8")
     new, headers = header_pattern.subn(lambda m: page_header(path, m.group(0)), old)
