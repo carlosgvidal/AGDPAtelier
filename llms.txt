@@ -11,7 +11,9 @@ The site is in English. Reporting and analysis in Intelligence are editorially s
 - [Manifesto](https://www.agrossdomesticproduct.com/manifesto.html): Principles and conceptual position of the practice.
 - [Singular Works](https://www.agrossdomesticproduct.com/#singular-works): Four collections organized by structural principles.
 - [About](https://www.agrossdomesticproduct.com/#about): Practice and founder.
-- [Intelligence](https://www.agrossdomesticproduct.com/intelligence/): Editorial coverage of jewelry, mining, gemstones, markets, design and research. Observe the page's indexing directives; this listing does not authorize indexing.
+- [Intelligence](https://www.agrossdomesticproduct.com/intelligence/): Editorial coverage of jewelry, mining, gemstones, markets, design and research.
+
+- [Intelligence archive](https://www.agrossdomesticproduct.com/intelligence/archive/index.html): Published editorial articles and research.
 
 ## Legal
 
