@@ -280,3 +280,7 @@ Por instrucción de Dirección, se sustituye únicamente la imagen del hero por 
 ### Fotografía original en Atelier — 3 de diciembre de 2026
 
 Por solicitud de Dirección se recupera AGDPHome.jpeg, fotografía original del brazalete sobre concreto, dentro del módulo Atelier de la portada de revisión (#dialogue), después del bloque tipográfico y sus accesos, a todo el ancho útil de la retícula, sin recorte ni alteración del archivo. Se conserva el hero corporal vigente, la navegación y el resto de la página. Pendiente comprobación visual del despliegue.
+
+### Rectificación de Atelier — 3 de diciembre de 2026
+
+Dirección precisa que AGDPHome.jpeg debe funcionar como fondo de toda la sección Atelier (#dialogue), no como fotografía independiente bajo los textos. Se elimina la figura añadida y se aplica la imagen como fondo a sangre, con ajuste cover y velo mineral translúcido para conservar la legibilidad de los dos bloques de texto y sus enlaces. En móvil se adapta el velo y la posición de la imagen. Se mantienen el hero vigente, textos, enlaces y demás secciones de la portada de revisión. Pendiente comprobación visual en el dominio.
