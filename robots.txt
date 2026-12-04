@@ -5,6 +5,7 @@ Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 # Sitemap
 Sitemap: https://www.agrossdomesticproduct.com/sitemap.xml
+Sitemap: https://www.agrossdomesticproduct.com/intelligence/sitemap.xml
 
 # Optional: prevent indexing of common system folders if they exist
 Disallow: /cgi-bin/
