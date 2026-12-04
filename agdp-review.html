@@ -69,6 +69,17 @@
 .works-closing p{font-size:clamp(15px,1.25vw,18px);line-height:1.5;font-style:italic;max-width:670px}
 @media(max-width:750px){.works-intro{grid-template-columns:1fr;gap:18px;align-items:start}.works-intro-copy{max-width:600px}.works-exhibition{padding-block:44px}}
 @media(max-width:600px){.works-exhibition .works-grid{grid-template-columns:minmax(0,1fr);gap:34px}.works-intro h2{font-size:44px}.works-subtitle{font-size:25px}.exhibit h3{font-size:39px}.exhibit-statement{font-size:20px}.works-closing{gap:16px}}
+
+/* About: editorial statement and authorship */
+#about .about-heading{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:clamp(24px,3vw,44px)}
+#about .about-statement{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,78px);align-items:start;margin-bottom:clamp(36px,5vw,74px)}
+#about .about-statement h3{font-size:clamp(36px,4.8vw,72px);line-height:.99;letter-spacing:-.055em;font-weight:700;margin:0;max-width:12ch}
+#about .about-editorial p{font-size:16px;line-height:1.65;margin:0 0 18px}
+#about .about-editorial p:last-child{margin-bottom:0}
+#about .about-author{align-items:start}
+#about .founder-portrait{align-self:start}
+#about .about-copy h3{font-size:clamp(26px,3vw,44px);line-height:1.04;letter-spacing:-.045em;margin:0 0 10px}
+@media(max-width:600px){#about .about-statement{grid-template-columns:1fr;gap:20px;margin-bottom:32px}#about .about-statement h3{font-size:43px}#about .about-author{grid-template-columns:1fr;gap:24px}#about .about-copy h3{font-size:32px}}
 </style></head><body>
 <a class="skip" href="#atelier">Skip to content</a>
 <header class="masthead" id="top"><a class="wordmark" href="#top" aria-label="A GROSS DOMESTIC PRODUCT."><img src="AGDPLogo.png" alt="A GROSS DOMESTIC PRODUCT." width="146" height="146"></a><nav class="nav" aria-label="Primary"><a href="#dialogue">Atelier</a><a href="#intelligence">Intelligence</a><a href="#singular-works">Singular Works</a><a href="#about">About</a></nav></header>
@@ -148,5 +159,18 @@
 </div>
 </div>
 </section>
-<section id="about" aria-labelledby="about-title"><div class="wrap section about"><figure class="founder-portrait"><img src="agdp-founder-portrait.jpeg" alt="Carlos Adolfo Gutiérrez Vidal" width="2138" height="1203" loading="lazy" decoding="async"></figure><div class="about-copy"><div class="kicker">About · A GROSS DOMESTIC PRODUCT.</div><h2 id="about-title">Carlos Adolfo Gutiérrez Vidal.</h2><p class="role">Founder and Creative Director</p><p>A Mexican poet, academic, cultural practitioner and conceptual designer whose work moves between semiotics, aesthetics, literature and material culture.</p><h3>Jewelry as Material Evidence.</h3><p>The work treats jewelry as architecture for the body and as material evidence of a decision. Computation defines the relationships. Sterling silver gives them weight, resistance and duration.</p><p class="about-principles">NO DECORATION. STRUCTURE.<br>NO EDITION. ONE OCCURRENCE.</p><div class="about-actions"><a class="action" href="manifesto.html">About the practice <span class="arrow" aria-hidden="true">→</span></a><a class="action" href="mailto:info@agrossdomesticproduct.com">Contact <span class="arrow" aria-hidden="true">↗</span></a></div></div></div></section>
+<section id="about" aria-labelledby="about-title">
+<div class="wrap section about-section">
+<div class="section-head about-heading"><h2 id="about-title">About.</h2></div>
+<div class="about-statement">
+<h3>Objects are never just objects.</h3>
+<div class="about-editorial"><p>A GROSS DOMESTIC PRODUCT. takes its name from a measure of economic production and brings it to the scale of the body. Jewelry is a particularly intimate place from which to examine the relationship between matter, form and value.</p>
+<p>The practice brings design and research together because making objects and understanding them are closely related ways of thinking.</p></div>
+</div>
+<div class="about about-author">
+<figure class="founder-portrait"><img src="agdp-founder-portrait.jpeg" alt="Carlos Adolfo Gutiérrez Vidal" width="2138" height="1203" loading="lazy" decoding="async"></figure>
+<div class="about-copy"><h3>Carlos Adolfo Gutiérrez Vidal.</h3><p class="role">Founder and Creative Director</p>
+<p>A Mexican poet, academic and conceptual designer, his work in semiotics, aesthetics and cultural studies informs the way A GROSS DOMESTIC PRODUCT. approaches jewelry: as a material expression of ideas, decisions and relationships.</p>
+<div class="about-actions"><a class="action" href="manifesto.html">Read the manifesto <span class="arrow" aria-hidden="true">→</span></a><a class="action" href="mailto:info@agrossdomesticproduct.com">Contact <span class="arrow" aria-hidden="true">↗</span></a></div></div>
+</div></div></section>
 </main><footer class="foot"><div class="wrap"><div class="foot-row"><strong>A GROSS DOMESTIC PRODUCT.</strong><nav aria-label="Footer"><a href="#dialogue">Atelier</a><a href="#intelligence">Intelligence</a><a href="#singular-works">Singular Works</a><a href="manifesto.html">Manifesto</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a><a href="privacy-policy.html">Privacy Policy</a></nav></div><div class="review">Design review · 03 December 2026 · IV</div></div></footer></body></html>
