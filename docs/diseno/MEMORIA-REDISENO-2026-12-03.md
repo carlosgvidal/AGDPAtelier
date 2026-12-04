@@ -276,3 +276,7 @@ Por aprobación de Dirección se incorpora AGDPHeroRight.webp (1279 × 592 píxe
 ### Sustitución de la imagen de apertura — 3 de diciembre de 2026
 
 Por instrucción de Dirección, se sustituye únicamente la imagen del hero por el nuevo archivo AGDPHeroLeft(1).webp (1920 × 1080 píxeles), publicado como AGDPHeroLeft-v2.webp. Se conservan sus bytes originales, la composición, los textos y los accesos; se actualiza la relación de aspecto móvil. La portada oficial permanece intacta.
+
+### Fotografía original en Atelier — 3 de diciembre de 2026
+
+Por solicitud de Dirección se recupera AGDPHome.jpeg, fotografía original del brazalete sobre concreto, dentro del módulo Atelier de la portada de revisión (#dialogue), después del bloque tipográfico y sus accesos, a todo el ancho útil de la retícula, sin recorte ni alteración del archivo. Se conserva el hero corporal vigente, la navegación y el resto de la página. Pendiente comprobación visual del despliegue.
