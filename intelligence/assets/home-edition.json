@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "news": [
+    {
+      "path": "/intelligence/industry/india-jewellery-exports-october-2026-category-mix.html",
+      "title": "Gold jewellery leads India's seven-month export mix",
+      "description": "India's October export rebound accompanied a shift in the relative value of gold jewellery and polished diamond exports over April–October 2026.",
+      "category": "Industry · Analysis",
+      "date": "3 December 2026",
+      "report_type": null
+    },
+    {
+      "path": "/intelligence/industry/basilia-basel-jewellery-sourcing-fair-2027.html",
+      "title": "Basel's new fair makes room for mid-market jewellery sourcing",
+      "description": "Basilia opens in April 2027 with a business proposition built around sourcing, including a planned 50% mid-market price segment.",
+      "category": "Industry · Analysis",
+      "date": "3 December 2026",
+      "report_type": null
+    },
+    {
+      "path": "/intelligence/markets/small-polished-diamond-prices-listings-november-2026.html",
+      "title": "Small polished diamonds lose ground as listings multiply",
+      "description": "Rapaport's asking-price index for 0.30-carat round diamonds fell 4.4% in November, following a 5.5% decline in October. The two-month reversal was steeper than in the larger size categories tracked by the index.",
+      "category": "Markets · Analysis",
+      "date": "3 December 2026",
+      "report_type": null
+    }
+  ],
+  "reports": [
+    {
+      "path": "/intelligence/research/market-monitor-shanghai-metals-2026-12-03.html",
+      "title": "Market Monitor: Shanghai silver gains 6.74% in the 3 December session",
+      "description": "Gold, silver and platinum contracts on the Shanghai Gold Exchange closed above their 1 December levels after recovering on 3 December.",
+      "category": "Research · Market Monitor",
+      "date": "3 December 2026",
+      "report_type": "Market Monitor"
+    },
+    {
+      "path": "/intelligence/research/market-monitor-shanghai-metals-2026-12-02.html",
+      "title": "Market Monitor: silver leads declines in three Shanghai contracts",
+      "description": "The Shanghai Gold Exchange reported lower closing prices for three selected gold, silver and platinum contracts on 2 December 2026.",
+      "category": "Research · Market Monitor",
+      "date": "3 December 2026",
+      "report_type": "Market Monitor"
+    },
+    {
+      "path": "/intelligence/research/q3-2026-sector-outlook-gold-fabrication.html",
+      "title": "Q3 Sector Outlook: gold workshops add less to inventory",
+      "description": "Global gold jewellery fabrication recovered from the second quarter of 2026 but remained 19.0% below its year-earlier level. Inventory additions slowed as consumption contracted.",
+      "category": "Research · Sector Outlook",
+      "date": "3 December 2026",
+      "report_type": "Sector Outlook"
+    },
+    {
+      "path": "/intelligence/research/state-of-jewellery-2025-gold-demand.html",
+      "title": "State of Jewellery 2025: less gold, greater nominal value",
+      "description": "Global gold jewellery consumption fell 18.3% in 2025, yet its nominal demand value rose 18% to US$172 billion, according to the World Gold Council.",
+      "category": "Research · State of Jewellery",
+      "date": "3 December 2026",
+      "report_type": "State of Jewellery"
+    },
+    {
+      "path": "/intelligence/research/intelligence-briefing-2026-11-23-29.html",
+      "title": "Intelligence Briefing, 23–29 November: jewellery and its measures of value",
+      "description": "Four events from 23–29 November connect corporate earnings, auction proceeds, rough-stone unit values and material history.",
+      "category": "Research · Intelligence Briefing",
+      "date": "2 December 2026",
+      "report_type": "Intelligence Briefing"
+    },
+    {
+      "path": "/intelligence/research/november-2026-market-review-precious-metals.html",
+      "title": "November Market Review: silver leads the precious-metal decline",
+      "description": "The World Bank's monthly average gold, silver and platinum reference prices fell again in November; silver declined 16.8% from October.",
+      "category": "Research · Market Review",
+      "date": "2 December 2026",
+      "report_type": "Market Review"
+    }
+  ]
+}
