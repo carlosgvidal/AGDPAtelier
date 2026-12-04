@@ -162,7 +162,7 @@
         <div class="agdp-step-label" id="agdpChainFitLabel">Grosor de cadena</div>
         <select class="agdp-select" id="agdpChainFitSelect"></select>
       </div>
-      <div class="agdp-metal-field"><label for="agdpMetalSelect" id="agdpMetalLabel">02 / MATERIAL</label><select class="agdp-select" id="agdpMetalSelect"></select><div class="agdp-hint" id="agdpMetalHint"></div></div>
+      <div class="agdp-metal-field"><label for="agdpMetalSelect" id="agdpMetalLabel">02 / MATERIAL</label><select class="agdp-select" id="agdpMetalSelect"></select><div class="agdp-metal-swatches" id="agdpMetalSwatches" role="group" aria-labelledby="agdpMetalLabel"></div><div class="agdp-hint" id="agdpMetalHint"></div></div>
       <button class="agdp-generate-btn" id="agdpGenerateBtn" disabled data-i18n="generateBtn">Generar pieza</button>
       <div>
         <button class="agdp-seed-btn agdp-variant-btn" id="agdpNewSeedBtn" type="button" data-i18n="newSeedBtn">Generar otra variante</button>
@@ -171,7 +171,7 @@
       <button class="agdp-order-btn" id="agdpOrderBtn" disabled data-i18n="orderBtn">Descargar STL para impresión</button>
       <div class="agdp-dims-panel" id="agdpDimsPanel" style="display:none"></div>
     </div>
-    <div class="agdp-stage-wrap">
+    <div class="agdp-stage-wrap"><div class="agdp-view-tools" role="group" aria-label="View controls"><button type="button" data-view="rotate" aria-pressed="false">Rotate</button><button type="button" data-view="in">+</button><button type="button" data-view="out">−</button><button type="button" data-view="reset">Reset</button><button type="button" data-view="expand">Expand</button></div>
       <div class="agdp-stage">
         <canvas id="view" aria-label="Visualización tridimensional de la pieza"></canvas>
         <div class="agdp-empty-state" id="agdpEmptyState" data-i18n="emptyState">Elige un tipo de pieza para generar tu diseño aquí.</div>
@@ -190,7 +190,7 @@
     return new Promise((resolve, reject)=>{
       const s = document.createElement('script');
       if(type) s.type = type;
-      s.src = /^(configurator\.engine|configurator\.geometry)\.js$/.test(src) ? new URL(src, 'https://agdp-shapeways-api.carlosgvidal.workers.dev/atelier/').href : new URL(src+'?v=7', import.meta.url).href;
+      s.src = /^(configurator\.engine|configurator\.geometry)\.js$/.test(src) ? new URL(src, 'https://agdp-shapeways-api.carlosgvidal.workers.dev/atelier/').href : new URL(src+'?v=8', import.meta.url).href;
       s.onload = ()=>resolve();
       s.onerror = ()=>reject(new Error('Failed to load '+src));
       document.body.appendChild(s);

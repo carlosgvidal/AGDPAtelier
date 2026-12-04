@@ -102,13 +102,17 @@
   function refreshMetalLabels(){
     metalSelect.replaceChildren(...Object.entries(metals).map(([key,names])=>new Option(names[currentLang==='es'?1:0],key)));
     metalSelect.value=selectedMetal;
+    const swatches=document.getElementById('agdpMetalSwatches');
+    swatches.replaceChildren(...Object.entries(metals).map(([key,names])=>{const b=document.createElement('button');b.type='button';b.dataset.metal=key;b.setAttribute('aria-label',names[currentLang==='es'?1:0]);b.title=names[currentLang==='es'?1:0];b.setAttribute('aria-pressed',String(key===selectedMetal));return b;}));
     document.getElementById('agdpMetalLabel').textContent=currentLang==='es'?'02 / MATERIAL':'02 / MATERIAL';
     document.getElementById('agdpMetalHint').textContent=currentLang==='es'?'Visualización orientativa; disponibilidad y precio sujetos a fabricación.':'Illustrative finish; availability and price subject to production.';
     if(productionPhase==='quote')orderBtn.textContent=quoteLabel();
   }
+  document.getElementById('agdpMetalSwatches').addEventListener('click',e=>{const b=e.target.closest('button[data-metal]');if(!b||b.dataset.metal===selectedMetal)return;metalSelect.value=b.dataset.metal;metalSelect.dispatchEvent(new Event('change'));});
   metalSelect.addEventListener('change',()=>{
     const modelId=window.AGDP_currentProductionModelId;
     selectedMetal=metalSelect.value;
+    document.querySelectorAll('#agdpMetalSwatches button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.metal===selectedMetal)));
     resetProductionState();
     window.AGDP_currentProductionModelId=modelId;
     orderBtn.disabled=!window.AGDP_currentMesh;

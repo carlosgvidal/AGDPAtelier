@@ -956,7 +956,7 @@ window.AGDP_setRenderMesh = function(nextMesh){
   const hFov=2*Math.atan(Math.tan(vFov/2)*Math.max(0.35,_camera.aspect));
   const limitingFov=Math.min(vFov,hFov);
   const framing=Number.isFinite(presentation.framing)?presentation.framing:1.20;
-  const fitDistance=(fitRadius/Math.sin(Math.max(0.08,limitingFov/2)))*framing;
+  const fitDistance=(fitRadius/Math.sin(Math.max(0.08,limitingFov/2)))*framing*.9;
   const cameraDirection=presentation.cameraDirection||[0.42,0.30,1];
   const dir=new THREE.Vector3(cameraDirection[0],cameraDirection[1],cameraDirection[2]).normalize();
   const normalizedCameraDirection=dir.clone();
@@ -978,6 +978,7 @@ window.AGDP_setRenderMesh = function(nextMesh){
     controlsTarget:[_controls.target.x,_controls.target.y,_controls.target.z]
   };
   _controls.update();
+  _controls.saveState();
 };
 
 if(window.AGDP_pendingRenderMesh!==undefined){
@@ -985,6 +986,21 @@ if(window.AGDP_pendingRenderMesh!==undefined){
   window.AGDP_pendingRenderMesh=undefined;
 }
 
+const viewTools=document.querySelector('.agdp-view-tools');
+if(viewTools){
+ const labels={rotate:'Rotate automatically',in:'Zoom in',out:'Zoom out',reset:'Reset view',expand:'Expand viewer'};
+ viewTools.querySelectorAll('button').forEach(b=>b.setAttribute('aria-label',labels[b.dataset.view]));
+ viewTools.addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-view]');if(!b)return;
+  const action=b.dataset.view;
+  if(action==='expand'){const stage=viewTools.closest('.agdp-stage-wrap');try{if(document.fullscreenElement)await document.exitFullscreen();else if(stage.requestFullscreen)await stage.requestFullscreen();}catch(err){console.warn('Fullscreen unavailable',err);}return;}
+  if(!_mesh3d)return;
+  if(action==='rotate'){_controls.autoRotate=!_controls.autoRotate;_controls.autoRotateSpeed=.65;b.setAttribute('aria-pressed',String(_controls.autoRotate));}
+  if(action==='reset'){_controls.autoRotate=false;viewTools.querySelector('[data-view="rotate"]').setAttribute('aria-pressed','false');_controls.reset();}
+  if(action==='in'||action==='out'){const offset=_camera.position.clone().sub(_controls.target);const distance=THREE.MathUtils.clamp(offset.length()*(action==='in'?.88:1.14),_controls.minDistance,_controls.maxDistance);_camera.position.copy(_controls.target).add(offset.setLength(distance));}
+  _controls.update();
+ });
+}
 function _animate(){
   requestAnimationFrame(_animate);
   _controls.update();
