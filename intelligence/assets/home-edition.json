@@ -2,26 +2,26 @@
   "schema_version": 1,
   "news": [
     {
+      "path": "/intelligence/research/gold-provenance-forensic-geochemistry-brazil-harvard.html",
+      "title": "Gold provenance enters the forensic laboratory",
+      "description": "A new Brazilian forensic laboratory and research at Harvard address two different questions about gold: its geological origin and the process used to extract it.",
+      "category": "Research · Analysis",
+      "date": "3 December 2026",
+      "report_type": null
+    },
+    {
+      "path": "/intelligence/design/montans-torque-experimental-goldsmithing.html",
+      "title": "The Montans torque: reconstructing a goldsmith's gesture",
+      "description": "An exhibition in Dubai follows the reconstruction of an Iron Age gold collar from Montans, France, where microscopic evidence changed the goldsmith's approach to making the replica.",
+      "category": "Design · Analysis",
+      "date": "3 December 2026",
+      "report_type": null
+    },
+    {
       "path": "/intelligence/industry/india-jewellery-exports-october-2026-category-mix.html",
       "title": "Gold jewellery leads India's seven-month export mix",
       "description": "India's October export rebound accompanied a shift in the relative value of gold jewellery and polished diamond exports over April–October 2026.",
       "category": "Industry · Analysis",
-      "date": "3 December 2026",
-      "report_type": null
-    },
-    {
-      "path": "/intelligence/industry/basilia-basel-jewellery-sourcing-fair-2027.html",
-      "title": "Basel's new fair makes room for mid-market jewellery sourcing",
-      "description": "Basilia opens in April 2027 with a business proposition built around sourcing, including a planned 50% mid-market price segment.",
-      "category": "Industry · Analysis",
-      "date": "3 December 2026",
-      "report_type": null
-    },
-    {
-      "path": "/intelligence/markets/small-polished-diamond-prices-listings-november-2026.html",
-      "title": "Small polished diamonds lose ground as listings multiply",
-      "description": "Rapaport's asking-price index for 0.30-carat round diamonds fell 4.4% in November, following a 5.5% decline in October. The two-month reversal was steeper than in the larger size categories tracked by the index.",
-      "category": "Markets · Analysis",
       "date": "3 December 2026",
       "report_type": null
     }
