@@ -302,3 +302,7 @@ Se ajustan directamente index.html, atelier.html y las hojas de estilo comunes: 
 ### Corrección de arquitectura y composición
 
 Navegación global idéntica: Atelier e Intelligence abren sus páginas funcionales; Singular Works y About son anclas de la portada. Commissions y la antigua página de Singular Works se retiran como destinos independientes y conservan redirecciones de compatibilidad. Cabecera y pie comunes, CSS de identidad versionado para evitar caché antigua, jerarquía del inicio de Atelier, composición editorial de Intelligence y manifiesto alineadas con el home. Motor y contenidos periodísticos conservados. Pendiente verificación del despliegue y renderizado real.
+
+### Hero fotográfico de Atelier
+
+Se incorpora AtelierHero.webp, archivo original entregado por Dirección, sin alteración de sus bytes. La apertura de atelier.html utiliza la zona negra superior derecha para el titular y una banda carbón para el texto y los accesos. En móvil se conserva la imagen completa y se dispone el texto debajo. No se interviene el home, Intelligence ni el configurador.
