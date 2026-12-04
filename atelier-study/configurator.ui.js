@@ -550,11 +550,11 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
     }
   }
 
-  async function requestPolishedSilverQuote(modelId){
-    const response=await fetch(AGDP_PRODUCTION_API+(selectedMetal==='silver'?'/quote':'/quote-material'),{
+  async function requestStudyQuote(modelId,metal){
+    const response=await fetch(AGDP_PRODUCTION_API+(metal==='silver'?'/quote':'/quote-material'),{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({modelId,material:selectedMetal})
+      body:JSON.stringify({modelId,material:metal})
     });
     const payload=await response.json().catch(()=>null);
 
@@ -565,21 +565,22 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
       throw new Error(message);
     }
 
-    if(selectedMetal!=='silver' && payload.quote?.material?.key!==selectedMetal) throw new Error('Material verification failed');
+    if(metal!=='silver' && payload.quote?.material?.key!==metal) throw new Error('Material verification failed');
     return payload.quote;
   }
 
-  async function waitForPolishedSilverQuote(modelId){
+  async function waitForStudyQuote(modelId,metal,serial){
     const maxAttempts=30;
     for(let attempt=0;attempt<maxAttempts;attempt++){
-      const quote=await requestPolishedSilverQuote(modelId);
+      if(serial!==productionRequestSerial)throw new Error('Quote superseded');
+      const quote=await requestStudyQuote(modelId,metal);
 
       if(quote&&quote.status==='ready')return quote;
       if(quote&&quote.status==='unavailable'){
-        throw new Error('Polished Silver is unavailable for this model');
+        throw new Error('Selected material is unavailable for this model');
       }
       if(quote&&quote.status==='material_not_found'){
-        throw new Error('Polished Silver is not available');
+        throw new Error('Selected material is not available');
       }
 
       await wait(4000);
@@ -713,9 +714,7 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
     if(!window.AGDP_currentMesh||!window.AGDP_currentMesh.V||!window.AGDP_currentMesh.V.length)return;
 
     const requestSerial=++productionRequestSerial;
-    if(selectedMetal!=='silver'){
-      // The new route must be explicitly deployed; never substitute a silver quote.
-    }
+    const requestedMetal=selectedMetal;
     const originalText=orderBtn.textContent;
     productionPhase='working';
     orderBtn.disabled=true;
@@ -734,7 +733,7 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
       const response=window.AGDP_currentProductionModelId ? null : await fetch(AGDP_PRODUCTION_API+'/upload',{method:'POST',body:form});
       const payload=response ? await response.json().catch(()=>null) : {ok:true,modelId:window.AGDP_currentProductionModelId};
       if(requestSerial!==productionRequestSerial)return;
-      if(!response.ok||!payload||payload.ok!==true){
+      if((response&&!response.ok)||!payload||payload.ok!==true){
         throw new Error(payload&&payload.error&&payload.error.message?payload.error.message:'Model upload failed');
       }
 
@@ -747,10 +746,10 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
       statusBadge.textContent=(currentLang==='es'?'Analizando: ':'Analyzing: ')+metalName();
       statusBadge.className='agdp-status-badge';
 
-      const quote=await waitForPolishedSilverQuote(modelId);
+      const quote=await waitForStudyQuote(modelId,requestedMetal,requestSerial);
       if(requestSerial!==productionRequestSerial)return;
       const finalPrice=Number(quote&&quote.price);
-      if(!Number.isFinite(finalPrice)||finalPrice<=0||!quote.orderToken)throw new Error('Invalid production quote');
+      if(!Number.isFinite(finalPrice)||finalPrice<=0||String(quote.modelId)!==String(modelId)||!quote.material?.id)throw new Error('Invalid production quote');
 
       window.AGDP_currentProductionQuote=quote;
       productionPhase='ready';
