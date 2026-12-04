@@ -286,13 +286,17 @@ html{scroll-padding-top:20px}body{margin:0;background:#fff;color:#101010;font-fa
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 
 </style><link rel="icon" type="image/png" href="https://www.agrossdomesticproduct.com/AGDPLogo.png"><link rel="shortcut icon" type="image/png" href="https://www.agrossdomesticproduct.com/AGDPLogo.png"><meta name="referrer" content="strict-origin-when-cross-origin"><style id="agdp-about-hero">
-#about .about-hero{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(28px,5vw,78px);margin-bottom:clamp(42px,6vw,88px)}
-#about .about-hero .about-copy{min-width:0}
-#about .about-hero .about-copy h3{font-size:clamp(32px,4vw,60px);line-height:1.02;margin:0 0 14px}
-#about .about-hero .founder-portrait{align-self:center;width:100%;margin:0}
-#about .about-hero .founder-portrait img{display:block;width:100%;height:auto;object-fit:contain}
+#about .about-hero{position:relative;display:flex;align-items:center;isolation:isolate;min-height:clamp(500px,48vw,740px);margin:0;overflow:hidden;color:#fff;background:#101010 url('/agdp-founder-portrait.jpeg') center center / cover no-repeat}
+#about .about-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(16,16,16,.96) 0%,rgba(16,16,16,.86) 24%,rgba(16,16,16,.52) 43%,rgba(16,16,16,.12) 68%,transparent 100%);pointer-events:none}
+#about .about-hero-inner{width:100%;padding-block:clamp(44px,6vw,90px)}
+#about .about-hero .about-copy{width:min(100%,520px);min-width:0;color:#fff}
+#about .about-hero h2{font-size:clamp(42px,5.4vw,80px);font-weight:700;line-height:.98;letter-spacing:-.055em;margin:0 0 clamp(24px,3vw,44px)}
+#about .about-hero .about-copy h3{font-size:clamp(30px,3.7vw,56px);line-height:1.02;margin:0 0 12px}
+#about .about-hero .about-copy .role{color:#fff;opacity:.85}
+#about .about-hero .about-copy .action{color:#fff;border-color:rgba(255,255,255,.7)}
 #about .about-statement{margin-bottom:0}
-@media(max-width:900px){#about .about-hero{grid-template-columns:minmax(0,1fr);gap:24px;margin-bottom:40px}#about .about-hero .about-copy h3{font-size:clamp(32px,6vw,44px)}}
+@supports (background-image:image-set(url('/assets/responsive/agdp-founder-portrait-1200.webp') 1x)){#about .about-hero{background-image:url('/assets/responsive/agdp-founder-portrait-1200.webp')}@media(min-width:1500px){#about .about-hero{background-image:url('/agdp-founder-portrait.jpeg')}}}
+@media(max-width:700px){#about .about-hero{min-height:660px;align-items:flex-end;background-position:center top;background-size:cover}#about .about-hero::before{background:linear-gradient(180deg,transparent 0%,rgba(16,16,16,.18) 20%,rgba(16,16,16,.82) 55%,#101010 100%)}#about .about-hero-inner{padding-block:32px}#about .about-hero .about-copy h3{font-size:clamp(30px,8vw,44px)}}
 </style>
 </head><body>
 <a class="skip" href="#atelier" title="Skip to main content">Skip to content</a>
@@ -374,14 +378,12 @@ html{scroll-padding-top:20px}body{margin:0;background:#fff;color:#101010;font-fa
 </div>
 </section>
 <section id="about" aria-labelledby="about-title">
-<div class="wrap section about-section">
-<div class="section-head about-heading"><h2 id="about-title">About.</h2></div>
 <div class="about about-author about-hero">
 
-<div class="about-copy"><h3>Carlos Adolfo Gutiérrez Vidal.</h3><p class="role">Founder and Creative Director</p>
+<div class="wrap about-hero-inner"><div class="about-copy"><h2 id="about-title">About.</h2><h3>Carlos Adolfo Gutiérrez Vidal.</h3><p class="role">Founder and Creative Director</p>
 <p>A Mexican poet, academic and conceptual designer, his work in semiotics, aesthetics and cultural studies informs the way A GROSS DOMESTIC PRODUCT. approaches jewelry: as a material expression of ideas, decisions and relationships.</p>
-<div class="about-actions"><a class="action" href="manifesto.html" title="Read the AGDP manifesto">Read the manifesto <span class="arrow" aria-hidden="true">→</span></a><a class="action" href="/privacy-policy.html#contact" data-agdp-contact title="Contact AGDP">Contact <span class="arrow" aria-hidden="true">↗</span></a></div></div>
-<figure class="founder-portrait"><img src="assets/responsive/agdp-founder-portrait-1200.webp" alt="Carlos Adolfo Gutiérrez Vidal" width="2138" height="1203" loading="lazy" decoding="async" srcset="assets/responsive/agdp-founder-portrait-480.webp 480w, assets/responsive/agdp-founder-portrait-800.webp 800w, assets/responsive/agdp-founder-portrait-1200.webp 1200w" sizes="(max-width: 900px) 100vw, (max-width: 1500px) 55vw, 800px"></figure></div>
+<div class="about-actions"><a class="action" href="manifesto.html" title="Read the AGDP manifesto">Read the manifesto <span class="arrow" aria-hidden="true">→</span></a><a class="action" href="/privacy-policy.html#contact" data-agdp-contact title="Contact AGDP">Contact <span class="arrow" aria-hidden="true">↗</span></a></div></div></div></div>
+<div class="wrap section about-section">
 <div class="about-statement">
 <h3>Objects are never just objects.</h3>
 <div class="about-editorial"><p>A GROSS DOMESTIC PRODUCT. is an independent jewelry practice that develops singular objects through structural design and produces them to order. Atelier combines computational generation with direct commissions. Singular Works presents the studio’s collections, while Intelligence examines the materials, markets and cultural conditions in which jewelry is made.</p><p>A GROSS DOMESTIC PRODUCT. takes its name from a measure of economic production and brings it to the scale of the body. Jewelry is a particularly intimate place from which to examine the relationship between matter, form and value.</p>
