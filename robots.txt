@@ -1,6 +1,7 @@
 User-agent: *
 
 Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 # Sitemap
 Sitemap: https://www.agrossdomesticproduct.com/sitemap.xml
