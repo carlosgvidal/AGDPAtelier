@@ -190,7 +190,7 @@
     return new Promise((resolve, reject)=>{
       const s = document.createElement('script');
       if(type) s.type = type;
-      s.src = /^(configurator\.engine|configurator\.geometry)\.js$/.test(src) ? new URL(src, 'https://agdp-shapeways-api.carlosgvidal.workers.dev/atelier/').href : new URL(src+'?v=6', import.meta.url).href;
+      s.src = /^(configurator\.engine|configurator\.geometry)\.js$/.test(src) ? new URL(src, 'https://agdp-shapeways-api.carlosgvidal.workers.dev/atelier/').href : new URL(src+'?v=7', import.meta.url).href;
       s.onload = ()=>resolve();
       s.onerror = ()=>reject(new Error('Failed to load '+src));
       document.body.appendChild(s);
