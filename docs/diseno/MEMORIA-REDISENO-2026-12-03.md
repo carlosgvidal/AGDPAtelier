@@ -1,7 +1,7 @@
 # A GROSS DOMESTIC PRODUCT. — Memoria de rediseño
 
 **Fecha de corte:** 3 de diciembre de 2026  
-**Estado:** revisión de diseño, no aprobación de lanzamiento  
+**Estado:** lanzamiento de portada aprobado por Dirección el 3 de diciembre de 2026; registros anteriores conservados como historial  
 **Página de trabajo:** [agdp-review.html](../../agdp-review.html) · [versión de revisión en el dominio](https://www.agrossdomesticproduct.com/agdp-review.html?v=4)  
 **Alcance:** arquitectura, dirección artística, experiencia, posicionamiento y continuidad del proyecto.
 
@@ -288,3 +288,8 @@ Dirección precisa que AGDPHome.jpeg debe funcionar como fondo de toda la secci�
 ### Corrección de contraste fotográfico en Atelier — 3 de diciembre de 2026
 
 Dirección observa que el velo mineral oculta prácticamente la fotografía. Se elimina el velo claro y se conserva AGDPHome.jpeg como fondo, con contraste oscuro localizado hacia los extremos y zona central sin velo en escritorio, tipografía blanca y mayor altura del módulo. En móvil se adapta el degradado y se separan los bloques para permitir la lectura de la imagen. Se conservan textos, accesos y demás secciones. Pendiente inspección visual del despliegue.
+
+
+### Lanzamiento de portada — 3 de diciembre de 2026
+
+Dirección aprueba trasladar la revisión vigente a index.html y retirar la nota «Design review · 03 December 2026 · IV». Se conserva la composición y el contenido editorial; se recuperan metadatos, canonical y directivas de indexación de la portada oficial, actualizando su descripción. Atelier queda accesible desde la navegación oficial y sus enlaces de regreso apuntan a index.html; las rutas antiguas #configurator se redirigen al configurador en atelier.html. Se actualizan enlaces de componentes compartidos y sitemap. Se conserva la revisión no indexable y las páginas antiguas como respaldo de enlaces externos. Se cargan las imágenes de la portada sin lazy loading, dado que la captura de Dirección muestra espacios vacíos en Singular Works y el retrato. No se interviene el motor ni se amplían por código sus opciones de fabricación. Pendiente comprobar despliegue e interacción real del configurador.
