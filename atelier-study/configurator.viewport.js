@@ -300,7 +300,7 @@ let _presentationAccessory = null;
 const studyMetals=Object.freeze({
  silver:{hex:0xeeeeee,rough:.1,env:.736},
  white_gold:{rgb:[.83,.81,.76],rough:.095,env:.79},
- rose_gold:{rgb:[.94,.71,.60],rough:.105,env:.79},
+ rose_gold:{rgb:[1.0,.60,.48],rough:.105,env:.79},
  yellow_gold:{rgb:[1.0,.70,.27],rough:.095,env:.79},
  bronze:{rgb:[.62,.32,.16],rough:.14,env:.78}
 });
