@@ -97,6 +97,9 @@
   const legacyCanvas=document.getElementById('view');
   let productionRequestSerial=0;
   let productionPhase='quote';
+  const isPublicAtelier=location.pathname==='/atelier.html';
+  const canOrderQuote=q=>isPublicAtelier&&selectedMetal==='silver'&&!!q?.orderToken&&q?.status==='ready';
+  const readyLabel=q=>canOrderQuote(q)?(currentLang==='es'?'Pedir esta pieza':'Order this piece'):(currentLang==='es'?'Cotización obtenida':'Quote obtained');
   const metals={silver:['Polished Silver','Plata pulida'],white_gold:['White Gold 14K','Oro blanco 14K'],rose_gold:['Rose Gold 14K','Oro rosado 14K'],yellow_gold:['Yellow Gold 14K','Oro amarillo 14K'],bronze:['Polished Bronze','Bronce pulido']};
   const metalSelect=document.getElementById('agdpMetalSelect');
   let selectedMetal='silver';
@@ -212,7 +215,7 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
     if(productionPhase==='ready'&&window.AGDP_currentProductionQuote){
       const q=window.AGDP_currentProductionQuote;
       const p=formatQuotePrice(q.price,q.currency);
-      orderBtn.textContent=currentLang==='es'?'Cotización obtenida':'Quote obtained';
+      orderBtn.textContent=readyLabel(q);
       statusBadge.innerHTML='<span class="agdp-quote-meta">'+(metalName()+(currentLang==='es'?' · Precio final':' · Final price'))+'</span><strong class="agdp-quote-price">'+p+'</strong>';
       statusBadge.className='agdp-status-badge quote-ready';
     }
@@ -661,7 +664,7 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
 
   function openOrderDialog(){
     const quote=window.AGDP_currentProductionQuote;
-    if(!quote||!quote.orderToken)return;
+    if(!canOrderQuote(quote))return;
     const overlay=ensureOrderDialog();
     const priceText=formatQuotePrice(quote.price,quote.currency);
     overlay.querySelector('#agdpOrderTitle').textContent='Order unique piece';
@@ -677,7 +680,7 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
     event.preventDefault();
     const form=event.currentTarget;
     const quote=window.AGDP_currentProductionQuote;
-    if(!quote||!quote.orderToken)return;
+    if(!canOrderQuote(quote))return;
     const submit=form.querySelector('#agdpOrderSubmit');
     const cancel=form.querySelector('#agdpOrderCancel');
     const message=form.querySelector('#agdpOrderMessage');
@@ -720,7 +723,8 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
 
   async function uploadCurrentSTL(){
     if(productionPhase==='ready'){
-      return; // Test page never submits a real production order.
+      if(canOrderQuote(window.AGDP_currentProductionQuote))openOrderDialog();
+      return;
     }
     if(productionPhase!=='quote')return;
     if(!window.AGDP_currentMesh||!window.AGDP_currentMesh.V||!window.AGDP_currentMesh.V.length)return;
@@ -768,9 +772,9 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
       const priceText=formatQuotePrice(finalPrice,quote.currency);
       statusBadge.innerHTML='<span class="agdp-quote-meta">'+(metalName()+(currentLang==='es'?' · Precio final':' · Final price'))+'</span><strong class="agdp-quote-price">'+priceText+'</strong>';
       statusBadge.className='agdp-status-badge quote-ready';
-      orderBtn.textContent=currentLang==='es'?'Cotización obtenida':'Quote obtained';
+      orderBtn.textContent=readyLabel(quote);
       if(atelierMount)atelierMount.classList.add('agdp-quote-ready');
-      orderBtn.disabled=true;
+      orderBtn.disabled=!canOrderQuote(quote);
       generateBtn.disabled=false;
       newSeedBtn.disabled=false;
     }catch(error){

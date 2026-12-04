@@ -706,6 +706,8 @@ function _resize(){
 }
 window.AGDP_onCanvasResize = _resize;
 window.addEventListener('resize', _resize);
+if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(()=>_resize());ro.observe(_canvas3d.parentElement);}
+document.addEventListener('fullscreenchange',()=>requestAnimationFrame(_resize));
 _resize();
 
 
