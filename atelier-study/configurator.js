@@ -165,10 +165,10 @@
       <div class="agdp-metal-field"><label for="agdpMetalSelect" id="agdpMetalLabel">02 / MATERIAL</label><select class="agdp-select" id="agdpMetalSelect"></select><div class="agdp-metal-swatches" id="agdpMetalSwatches" role="group" aria-labelledby="agdpMetalLabel"></div><div class="agdp-hint" id="agdpMetalHint"></div></div>
       <button class="agdp-generate-btn" id="agdpGenerateBtn" disabled data-i18n="generateBtn">Generar pieza</button>
       <div>
-        <div class="agdp-hint" id="agdpCollectionInfo" aria-live="polite"></div><button class="agdp-seed-btn agdp-variant-btn" id="agdpNewCollectionBtn" type="button">New collection</button><button class="agdp-seed-btn agdp-variant-btn" id="agdpNewSeedBtn" type="button" data-i18n="newSeedBtn">Generar otra variante</button>
+        <div class="agdp-hint" id="agdpCollectionInfo" aria-live="polite"></div><div class="agdp-variant-actions"><button class="agdp-seed-btn agdp-variant-btn" id="agdpNewCollectionBtn" type="button">New collection</button><button class="agdp-seed-btn agdp-variant-btn" id="agdpNewSeedBtn" type="button" data-i18n="newSeedBtn">Generar otra variante</button></div>
         <div class="agdp-hint" data-i18n="variantHint" style="margin-top:6px">Explora otra configuración formal de la pieza.</div>
       </div>
-      <button class="agdp-order-btn" id="agdpOrderBtn" disabled data-i18n="orderBtn">Descargar STL para impresión</button>
+      <button class="agdp-order-btn" id="agdpOrderBtn" disabled data-i18n="orderBtn">Solicitar cotización</button>
       <div class="agdp-dims-panel" id="agdpDimsPanel" style="display:none"></div>
     </div>
     <div class="agdp-stage-wrap"><div class="agdp-view-tools" role="group" aria-label="View controls"><button type="button" data-view="rotate" aria-pressed="false">Rotate</button><button type="button" data-view="in">+</button><button type="button" data-view="out">−</button><button type="button" data-view="reset">Reset</button><button type="button" data-view="expand">Expand</button></div>
@@ -190,7 +190,7 @@
     return new Promise((resolve, reject)=>{
       const s = document.createElement('script');
       if(type) s.type = type;
-      s.src = new URL(src+'?v=10', import.meta.url).href;
+      s.src = new URL(src+'?v=11', import.meta.url).href;
       s.onload = ()=>resolve();
       s.onerror = ()=>reject(new Error('Failed to load '+src));
       document.body.appendChild(s);
