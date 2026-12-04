@@ -28,6 +28,14 @@
   ],
   "reports": [
     {
+      "path": "/intelligence/research/market-monitor-shanghai-benchmarks-2026-12-04.html",
+      "title": "Market Monitor: Shanghai silver falls 5.62% between benchmark auctions",
+      "description": "On 4 December, the Shanghai Gold Exchange’s afternoon silver benchmark was 5.62% below its morning reading; gold fell 2.14% over the same pair of auctions.",
+      "category": "Research · Market Monitor",
+      "date": "4 December 2026",
+      "report_type": "Market Monitor"
+    },
+    {
       "path": "/intelligence/research/market-monitor-shanghai-metals-2026-12-03.html",
       "title": "Market Monitor: Shanghai silver gains 6.74% in the 3 December session",
       "description": "Gold, silver and platinum contracts on the Shanghai Gold Exchange closed above their 1 December levels after recovering on 3 December.",
