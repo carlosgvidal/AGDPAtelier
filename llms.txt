@@ -17,3 +17,9 @@ The site is in English. Reporting and analysis in Intelligence are editorially s
 
 - [Terms and Conditions](https://www.agrossdomesticproduct.com/terms-and-conditions.html): Terms governing the website and services.
 - [Privacy Policy](https://www.agrossdomesticproduct.com/privacy-policy.html): Information about privacy and data handling.
+
+## Content use
+
+- Search indexing and AI-assisted retrieval are permitted subject to page-level indexing directives and the site's terms. AI model training is not authorized, as declared in robots.txt.
+- Cite the canonical source URL, article title and publication date when available. Distinguish AGDP Intelligence's editorial analysis from the atelier's commercial practice.
+- The site provides public web pages; this file does not advertise an API, authenticated agent service or autonomous purchasing interface.
