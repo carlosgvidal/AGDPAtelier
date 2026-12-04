@@ -297,3 +297,8 @@ Dirección aprueba trasladar la revisión vigente a index.html y retirar la nota
 ### Homologación visual del sitio oficial — 3 de diciembre de 2026
 
 Se ajustan directamente index.html, atelier.html y las hojas de estilo comunes: paleta blanca, carbón y mineral, márgenes fluidos, ancho máximo de 1500 px, jerarquías tipográficas y medidas de lectura. Intelligence conserva titulares serif y retícula periodística. Se conservan fotografías, contenido, rutas y motor generativo. No se crea página de prueba. Pendiente inspección visual en el dominio.
+
+
+### Corrección de arquitectura y composición
+
+Navegación global idéntica: Atelier e Intelligence abren sus páginas funcionales; Singular Works y About son anclas de la portada. Commissions y la antigua página de Singular Works se retiran como destinos independientes y conservan redirecciones de compatibilidad. Cabecera y pie comunes, CSS de identidad versionado para evitar caché antigua, jerarquía del inicio de Atelier, composición editorial de Intelligence y manifiesto alineadas con el home. Motor y contenidos periodísticos conservados. Pendiente verificación del despliegue y renderizado real.

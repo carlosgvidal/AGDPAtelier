@@ -249,11 +249,23 @@ a:focus-visible,button:focus-visible{outline:2px solid #97795c;outline-offset:4p
 #about .about-copy h3{font-size:clamp(26px,2.8vw,40px);line-height:1.08}
 #about .about-copy .role{font-size:14px}
 @media(max-width:700px){#atelier .hero-copy{padding:32px var(--agdp-gutter)}#atelier .hero h1{font-size:clamp(44px,10.7vw,62px)}.section-head{flex-wrap:wrap}.editorial-card h3{font-size:30px}.report-list .editorial-card h3{font-size:24px}#about .about-statement h3{max-width:100%}}
-</style></head><body>
+
+/* Proportional refinement — retain approved photographic sequence. */
+#atelier .hero-copy{width:min(44%,650px)}
+#atelier .hero h1{font-size:clamp(44px,5.5vw,82px);line-height:.97}
+#atelier .hero-text{max-width:37ch}
+#dialogue .dialogue-inner{grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:clamp(30px,7vw,110px)}
+#dialogue .dialogue-copy{align-self:end;background:rgba(16,16,16,.85);padding:24px;text-shadow:none}
+#dialogue .dialogue-title{max-width:650px}
+#dialogue .dialogue-inner{min-height:clamp(420px,42vw,620px)}
+#dialogue{background-image:linear-gradient(90deg,rgba(16,16,16,.56),transparent 55%),url('/AGDPHome.jpeg')}
+.exhibit-image img,.founder-portrait img{visibility:visible;opacity:1;display:block;width:100%;height:auto}
+@media(max-width:750px){#dialogue .dialogue-inner{grid-template-columns:1fr;gap:clamp(100px,30vw,200px)}#dialogue .dialogue-copy{padding:18px}#atelier .hero-copy{width:100%}}
+</style><link rel="stylesheet" href="/agdp-identity.css?v=20261203-3"></head><body>
 <a class="skip" href="#atelier">Skip to content</a>
-<header class="masthead" id="top"><a class="wordmark" href="#top" aria-label="A GROSS DOMESTIC PRODUCT."><img src="AGDPLogo.png" alt="A GROSS DOMESTIC PRODUCT." width="146" height="146"></a><nav class="nav" aria-label="Primary"><a href="#dialogue">Atelier</a><a href="#intelligence">Intelligence</a><a href="#singular-works">Singular Works</a><a href="#about">About</a></nav></header>
+<header class="agdp-global-header" id="top"><div class="agdp-shell"><a class="agdp-brand" href="/" aria-label="A GROSS DOMESTIC PRODUCT. — Home"><img src="/AGDPLogo.png" width="80" height="80" alt="A GROSS DOMESTIC PRODUCT."></a><nav aria-label="Primary"><a href="/atelier.html">Atelier</a><a href="/intelligence/">Intelligence</a><a href="/#singular-works">Singular Works</a><a href="/#about">About</a></nav></div></header>
 <main>
-<section id="atelier" aria-labelledby="hero-title"><div class="hero"><div class="hero-image"><img src="AGDPHeroLeft-v2.webp" alt="Editorial visualization of a rose-gold architectural ring worn on a hand resting on a wooden table" width="1920" height="1080" fetchpriority="high"></div><div class="hero-copy"><h1 id="hero-title">Jewelry,<br>structurally<br>conceived.<br><em>Never<br>repeated.</em></h1><div class="hero-rule" aria-hidden="true"></div><div class="hero-text"><p class="hero-lead">Explore forms that do not yet exist.</p><p>Generate a piece through our design system and have it made to order in your choice of precious metal.</p></div><div class="hero-actions"><a class="action" href="#dialogue">Enter Atelier <span class="arrow" aria-hidden="true">→</span></a></div></div></div></section>
+<section id="atelier" aria-labelledby="hero-title"><div class="hero"><div class="hero-image"><img src="AGDPHeroLeft-v2.webp" alt="Editorial visualization of a rose-gold architectural ring worn on a hand resting on a wooden table" width="1920" height="1080" fetchpriority="high"></div><div class="hero-copy"><h1 id="hero-title">Jewelry,<br>structurally<br>conceived.<br><em>Never<br>repeated.</em></h1><div class="hero-rule" aria-hidden="true"></div><div class="hero-text"><p class="hero-lead">Explore forms that do not yet exist.</p><p>Generate a piece through our design system and have it made to order in your choice of precious metal.</p></div><div class="hero-actions"><a class="action" href="/atelier.html">Enter Atelier <span class="arrow" aria-hidden="true">→</span></a></div></div></div></section>
 <section class="practice-band" id="practice" aria-labelledby="practice-title">
 <div class="wrap practice-inner">
 <div class="kicker practice-kicker">A GROSS DOMESTIC PRODUCT.</div>
@@ -262,8 +274,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #97795c;outline-offset:4p
 <div class="practice-copy"><p>Through Atelier, we give form to ideas in precious metals. Through Intelligence, we examine the materials, techniques, economies and cultural meanings of jewelry.</p><p>Our work begins with an interest in how objects acquire form, meaning and value, and how they become part of our lives.</p></div>
 </div>
 <nav class="practice-links" aria-label="Explore the practice">
-<a href="#dialogue">Enter Atelier <span class="arrow" aria-hidden="true">→</span></a>
-<a href="#intelligence">Explore Intelligence <span class="arrow" aria-hidden="true">→</span></a>
+<a href="/atelier.html">Enter Atelier <span class="arrow" aria-hidden="true">→</span></a>
+<a href="/intelligence/">Explore Intelligence <span class="arrow" aria-hidden="true">→</span></a>
 <a href="#singular-works">Discover Singular Works <span class="arrow" aria-hidden="true">→</span></a>
 </nav>
 </div>
@@ -279,7 +291,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #97795c;outline-offset:4p
 </header>
 <div class="works-grid">
 <article class="exhibit" id="work-cyprus" aria-labelledby="title-cyprus">
-<figure class="exhibit-image"><img src="archive-cyprus.JPG" alt="Cyprus — AGDP collection" width="2224" height="1251" decoding="async"></figure>
+<figure class="exhibit-image"><img src="archive-cyprus.JPG" alt="Cyprus — AGDP collection" width="2224" height="1251"></figure>
 <div class="exhibit-copy">
 <div class="kicker exhibit-index">01</div>
 <h3 id="title-cyprus">Cyprus.</h3>
@@ -288,7 +300,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #97795c;outline-offset:4p
 </div>
 </article>
 <article class="exhibit" id="work-link" aria-labelledby="title-link">
-<figure class="exhibit-image"><img src="archive-link.JPG" alt="Link — AGDP collection" width="2224" height="1251" loading="eager" decoding="async"></figure>
+<figure class="exhibit-image"><img src="archive-link.JPG" alt="Link — AGDP collection" width="2224" height="1251" loading="eager"></figure>
 <div class="exhibit-copy">
 <div class="kicker exhibit-index">02</div>
 <h3 id="title-link">Link.</h3>
@@ -297,7 +309,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #97795c;outline-offset:4p
 </div>
 </article>
 <article class="exhibit" id="work-junction" aria-labelledby="title-junction">
-<figure class="exhibit-image"><img src="archive-junction.JPG" alt="Junction — AGDP collection" width="2224" height="1251" loading="eager" decoding="async"></figure>
+<figure class="exhibit-image"><img src="archive-junction.JPG" alt="Junction — AGDP collection" width="2224" height="1251" loading="eager"></figure>
 <div class="exhibit-copy">
 <div class="kicker exhibit-index">03</div>
 <h3 id="title-junction">Junction.</h3>
@@ -306,7 +318,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #97795c;outline-offset:4p
 </div>
 </article>
 <article class="exhibit" id="work-a-symmetry" aria-labelledby="title-a-symmetry">
-<figure class="exhibit-image"><img src="archive-a-symmetry.JPG" alt="(A) Symmetry — AGDP collection" width="2224" height="1251" loading="eager" decoding="async"></figure>
+<figure class="exhibit-image"><img src="archive-a-symmetry.JPG" alt="(A) Symmetry — AGDP collection" width="2224" height="1251" loading="eager"></figure>
 <div class="exhibit-copy">
 <div class="kicker exhibit-index">04</div>
 <h3 id="title-a-symmetry">(A) Symmetry.</h3>
@@ -337,9 +349,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #97795c;outline-offset:4p
 <p>The practice brings design and research together because making objects and understanding them are closely related ways of thinking.</p></div>
 </div>
 <div class="about about-author">
-<figure class="founder-portrait"><img src="agdp-founder-portrait.jpeg" alt="Carlos Adolfo Gutiérrez Vidal" width="2138" height="1203" loading="eager" decoding="async"></figure>
+<figure class="founder-portrait"><img src="agdp-founder-portrait.jpeg" alt="Carlos Adolfo Gutiérrez Vidal" width="2138" height="1203" loading="eager"></figure>
 <div class="about-copy"><h3>Carlos Adolfo Gutiérrez Vidal.</h3><p class="role">Founder and Creative Director</p>
 <p>A Mexican poet, academic and conceptual designer, his work in semiotics, aesthetics and cultural studies informs the way A GROSS DOMESTIC PRODUCT. approaches jewelry: as a material expression of ideas, decisions and relationships.</p>
 <div class="about-actions"><a class="action" href="manifesto.html">Read the manifesto <span class="arrow" aria-hidden="true">→</span></a><a class="action" href="mailto:info@agrossdomesticproduct.com">Contact <span class="arrow" aria-hidden="true">↗</span></a></div></div>
 </div></div></section>
-</main><footer class="foot"><div class="wrap"><div class="foot-row"><strong>A GROSS DOMESTIC PRODUCT.</strong><nav aria-label="Footer"><a href="#dialogue">Atelier</a><a href="#intelligence">Intelligence</a><a href="#singular-works">Singular Works</a><a href="manifesto.html">Manifesto</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a><a href="privacy-policy.html">Privacy Policy</a></nav></div></div></footer><script>if(location.hash==="#configurator"||location.hash==="#agdp-configurator-mount"){location.replace("atelier.html#configurator");}</script></body></html>
+</main><footer class="agdp-global-footer"><div class="agdp-shell"><a class="agdp-footer-brand" href="/">A GROSS DOMESTIC PRODUCT.</a><nav aria-label="Footer"><a href="/atelier.html">Atelier</a><a href="/intelligence/">Intelligence</a><a href="/#singular-works">Singular Works</a><a href="/#about">About</a><a href="/manifesto.html">Manifesto</a><a href="/terms-and-conditions.html">Terms &amp; Conditions</a><a href="/privacy-policy.html">Privacy Policy</a></nav></div></footer><script>if(location.hash==="#configurator"||location.hash==="#agdp-configurator-mount"){location.replace("atelier.html#configurator");}</script></body></html>

@@ -772,3 +772,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #97795c;outline-offset:4p
 .closing-statement p{font-size:var(--agdp-heading);line-height:1.08;letter-spacing:-.045em}
 .inquiry-panel{border:1px solid var(--agdp-line);box-shadow:none}
 @media(max-width:860px){.site-nav{padding:10px var(--agdp-gutter)}.nav-links{top:80px;gap:0}.statement-section,.intro-grid,.author-card,.request-layout,.policies-grid{grid-template-columns:1fr;gap:24px}.configurator-head{grid-template-columns:1fr;gap:24px}.configurator-head p{border-left:0;padding-left:0;max-width:68ch}}
+
+/* Production layout fixes — literal fallbacks for cache and cascade safety */
+body{background:#fff;color:#101010}.color-strip{display:none}.doc-hero,.commissions-hero{max-width:1500px;margin-inline:auto;padding:clamp(44px,5vw,76px) clamp(22px,4.3vw,78px)}.doc-hero h1,.commissions-hero h1{font-size:clamp(42px,5.4vw,80px);line-height:1.01;letter-spacing:-.055em}.statement-section{max-width:1500px;margin-inline:auto;padding:clamp(34px,4vw,58px) clamp(22px,4.3vw,78px);gap:clamp(24px,4vw,60px)}.statement-section h2{font-size:clamp(28px,3.4vw,48px)}.statement-section p{font-size:clamp(16px,1.15vw,18px);line-height:1.65}.configurator-section{background:#eae8e3}.closing-statement{background:#101010;color:#fff}.closing-statement em{color:#fad9b6}.process-card,.pillar,.dna-item{background:#eae8e3}.section-title,.configurator-head h2{font-size:clamp(30px,3.8vw,56px)}
+@media(max-width:750px){.statement-section{grid-template-columns:1fr}}

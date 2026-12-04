@@ -6,7 +6,7 @@
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>A GROSS DOMESTIC PRODUCT. | Manifesto</title>
 <meta content="The manifesto of A GROSS DOMESTIC PRODUCT. A structural jewelry practice where thought becomes form and jewelry is conceived as authored, singular work." name="description"/>
-<link href="agdp-site.css" rel="stylesheet"/>
+<link href="/agdp-site.css?v=20261203-3" rel="stylesheet"/>
 <meta content="index,follow,max-image-preview:large" name="robots"/><link href="https://www.agrossdomesticproduct.com/manifesto" rel="canonical"/><meta content="article" property="og:type"/><meta content="Manifesto | A GROSS DOMESTIC PRODUCT." property="og:title"/><meta content="The principles, method and position of a structural jewelry practice." property="og:description"/><meta content="summary_large_image" name="twitter:card"/><meta content="Manifesto | A GROSS DOMESTIC PRODUCT." name="twitter:title"/><meta content="The principles, method and position of a structural jewelry practice." name="twitter:description"/><script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "WebPage",
@@ -21,15 +21,15 @@
     "@type": "Organization",
     "name": "A GROSS DOMESTIC PRODUCT."
   }
-}</script></head>
-<body>
+}</script><link rel="stylesheet" href="/agdp-identity.css?v=20261203-3"><style>.manifesto-page .doc-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px var(--agdp-gap);align-items:end}.manifesto-page .doc-eyebrow{grid-column:1/-1;margin:0}.manifesto-page .doc-hero h1{margin:0}.manifesto-page .doc-hero p{max-width:45ch}.manifesto-page .statement-section{grid-template-columns:minmax(110px,.28fr) minmax(0,1fr);padding-block:clamp(32px,4vw,56px)}.manifesto-page .statement-section h2{font-size:clamp(28px,3.4vw,48px);max-width:26ch}.manifesto-page .statement-section p{max-width:68ch}.manifesto-page .pillars-section,.manifesto-page .dna-section{background:#eae8e3}.manifesto-page .pillar,.manifesto-page .dna-item{background:#fff}@media(max-width:750px){.manifesto-page .doc-hero,.manifesto-page .statement-section{grid-template-columns:1fr}}</style></head>
+<body class="manifesto-page">
 <!-- ============ AGDP SITE HEADER (external) ============ -->
-<div id="agdp-header-mount"></div>
+<header class="agdp-global-header" id="site-header"><div class="agdp-shell"><a class="agdp-brand" href="/" aria-label="A GROSS DOMESTIC PRODUCT. — Home"><img src="/AGDPLogo.png" width="80" height="80" alt="A GROSS DOMESTIC PRODUCT."></a><nav aria-label="Primary"><a href="/atelier.html">Atelier</a><a href="/intelligence/">Intelligence</a><a href="/#singular-works">Singular Works</a><a href="/#about">About</a></nav></div></header>
 <!-- ============ MANIFESTO HERO ============ -->
 <header class="doc-hero" id="top">
 <div class="doc-eyebrow">Manifesto</div>
 <h1>The object as <strong>document.</strong><br/><em>Weight as truth.</em></h1>
-<p>A GROSS DOMESTIC PRODUCT conceives contemporary sterling silver jewelry as material documents. Social theory, structural computation and authorship converge in works where thought acquires physical presence.</p>
+<p>A GROSS DOMESTIC PRODUCT conceives contemporary jewelry as material documents. Social theory, structural computation and authorship converge in works where thought acquires physical presence.</p>
 </header>
 <!-- ============ ORIGIN ============ -->
 <section class="statement-section">
@@ -63,7 +63,7 @@
 <p>A GROSS DOMESTIC PRODUCT delivers technically rigorous objects conceived as anchors of identity and catalysts of reflection. Every piece is produced as a material document: authored, structurally resolved and resistant to the anonymity of mass repetition. <em>The work does not promise timelessness. It promises presence.</em></p>
 </div>
 </section>
-<div class="color-strip"><span></span><span></span><span></span><span></span><span></span></div>
+
 <!-- ============ POSITIONING ============ -->
 <section class="pillars-section">
 <div class="section-eyebrow">Positioning</div>
@@ -169,89 +169,7 @@
 </div>
 </section>
 <!-- ============ AGDP SITE FOOTER (external) ============ -->
-<div id="agdp-footer-mount"></div>
-<script>
-(() => {
-  const loadFragment = async (mountId, url) => {
-    const mount = document.getElementById(mountId);
-    if (!mount) return null;
+<footer class="agdp-global-footer"><div class="agdp-shell"><a class="agdp-footer-brand" href="/">A GROSS DOMESTIC PRODUCT.</a><nav aria-label="Footer"><a href="/atelier.html">Atelier</a><a href="/intelligence/">Intelligence</a><a href="/#singular-works">Singular Works</a><a href="/#about">About</a><a href="/manifesto.html">Manifesto</a><a href="/terms-and-conditions.html">Terms &amp; Conditions</a><a href="/privacy-policy.html">Privacy Policy</a></nav></div></footer>
 
-    const response = await fetch(url, { cache: 'no-cache' });
-    if (!response.ok) {
-      throw new Error(`Unable to load ${url}: ${response.status} ${response.statusText}`);
-    }
-
-    mount.innerHTML = await response.text();
-    return mount;
-  };
-
-  const markCurrentPage = (mount) => {
-    if (!mount) return;
-
-    mount.querySelectorAll('a[href]').forEach((link) => {
-      const href = link.getAttribute('href');
-      if (!href || href.startsWith('#') || href.startsWith('mailto:')) return;
-
-      const target = new URL(href, window.location.href);
-      const current = new URL(window.location.href);
-      const targetFile = target.pathname.split('/').pop() || 'index.html';
-      const currentFile = current.pathname.split('/').pop() || 'index.html';
-
-      if (targetFile === currentFile) {
-        link.setAttribute('aria-current', 'page');
-      } else {
-        link.removeAttribute('aria-current');
-      }
-    });
-  };
-
-  const initNavigation = (headerMount) => {
-    if (!headerMount) return;
-
-    const navToggle = headerMount.querySelector('#navToggle');
-    const navLinks = headerMount.querySelector('#navLinks');
-
-    if (!navToggle || !navLinks) return;
-
-    navToggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      navToggle.setAttribute('aria-expanded', String(isOpen));
-    });
-
-    headerMount.querySelectorAll('[data-dropdown]').forEach((button) => {
-      button.addEventListener('click', () => {
-        if (window.innerWidth > 860) return;
-
-        const item = button.closest('.nav-item');
-        if (!item) return;
-
-        const isOpen = item.classList.toggle('open');
-        button.setAttribute('aria-expanded', String(isOpen));
-      });
-    });
-
-    navLinks.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        if (window.innerWidth > 860) return;
-        navLinks.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  };
-
-  Promise.all([
-    loadFragment('agdp-header-mount', 'agdp-header.html'),
-    loadFragment('agdp-footer-mount', 'agdp-footer.html')
-  ])
-    .then(([headerMount, footerMount]) => {
-      markCurrentPage(headerMount);
-      markCurrentPage(footerMount);
-      initNavigation(headerMount);
-    })
-    .catch((error) => {
-      console.error('[AGDP] External site component loading failed.', error);
-    });
-})();
-</script>
 </body>
 </html>
