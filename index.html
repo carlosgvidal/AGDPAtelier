@@ -217,11 +217,11 @@
 @media(max-width:700px){#atelier .hero{display:flex;flex-direction:column;min-height:0}#atelier .hero-copy{width:100%;order:0;padding:32px 24px;gap:18px}#atelier .hero h1{font-size:clamp(44px,11vw,63px)}#atelier .hero-text{max-width:100%}#atelier .hero-image{position:relative;inset:auto;z-index:0;order:2;aspect-ratio:1920/1080}#atelier .hero-image img{display:block;width:100%;height:auto;object-fit:contain}#atelier .hero:after{display:none}}
 
 /* Atelier — photograph at full intensity, localized contrast */
-#dialogue{position:relative;background-color:var(--ink);background-image:linear-gradient(90deg,rgba(16,16,16,.68) 0%,rgba(16,16,16,.36) 32%,transparent 50%,transparent 66%,rgba(16,16,16,.35) 83%,rgba(16,16,16,.66) 100%),url('AGDPHome.jpeg');background-size:cover;background-position:center;background-repeat:no-repeat;color:#fff}
+#dialogue{position:relative;background-color:var(--ink);background-image:linear-gradient(90deg,rgba(16,16,16,.68) 0%,rgba(16,16,16,.36) 32%,transparent 50%,transparent 66%,rgba(16,16,16,.35) 83%,rgba(16,16,16,.66) 100%),var(--agdphome-photo);background-size:cover;background-position:center;background-repeat:no-repeat;color:#fff}
 #dialogue .dialogue-inner{position:relative;min-height:clamp(420px,42vw,620px);align-items:center}
 #dialogue .dialogue-title .kicker,#dialogue .dialogue-copy p,#dialogue .dialogue-detail,#dialogue .dialogue-actions .action{color:#fff}
 #dialogue .dialogue-title,#dialogue .dialogue-copy{text-shadow:0 1px 5px rgba(0,0,0,.8),0 2px 14px rgba(0,0,0,.5)}
-@media(max-width:750px){#dialogue{background-image:linear-gradient(180deg,rgba(16,16,16,.58),rgba(16,16,16,.18) 48%,rgba(16,16,16,.68)),url('AGDPHome.jpeg');background-position:60% center}#dialogue .dialogue-inner{min-height:0;align-items:start;gap:clamp(100px,30vw,210px)}}
+@media(max-width:750px){#dialogue{background-image:linear-gradient(180deg,rgba(16,16,16,.58),rgba(16,16,16,.18) 48%,rgba(16,16,16,.68)),var(--agdphome-photo);background-position:60% center}#dialogue .dialogue-inner{min-height:0;align-items:start;gap:clamp(100px,30vw,210px)}}
 
 /* Shared AGDP visual language */
 :root{--agdp-paper:#fff;--agdp-mineral:#eae8e3;--agdp-ink:#101010;--agdp-muted:#595959;--agdp-line:#d7d7d4;--agdp-peach:#fad9b6;--agdp-max:1500px;--agdp-gutter:clamp(24px,4.3vw,78px);--agdp-section:clamp(44px,5.5vw,82px);--agdp-gap:clamp(24px,4vw,64px);--agdp-display:clamp(44px,5.4vw,80px);--agdp-heading:clamp(34px,4.2vw,62px);--agdp-body:clamp(16px,1.15vw,18px);--font-sans:'Helvetica Neue',Helvetica,Arial,sans-serif;--agdp-serif:Georgia,'Times New Roman',serif}
@@ -260,7 +260,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #97795c;outline-offset:4p
 #dialogue .dialogue-copy{align-self:end;background:rgba(16,16,16,.85);padding:24px;text-shadow:none}
 #dialogue .dialogue-title{max-width:650px}
 #dialogue .dialogue-inner{min-height:clamp(420px,42vw,620px)}
-#dialogue{background-image:linear-gradient(90deg,rgba(16,16,16,.56),transparent 55%),url('/AGDPHome.jpeg')}
+#dialogue{background-image:linear-gradient(90deg,rgba(16,16,16,.56),transparent 55%),var(--agdphome-photo)}
 .exhibit-image img,.founder-portrait img{visibility:visible;opacity:1;display:block;width:100%;height:auto}
 @media(max-width:750px){#dialogue .dialogue-inner{grid-template-columns:1fr;gap:clamp(100px,30vw,200px)}#dialogue .dialogue-copy{padding:18px}#atelier .hero-copy{width:100%}}
 </style><style id="agdp-identity-inline">
@@ -286,7 +286,7 @@ html{scroll-padding-top:20px}body{margin:0;background:#fff;color:#101010;font-fa
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 
 </style><link rel="icon" type="image/png" href="https://www.agrossdomesticproduct.com/AGDPLogo.png"><link rel="shortcut icon" type="image/png" href="https://www.agrossdomesticproduct.com/AGDPLogo.png"><meta name="referrer" content="strict-origin-when-cross-origin"><style id="agdp-about-hero">
-#about .about-hero{position:relative;display:flex;align-items:center;isolation:isolate;min-height:clamp(500px,48vw,740px);margin:0;overflow:hidden;color:#fff;background:#101010 url('/agdp-founder-portrait.jpeg') center center / cover no-repeat}
+#about .about-hero{position:relative;display:flex;align-items:center;isolation:isolate;min-height:clamp(500px,48vw,740px);margin:0;overflow:hidden;color:#fff;background:#101010 var(--agdp-founder-portrait-photo) center center / cover no-repeat}
 #about .about-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(16,16,16,.96) 0%,rgba(16,16,16,.86) 24%,rgba(16,16,16,.52) 43%,rgba(16,16,16,.12) 68%,transparent 100%);pointer-events:none}
 #about .about-hero-inner{width:100%;padding-block:clamp(44px,6vw,90px)}
 #about .about-hero .about-copy{width:min(100%,520px);min-width:0;color:#fff}
@@ -295,14 +295,26 @@ html{scroll-padding-top:20px}body{margin:0;background:#fff;color:#101010;font-fa
 #about .about-hero .about-copy .role{color:#fff;opacity:.85}
 #about .about-hero .about-copy .action{color:#fff;border-color:rgba(255,255,255,.7)}
 #about .about-statement{margin-bottom:0}
-@supports (background-image:image-set(url('/assets/responsive/agdp-founder-portrait-1200.webp') 1x)){#about .about-hero{background-image:url('/assets/responsive/agdp-founder-portrait-1200.webp')}@media(min-width:1500px){#about .about-hero{background-image:url('/agdp-founder-portrait.jpeg')}}}
+@supports (background-image:image-set(var(--agdp-founder-portrait-photo) 1x)){#about .about-hero{background-image:var(--agdp-founder-portrait-photo)}@media(min-width:1500px){#about .about-hero{background-image:var(--agdp-founder-portrait-photo)}}}
 @media(max-width:700px){#about .about-hero{min-height:660px;align-items:flex-end;background-position:center top;background-size:cover}#about .about-hero::before{background:linear-gradient(180deg,transparent 0%,rgba(16,16,16,.18) 20%,rgba(16,16,16,.82) 55%,#101010 100%)}#about .about-hero-inner{padding-block:32px}#about .about-hero .about-copy h3{font-size:clamp(30px,8vw,44px)}}
+</style>
+<style id="responsive-AGDPHome">
+#dialogue{--agdphome-photo:url("/assets/responsive/AGDPHome-1920.webp")}
+@media(max-width:1500px){#dialogue{--agdphome-photo:url("/assets/responsive/AGDPHome-1600.webp")}}
+@media(max-width:1000px){#dialogue{--agdphome-photo:url("/assets/responsive/AGDPHome-960.webp")}}
+@media(max-width:600px){#dialogue{--agdphome-photo:url("/assets/responsive/AGDPHome-960.webp")}}
+</style>
+<style id="responsive-agdp-founder-portrait">
+#about .about-hero{--agdp-founder-portrait-photo:url("/assets/responsive/agdp-founder-portrait-1920.webp")}
+@media(max-width:1500px){#about .about-hero{--agdp-founder-portrait-photo:url("/assets/responsive/agdp-founder-portrait-1600.webp")}}
+@media(max-width:1000px){#about .about-hero{--agdp-founder-portrait-photo:url("/assets/responsive/agdp-founder-portrait-1200.webp")}}
+@media(max-width:600px){#about .about-hero{--agdp-founder-portrait-photo:url("/assets/responsive/agdp-founder-portrait-800.webp")}}
 </style>
 </head><body>
 <a class="skip" href="#atelier" title="Skip to main content">Skip to content</a>
-<header class="agdp-global-header" id="top"><div class="agdp-shell"><a class="agdp-brand" href="/" aria-label="A GROSS DOMESTIC PRODUCT. — Home" title="A GROSS DOMESTIC PRODUCT. — Home"><img src="/AGDPLogo.png" width="80" height="80" alt="A GROSS DOMESTIC PRODUCT."></a><nav aria-label="Primary"><a href="/atelier.html" title="Explore the AGDP Atelier">Atelier</a><a href="/intelligence/" title="Explore AGDP Intelligence">Intelligence</a><a href="/manifesto.html" title="Read the AGDP manifesto">Manifesto</a><a href="/#about" title="About A GROSS DOMESTIC PRODUCT.">About</a></nav></div></header>
+<header class="agdp-global-header" id="top"><div class="agdp-shell"><a class="agdp-brand" href="/" aria-label="A GROSS DOMESTIC PRODUCT. — Home" title="A GROSS DOMESTIC PRODUCT. — Home"><img src="/assets/responsive/AGDPLogo-80.png" srcset="/assets/responsive/AGDPLogo-80.png 1x, /assets/responsive/AGDPLogo-160.png 2x" width="80" height="80" alt="A GROSS DOMESTIC PRODUCT."></a><nav aria-label="Primary"><a href="/atelier.html" title="Explore the AGDP Atelier">Atelier</a><a href="/intelligence/" title="Explore AGDP Intelligence">Intelligence</a><a href="/manifesto.html" title="Read the AGDP manifesto">Manifesto</a><a href="/#about" title="About A GROSS DOMESTIC PRODUCT.">About</a></nav></div></header>
 <main>
-<section id="atelier" aria-labelledby="hero-title"><div class="hero"><div class="hero-image"><img src="AGDPHero.webp" alt="Editorial visualization of a rose-gold architectural ring worn on a hand resting on a wooden table" width="1920" height="1080" fetchpriority="high" srcset="assets/responsive/AGDPHero-640.webp 640w, assets/responsive/AGDPHero-960.webp 960w, assets/responsive/AGDPHero-1280.webp 1280w, AGDPHero.webp 1920w" sizes="100vw"></div><div class="hero-copy"><h1 id="hero-title">Jewelry,<br>structurally<br>conceived.<br><em>Never <br>repeated.</em></h1><div class="hero-rule" aria-hidden="true"></div><div class="hero-text"><p class="hero-lead">Explore forms that do not yet exist. Never repeated.</p><p>Generate a piece through our design system and have it made to order in your choice of precious metal.</p></div><div class="hero-actions"><a class="action" href="/atelier.html" title="Explore the AGDP Atelier">Enter Atelier <span class="arrow" aria-hidden="true">→</span></a></div></div></div></section>
+<section id="atelier" aria-labelledby="hero-title"><div class="hero"><div class="hero-image"><img src="/assets/responsive/AGDPHero-1280.webp" alt="Editorial visualization of a rose-gold architectural ring worn on a hand resting on a wooden table" width="1920" height="1080" fetchpriority="high" srcset="/assets/responsive/AGDPHero-480.webp 480w, /assets/responsive/AGDPHero-640.webp 640w, /assets/responsive/AGDPHero-960.webp 960w, /assets/responsive/AGDPHero-1280.webp 1280w, /assets/responsive/AGDPHero-1600.webp 1600w, /assets/responsive/AGDPHero-1920.webp 1920w" sizes="100vw"></div><div class="hero-copy"><h1 id="hero-title">Jewelry,<br>structurally<br>conceived.<br><em>Never <br>repeated.</em></h1><div class="hero-rule" aria-hidden="true"></div><div class="hero-text"><p class="hero-lead">Explore forms that do not yet exist. Never repeated.</p><p>Generate a piece through our design system and have it made to order in your choice of precious metal.</p></div><div class="hero-actions"><a class="action" href="/atelier.html" title="Explore the AGDP Atelier">Enter Atelier <span class="arrow" aria-hidden="true">→</span></a></div></div></div></section>
 <section class="practice-band" id="practice" aria-labelledby="practice-title">
 <div class="wrap practice-inner">
 <div class="kicker practice-kicker">A GROSS DOMESTIC PRODUCT.</div>
@@ -328,7 +340,7 @@ html{scroll-padding-top:20px}body{margin:0;background:#fff;color:#101010;font-fa
 </header>
 <div class="works-grid">
 <article class="exhibit" id="work-cyprus" aria-labelledby="title-cyprus">
-<figure class="exhibit-image"><img src="assets/responsive/archive-cyprus-1200.webp" alt="Cyprus — AGDP collection" width="2224" height="1251" loading="lazy" decoding="async" srcset="assets/responsive/archive-cyprus-480.webp 480w, assets/responsive/archive-cyprus-800.webp 800w, assets/responsive/archive-cyprus-1200.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 1500px) 50vw, 750px"></figure>
+<figure class="exhibit-image"><img src="/assets/responsive/archive-cyprus-800.webp" alt="Cyprus — AGDP collection" width="2224" height="1251" loading="lazy" decoding="async" srcset="/assets/responsive/archive-cyprus-480.webp 480w, /assets/responsive/archive-cyprus-800.webp 800w, /assets/responsive/archive-cyprus-1200.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 1500px) 45vw, 680px"></figure>
 <div class="exhibit-copy">
 <div class="kicker exhibit-index">01</div>
 <h3 id="title-cyprus">Cyprus.</h3>
@@ -337,7 +349,7 @@ html{scroll-padding-top:20px}body{margin:0;background:#fff;color:#101010;font-fa
 </div>
 </article>
 <article class="exhibit" id="work-link" aria-labelledby="title-link">
-<figure class="exhibit-image"><img src="assets/responsive/archive-link-1200.webp" alt="Link — AGDP collection" width="2224" height="1251" loading="lazy" decoding="async" srcset="assets/responsive/archive-link-480.webp 480w, assets/responsive/archive-link-800.webp 800w, assets/responsive/archive-link-1200.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 1500px) 50vw, 750px"></figure>
+<figure class="exhibit-image"><img src="/assets/responsive/archive-link-800.webp" alt="Link — AGDP collection" width="2224" height="1251" loading="lazy" decoding="async" srcset="/assets/responsive/archive-link-480.webp 480w, /assets/responsive/archive-link-800.webp 800w, /assets/responsive/archive-link-1200.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 1500px) 45vw, 680px"></figure>
 <div class="exhibit-copy">
 <div class="kicker exhibit-index">02</div>
 <h3 id="title-link">Link.</h3>
@@ -346,7 +358,7 @@ html{scroll-padding-top:20px}body{margin:0;background:#fff;color:#101010;font-fa
 </div>
 </article>
 <article class="exhibit" id="work-junction" aria-labelledby="title-junction">
-<figure class="exhibit-image"><img src="assets/responsive/archive-junction-1200.webp" alt="Junction — AGDP collection" width="2224" height="1251" loading="lazy" decoding="async" srcset="assets/responsive/archive-junction-480.webp 480w, assets/responsive/archive-junction-800.webp 800w, assets/responsive/archive-junction-1200.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 1500px) 50vw, 750px"></figure>
+<figure class="exhibit-image"><img src="/assets/responsive/archive-junction-800.webp" alt="Junction — AGDP collection" width="2224" height="1251" loading="lazy" decoding="async" srcset="/assets/responsive/archive-junction-480.webp 480w, /assets/responsive/archive-junction-800.webp 800w, /assets/responsive/archive-junction-1200.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 1500px) 45vw, 680px"></figure>
 <div class="exhibit-copy">
 <div class="kicker exhibit-index">03</div>
 <h3 id="title-junction">Junction.</h3>
@@ -355,7 +367,7 @@ html{scroll-padding-top:20px}body{margin:0;background:#fff;color:#101010;font-fa
 </div>
 </article>
 <article class="exhibit" id="work-a-symmetry" aria-labelledby="title-a-symmetry">
-<figure class="exhibit-image"><img src="assets/responsive/archive-a-symmetry-1200.webp" alt="(A) Symmetry — AGDP collection" width="2224" height="1251" loading="lazy" decoding="async" srcset="assets/responsive/archive-a-symmetry-480.webp 480w, assets/responsive/archive-a-symmetry-800.webp 800w, assets/responsive/archive-a-symmetry-1200.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 1500px) 50vw, 750px"></figure>
+<figure class="exhibit-image"><img src="/assets/responsive/archive-a-symmetry-800.webp" alt="(A) Symmetry — AGDP collection" width="2224" height="1251" loading="lazy" decoding="async" srcset="/assets/responsive/archive-a-symmetry-480.webp 480w, /assets/responsive/archive-a-symmetry-800.webp 800w, /assets/responsive/archive-a-symmetry-1200.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 1500px) 45vw, 680px"></figure>
 <div class="exhibit-copy">
 <div class="kicker exhibit-index">04</div>
 <h3 id="title-a-symmetry">(A) Symmetry.</h3>
