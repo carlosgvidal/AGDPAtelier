@@ -28,7 +28,7 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
     });
     const blend=Array.from({length:3},(_,i)=>(i===modes.indexOf(mode)?1.1:.08)+freedom*r()*1.4);
     const total=blend.reduce((a,b)=>a+b,0), mix=Object.fromEntries(modes.map((m,i)=>[m,blend[i]/total]));
-    return {version:'AGDP-ADN-4-study.7',mode,family,symmetry,focus,silence,events,mix,expression,freedom,phase:r()*Math.PI*2,phase2:r()*Math.PI*2,contrast:.35+.65*r(),axialGain:.65+.35*r(),skew:.25+.65*r(),railProfile:sig.railProfile||'paired-bridge',voidProfile:sig.voidProfile||'shallow-slot'};
+    return {version:'AGDP-ADN-4-study.8',mode,family,symmetry,focus,silence,events,mix,expression,freedom,phase:r()*Math.PI*2,phase2:r()*Math.PI*2,contrast:.35+.65*r(),axialGain:.65+.35*r(),skew:.25+.65*r(),railProfile:sig.railProfile||'paired-bridge',voidProfile:sig.voidProfile||'shallow-slot'};
   }
   function field(g,u){
     const q=g.symmetry==='bilateral'?Math.min(u,1-u):u;

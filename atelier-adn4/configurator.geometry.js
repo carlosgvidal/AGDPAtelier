@@ -2591,10 +2591,9 @@ function agdpConformalRearHarness(wasm,face,opts={}){
 }
 
 async function makeCufflinksManifold(wasm, p) {
-  /* AGDP v0.197 — closed cufflink unit with positive-determinant duplication.
-     Every primitive is a closed manifold and every junction has deliberate
-     volumetric overlap. No negative scaling is used, so triangle winding is
-     preserved for both members of the pair. */
+  /* Closed cufflink unit; the study pair reflects the completed assembly
+     across X=0, preserving its front (+Z) and correcting triangle winding.
+     Every functional junction is constructed and audited before pairing. */
   const {Manifold}=wasm;
   const targetEnvelope=COMMERCIAL_DIMENSION_REFERENCE_LIMITS.cufflinks.faceDiameterMm.nominal;
   const targetDepth=clamp(p.bandWidth||4.8,3.2,7.0);
@@ -2820,23 +2819,31 @@ async function makeCufflinksManifold(wasm, p) {
   const unitBounds=bounds(unitMesh.V);
   const minimumClearGapMm=12.0;
   const pairSpacing=Math.max(unitBounds.dim[0]+minimumClearGapMm,r*3.15,th*3.8);
-  /* Each half of the pair is built from its own freshly-reconstructed
-     manifold (via the mesh data already extracted above), rather than
-     calling .translate() twice on the same live `unit` object. Calling a
-     second transform on an object already consumed by an earlier one is
-     what produced the WASM binding crashes seen here — rebuilding from
-     V/F sidesteps the question entirely, since each half's manifold is
-     transformed exactly once. */
-  const leftSource=meshToManifold(wasm,unitMesh.V,unitMesh.F);
-  const rightSource=meshToManifold(wasm,unitMesh.V,unitMesh.F);
-  const leftUnit=leftSource.translate([-pairSpacing/2,0,0]);
-  const rightUnit=rightSource.translate([pairSpacing/2,0,0]);
-  try{ leftSource.delete(); }catch(e){}
-  try{ rightSource.delete(); }catch(e){}
-  const manifold=Manifold.union(leftUnit,rightUnit);
-  try{ leftUnit.delete(); }catch(e){}
-  try{ rightUnit.delete(); }catch(e){}
-  try{ unit.delete(); }catch(e){}
+  let manifold;
+  if(p.studyPlan){
+    // Reflect the entire validated assembly, including the curved stud and
+    // offset terminal. No viewer rotation or negative Manifold scale.
+    const pair=window.AGDP_MaterialArchitectonics.anatomicalPair(unitMesh.V,unitMesh.F,pairSpacing);
+    try{
+      manifold=meshToManifold(wasm,pair.V,pair.F);
+    }finally{
+      try{unit.delete();}catch(e){}
+    }
+    p.cufflinkPairPresentation='sagittalReflectionX_sameFrontZ';
+  }else{
+    // Retain the legacy path for non-study callers.
+    const leftSource=meshToManifold(wasm,unitMesh.V,unitMesh.F);
+    const rightSource=meshToManifold(wasm,unitMesh.V,unitMesh.F);
+    const leftUnit=leftSource.translate([-pairSpacing/2,0,0]);
+    const rightUnit=rightSource.translate([pairSpacing/2,0,0]);
+    try{ leftSource.delete(); }catch(e){}
+    try{ rightSource.delete(); }catch(e){}
+    manifold=Manifold.union(leftUnit,rightUnit);
+    try{ leftUnit.delete(); }catch(e){}
+    try{ rightUnit.delete(); }catch(e){}
+    try{ unit.delete(); }catch(e){}
+    p.cufflinkPairPresentation='translatedCopies';
+  }
 
   const pairMesh=manifoldToMesh(manifold);
   const pairAudit=validate(pairMesh.V,pairMesh.F,{

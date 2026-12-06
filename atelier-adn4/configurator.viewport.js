@@ -374,8 +374,9 @@ const AGDP_PRESENTATION_VIEWS=Object.freeze({
     verticalOffset:-0.015
   }),
   cufflinks:Object.freeze({
-    // Preserve the incoming cufflink pose and spacing adjustment. Increase the
-    // framing factor by 10% so the pair occupies 10% less of the canvas.
+    // Both fronts share +Z; keep the native mirror plane vertical.
+    objectEulerDeg:[0,0,0],
+    cameraDirection:[0,0.12,0.993],
     framing:1.32
   }),
   hoopEarring:Object.freeze({
@@ -884,11 +885,8 @@ window.AGDP_setRenderMesh = function(nextMesh){
   const type=_normalizedPresentationType(nextMesh);
   const strictNativeEarring=_isStrictNativeEarring(nextMesh);
   let earringPairSeparation=null;
-  if(!strictNativeEarring&&type==='cufflinks'){
-    // Preserve the incoming mesh pose and move each complete cufflink only
-    // along X, reducing the centre-to-centre separation by exactly 15%.
-    _arrangePairedComponents(geometry,{pairSpacingScale:.85});
-  }
+  // Cufflinks and earrings retain their native exported pair spacing.
+  // No independent rotations, reflections or translations in the viewport.
 
   geometry.computeVertexNormals();
   {
