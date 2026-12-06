@@ -1238,9 +1238,10 @@ function agdpWarpCompactSolid(wasm,solid,p,referenceRadius,referenceDepth){
       const radial=Math.hypot(x,y),u=clamp(radial/radius,0,1.8);
       // El mismo campo actúa desde el centro hasta el perímetro, sin corte brusco.
       const influence=Math.min(1,Math.pow(u,.85));
-      const scale=1+dna.contour(Math.atan2(y,x))*influence*1.20;
-      const axial=dna.bending(x,y,radius,depth);
-      const side=1+.18*Math.tanh(z/depth);
+      const angle=Math.atan2(y,x), study=p.studyPlan?window.AGDP_MaterialArchitectonics.field(p.studyPlan,(angle+Math.PI)/(2*Math.PI)):null;
+      const scale=1+dna.contour(angle)*influence*1.20+(study?Math.min(.075,study.mass*.055)*influence:0);
+      const axial=dna.bending(x,y,radius,depth)+(study?study.axial*Math.min(depth*.30,radius*.10)*influence:0);
+      const side=1+.28*Math.tanh(z/depth);
       return [x*scale,y*scale,z+axial*side];
     });
     warped=meshToManifold(wasm,vertices,mesh.F);
@@ -1261,6 +1262,13 @@ function agdpWarpCompactSolid(wasm,solid,p,referenceRadius,referenceDepth){
 }
 
 async function buildBandGeometryManifold(wasm, p, opts) {
+  if(['ring','bangle','cuffBracelet','earCuff'].includes(opts.type)){
+    const study=window.AGDP_MaterialArchitectonics.build(p,opts);
+    const check=window.AGDP_MaterialArchitectonics.audit(study);
+    if(!check.ok)throw Error('ADN4 topology rejected: '+JSON.stringify(check));
+    p.studyPlan=study.plan;p.studyWindows=study.windows;
+    return {manifold:meshToManifold(wasm,study.V,study.F),bandW:opts.width};
+  }
   const closed = opts.closed, seg = p.segments, zSeg = Math.max(44, Math.min(96, Math.round(p.segments/3.5)));
   const innerR = opts.innerD/2, bandW = opts.width, half = bandW/2;
   const arcRad = closed ? Math.PI*2 : (Math.PI*2 - (opts.opening||0)*Math.PI/180);
@@ -2303,6 +2311,18 @@ function makePlateFaceManifold(wasm, p, outerR, th){
 }
 
 async function makeFaceManifold(wasm, p, outerR, th, domeHeight) {
+  if(p.studyPlan&&['pendant','cufflinks','brooch','hoopEarring'].includes(p.type)){
+    const study=window.AGDP_MaterialArchitectonics.buildCompact(p,{type:p.type,outerR,depth:th,targetW:p.studyTargetW,targetH:p.studyTargetH});
+    const check=window.AGDP_MaterialArchitectonics.audit(study);
+    if(!check.ok)throw Error('ADN4 compact topology rejected: '+JSON.stringify(check));
+    const b=bounds(study.V);
+    const solid=meshToManifold(wasm,study.V,study.F);
+    p.studyWindows=study.windows;p.studyDomain=study.domain;p.studyCentralOpening=study.centralOpening;p.studyMount=study.mount;
+    p.studyFaceGaugeMm=study.nominalGauge;p.studyTrajectory=study.trajectory||null;p.studyBodyDepthMm=b.dim[2];
+    return {manifold:solid,outerR:Math.max(b.dim[0],b.dim[1])*.5,
+      frameHalfW:b.dim[0]*.5,frameHalfH:b.dim[1]*.5,barR:study.nominalGauge*.5,
+      domeHeight:b.dim[2],mount:study.mount,kind:study.trajectory?'ADN4-'+study.trajectory:study.domain==='longitudinal'?'ADN4-longitudinal-surface':'ADN4-shared-surface'};
+  }
   const fw=p.featureWeights||{};
   const baseRng = window.SeededVariation.createGenerator(String(p.seed||'AGDP')+'|'+String(p.type||'piece')+'|face-base-type-v2');
   const collection=p.collectionDNA||null;
@@ -2330,7 +2350,9 @@ async function makeFaceManifold(wasm, p, outerR, th, domeHeight) {
     .map(([key,v])=>[key,Math.exp(5.0*(v-mean))]));
   // Family translation: preserve two related sculptural families across
   // pendant, brooch, cufflinks and earring without flattening them to a single shape.
-  const familyWeights=collection?Object.fromEntries(collection.families.map((f,i)=>
+  const study=p.studyPlan;
+  const affinity=study?{plate:study.mix.tectonic,dome:study.mix.tectonic,vessel:study.mix.laminar,wrapped:study.mix.laminar,hoop:study.mix.reticular}:null;
+  const familyWeights=study?Object.fromEntries(Object.keys(baseWeights).map(f=>[f,Math.pow(baseWeights[f],.65)*(.30+1.8*affinity[f]+study.freedom*.5)])):collection?Object.fromEntries(collection.families.map((f,i)=>
     [f,baseWeights[f]*(i===0?2.1:1.5)])):baseWeights;
   const baseType=weightedPick(baseRng,familyWeights);
   p.agdpSelectedFaceFamily=baseType;
@@ -2559,7 +2581,7 @@ function agdpConformalRearHarness(wasm,face,opts={}){
   const branchR=Math.max(minFeature*.90,Math.min(span*.060,1.8));
   const parts=[sphereAt(wasm,joint,branchR*1.55,32)];
   for(const anchor of anchors){
-    const embedded=[anchor[0],anchor[1],anchor[2]+Math.max(.85,minFeature*1.20)];
+    const embedded=[anchor[0],anchor[1],anchor[2]+Math.max(.65,minFeature*.85)];
     parts.push(cylinderBetween(wasm,joint,embedded,branchR,32));
     parts.push(sphereAt(wasm,embedded,branchR*1.12,24));
   }
@@ -2569,10 +2591,9 @@ function agdpConformalRearHarness(wasm,face,opts={}){
 }
 
 async function makeCufflinksManifold(wasm, p) {
-  /* AGDP v0.197 — closed cufflink unit with positive-determinant duplication.
-     Every primitive is a closed manifold and every junction has deliberate
-     volumetric overlap. No negative scaling is used, so triangle winding is
-     preserved for both members of the pair. */
+  /* Closed cufflink unit; the study pair reflects the completed assembly
+     across X=0, preserving its front (+Z) and correcting triangle winding.
+     Every functional junction is constructed and audited before pairing. */
   const {Manifold}=wasm;
   const targetEnvelope=COMMERCIAL_DIMENSION_REFERENCE_LIMITS.cufflinks.faceDiameterMm.nominal;
   const targetDepth=clamp(p.bandWidth||4.8,3.2,7.0);
@@ -2611,8 +2632,13 @@ async function makeCufflinksManifold(wasm, p) {
     featureWeights:Object.freeze(Object.assign({},p.featureWeights||{},{vessel:Math.min((p.featureWeights&&p.featureWeights.vessel)||0,0.15)}))
   });
   // The face belongs to the shared morphological family, not a compulsory medallion.
-  const generated=await makeFaceManifold(wasm,Object.assign({},crownParams,{type:'cufflinks',asymmetry:p.asymmetry,featureWeights:p.featureWeights}),outerR,th,Math.max(th*.95,outerR*.68));
-  const crown=generated.manifold;
+  const faceParams=Object.assign({},crownParams,{type:'cufflinks',asymmetry:p.asymmetry,featureWeights:p.featureWeights});
+  const generated=await makeFaceManifold(wasm,faceParams,outerR,th,Math.max(th*.95,outerR*.68));
+  if(faceParams.studyDomain)for(const key of ['studyWindows','studyDomain','studyCentralOpening','studyFaceGaugeMm'])p[key]=faceParams[key];
+  let crown=generated.manifold;
+  const directMount=p.studyPlan&&generated.mount;
+  if(p.studyPlan&&!directMount)throw Error('ADN4 cufflink missing integral mount');
+  if(directMount){const old=crown;crown=old.translate([-directMount[0],-directMount[1],0]);try{old.delete();}catch(e){}}
   p.cufflinkFaceFamily=generated.kind;
 
   const crownMesh=manifoldToMesh(crown);
@@ -2624,19 +2650,19 @@ async function makeCufflinksManifold(wasm, p) {
     throw new Error('AGDP cufflink annular crown is not a closed manifold');
   }
 
-  // Constructive contact is distributed over the ACTUAL rear surface.
-  // The generated face is never masked by a silhouette-sized medallion.
-  const harness=agdpConformalRearHarness(wasm,crown,{minFeature,count:5});
-  const rearFaceZ=harness.rearZ;
-  const structuralParts=[crown,harness.manifold];
-  const cufflinkContactProbe=Manifold.intersection(crown,harness.manifold);
-  const contactMesh=manifoldToMesh(cufflinkContactProbe);
-  const contactVolume=Math.abs(meshVolumeMm3(contactMesh.V,contactMesh.F));
-  try{cufflinkContactProbe.delete();}catch(e){}
-  if(!Number.isFinite(contactVolume)||contactVolume<2.0)
-    throw new Error('AGDP cufflink conformal joint has insufficient crown overlap');
-  p.cufflinkHarnessContactVolumeMm3=contactVolume;
-  p.cufflinkHarnessAnchorCount=harness.anchors.length;
+  const harness=directMount?null:agdpConformalRearHarness(wasm,crown,{minFeature,count:5});
+  const rearFaceZ=directMount?Math.min(directMount[2]-.45,crownAudit.bounds.min[2]-.15):harness.rearZ;
+  const structuralParts=directMount?[crown]:[crown,harness.manifold];
+  let contactVolume=0;
+  function verifyContact(root){
+    const probe=Manifold.intersection(crown,root),m=manifoldToMesh(probe);
+    const v=Math.abs(meshVolumeMm3(m.V,m.F));try{probe.delete();}catch(e){}
+    if(!Number.isFinite(v)||v<2.0)throw new Error('AGDP cufflink direct joint has insufficient crown overlap');
+    return v;
+  }
+  if(harness)contactVolume=verifyContact(harness.manifold);
+  p.cufflinkHarnessAnchorCount=harness?harness.anchors.length:0;
+  p.cufflinkMountType=directMount?'integral-local-section':'radial-harness';
 
   function cylZ(cx,cy,rad,z0,z1){
     return cylinderBetween(wasm,[cx,cy,z0],[cx,cy,z1],rad,48);
@@ -2674,8 +2700,10 @@ async function makeCufflinksManifold(wasm, p) {
   }
   function addFinding(target){
     const root=cufflinkPostPoint(0);
-    target.push(cylZ(0,0,rootRadius,rearFaceZ-rootDepth,rearFaceZ+minFeature*.55));
-    target.push(sphereAt(wasm,[0,0,rearFaceZ-minFeature*.35],rootRadius,32));
+    const rootSolid=cylZ(0,0,rootRadius,rearFaceZ-rootDepth,directMount?directMount[2]+Math.min(.85,minFeature*.7):rearFaceZ+minFeature*.55);
+    if(directMount)contactVolume=verifyContact(rootSolid);
+    target.push(rootSolid);
+    if(!directMount)target.push(sphereAt(wasm,[0,0,rearFaceZ-minFeature*.35],rootRadius,32));
     // BUG FIX (preventive, confirmed live risk): this used to be a chain of
     // independent cylinderBetween capsules (one per segment) with filler
     // spheres (postRadius*1.04) stitched at each joint to visually hide the
@@ -2728,8 +2756,9 @@ async function makeCufflinksManifold(wasm, p) {
     target.push(terminal);
   }
   addFinding(structuralParts);
+  p.cufflinkHarnessContactVolumeMm3=contactVolume;
 
-  if(featureIntensity(p,'interweave')>.58){
+  if(!p.studyPlan&&featureIntensity(p,'interweave')>.58){
     const spokeR=Math.max(minFeature*.72,th*.11);
     structuralParts.push(cylinderBetween(wasm,[0,0,rearFaceZ+minFeature*.2],[r*.72,0,rearFaceZ+minFeature*.2],spokeR,24));
   }
@@ -2738,7 +2767,7 @@ async function makeCufflinksManifold(wasm, p) {
 
   /* Optional mutations are embedded deeply into the front skin. If a boolean
      does not remain closed, only that optional addition is discarded. */
-  if(p.mutation&&p.mutation.active){
+  if(!p.studyPlan&&p.mutation&&p.mutation.active){
     const baseMesh=manifoldToMesh(unit);
     const frontVerts=baseMesh.V.filter(v=>v[2]>th*.05);
     const pool=frontVerts.length?frontVerts:baseMesh.V;
@@ -2790,23 +2819,31 @@ async function makeCufflinksManifold(wasm, p) {
   const unitBounds=bounds(unitMesh.V);
   const minimumClearGapMm=12.0;
   const pairSpacing=Math.max(unitBounds.dim[0]+minimumClearGapMm,r*3.15,th*3.8);
-  /* Each half of the pair is built from its own freshly-reconstructed
-     manifold (via the mesh data already extracted above), rather than
-     calling .translate() twice on the same live `unit` object. Calling a
-     second transform on an object already consumed by an earlier one is
-     what produced the WASM binding crashes seen here — rebuilding from
-     V/F sidesteps the question entirely, since each half's manifold is
-     transformed exactly once. */
-  const leftSource=meshToManifold(wasm,unitMesh.V,unitMesh.F);
-  const rightSource=meshToManifold(wasm,unitMesh.V,unitMesh.F);
-  const leftUnit=leftSource.translate([-pairSpacing/2,0,0]);
-  const rightUnit=rightSource.translate([pairSpacing/2,0,0]);
-  try{ leftSource.delete(); }catch(e){}
-  try{ rightSource.delete(); }catch(e){}
-  const manifold=Manifold.union(leftUnit,rightUnit);
-  try{ leftUnit.delete(); }catch(e){}
-  try{ rightUnit.delete(); }catch(e){}
-  try{ unit.delete(); }catch(e){}
+  let manifold;
+  if(p.studyPlan){
+    // Reflect the entire validated assembly, including the curved stud and
+    // offset terminal. No viewer rotation or negative Manifold scale.
+    const pair=window.AGDP_MaterialArchitectonics.anatomicalPair(unitMesh.V,unitMesh.F,pairSpacing);
+    try{
+      manifold=meshToManifold(wasm,pair.V,pair.F);
+    }finally{
+      try{unit.delete();}catch(e){}
+    }
+    p.cufflinkPairPresentation='sagittalReflectionX_sameFrontZ';
+  }else{
+    // Retain the legacy path for non-study callers.
+    const leftSource=meshToManifold(wasm,unitMesh.V,unitMesh.F);
+    const rightSource=meshToManifold(wasm,unitMesh.V,unitMesh.F);
+    const leftUnit=leftSource.translate([-pairSpacing/2,0,0]);
+    const rightUnit=rightSource.translate([pairSpacing/2,0,0]);
+    try{ leftSource.delete(); }catch(e){}
+    try{ rightSource.delete(); }catch(e){}
+    manifold=Manifold.union(leftUnit,rightUnit);
+    try{ leftUnit.delete(); }catch(e){}
+    try{ rightUnit.delete(); }catch(e){}
+    try{ unit.delete(); }catch(e){}
+    p.cufflinkPairPresentation='translatedCopies';
+  }
 
   const pairMesh=manifoldToMesh(manifold);
   const pairAudit=validate(pairMesh.V,pairMesh.F,{
@@ -2828,8 +2865,8 @@ async function makeCufflinksManifold(wasm, p) {
   p.cufflinkPostShaftDiameterMm=postShaftRadius*2;
   p.cufflinkTerminalEnvelopeMm=[terminalHalfLength*2,terminalHalfWidth*2,terminalHalfThickness*2];
   p.cufflinkTerminalAttachmentOffsetMm=terminalAttachmentOffset;
-  p.cufflinkCapFootprintMm=harness.footprintMm;
-  p.cufflinkCapClosure='surfaceFollowingRadialHarness';
+  p.cufflinkCapFootprintMm=directMount?[crownAudit.bounds.dim[0],crownAudit.bounds.dim[1]]:harness.footprintMm;
+  p.cufflinkCapClosure=directMount?'directIntegralRoot':'surfaceFollowingRadialHarness';
   p.cufflinkDnaSurface='+ZFrontOnly';
   return {manifold};
 }
@@ -2939,17 +2976,18 @@ async function buildBroochBaseFromPendantOrCufflink(wasm,p,targetW,targetH,faceT
   const {Manifold}=wasm;
   const minFeature=Math.max(.8,p.minFeature||.8);
   const outerR=Math.min(targetW,targetH)*.48;
+  if(p.studyPlan){p.studyTargetW=targetW;p.studyTargetH=targetH;}
   const generated=await makeFaceManifold(wasm,p,outerR,faceTh,Math.max(faceTh*1.05,outerR*.73));
   let face=generated.manifold;
   const raw=manifoldToMesh(face),b=bounds(raw.V);
   const sx=targetW/Math.max(1e-6,b.dim[0]),sy=targetH/Math.max(1e-6,b.dim[1]);
-  face=face.scale([sx,sy,1]);
+  if(!p.studyPlan)face=face.scale([sx,sy,1]);
   const scaled=manifoldToMesh(face);
   const audit=validate(scaled.V,scaled.F,{type:'brooch-'+generated.kind+'-face',minFeature,printProfile:p.printProfile||'silverPolished'});
   if(!audit.manifoldOK||audit.components!==1||!audit.finite)throw new Error('AGDP brooch face failed structural validation');
   // The face remains entirely the selected sculpture; its rear mounting is
   // derived from the mesh only when the cantilever spring is constructed.
-  return {manifold:face,source:generated.kind};
+  return {manifold:face,source:generated.kind,mount:generated.mount};
 }
 
 async function makeBroochClipManifold(wasm,p){
@@ -2976,6 +3014,37 @@ async function makeBroochClipManifold(wasm,p){
   const flapL=clamp(p.clipSpringLengthMm||faceW*.62,faceW*.52,faceW*.70);
   const flapW=clamp(p.clipWidthMm||faceH*.20,6.0,8.0);
   const rootL=clamp(flapT*2.25,4.2,5.4);
+  if(p.studyPlan){
+    const mount=baseBuild.mount;
+    if(!mount)throw Error('ADN4 brooch missing integral mount');
+    const [mx,my,mz]=mount;
+    const top=faceBackZ-gap,center=top-flapT*.5;
+    const front=mz+Math.min(.85,Math.max(.65,(p.minFeature||.8)*.65));
+    const rootDepth=front-(top-flapT);
+    const root=beveledRoundedRectPrismManifold(wasm,[mx,my,front-rootDepth*.5],rootL,flapW,rootDepth,Math.min(.75,flapW*.12),.20,12);
+    const contact=Manifold.intersection(face,root),cm=manifoldToMesh(contact);
+    const volume=Math.abs(meshVolumeMm3(cm.V,cm.F));try{contact.delete();}catch(e){}
+    if(!Number.isFinite(volume)||volume<2)throw Error('ADN4 brooch direct root overlap below structural minimum');
+    const start=mx+rootL*.38,free=mx+flapL-rootL*.5,L=free-start;
+    const rise=Math.min(.50,gap*.18),angle=Math.atan2(rise,Math.max(1,L))*180/Math.PI;
+    const tongue=beveledRoundedRectPrismManifold(wasm,[0,0,0],L,flapW,flapT,Math.min(.72,flapW*.12),Math.min(.22,flapT*.11),12)
+      .rotate([0,-angle,0]).translate([(start+free)*.5,my,center+rise*.5]);
+    const padL=Math.max(2.8,flapT*1.55),padW=Math.min(flapW+.8,8.6);
+    const pad=beveledRoundedRectPrismManifold(wasm,[0,0,0],padL,padW,flapT,Math.min(.78,padW*.13),Math.min(.22,flapT*.11),12)
+      .rotate([0,-angle,0]).translate([free-padL*.5,my,center+rise]);
+    const flap=unionAll(wasm,[root,tongue,pad]);
+    const manifold=unionAll(wasm,[face,flap]);
+    const m=manifoldToMesh(manifold),a=validate(m.V,m.F,{type:'brooch-direct',minFeature:p.minFeature||.8,printProfile:p.printProfile||'silverPolished'});
+    if(!a.manifoldOK||a.components!==1||!a.finite)throw Error('ADN4 brooch direct mechanism rejected');
+    p.clipFaceWidthMm=faceBounds.dim[0];p.clipFaceHeightMm=faceBounds.dim[1];
+    p.clipEffectiveClearanceMm=gap-rise;p.clipFaceBackZMm=faceBackZ;
+    p.broochFaceBackerOverlapVolumeMm3=volume;p.broochHarnessAnchorCount=0;
+    p.broochClosureType='integratedCantileverFlap';p.broochConstruction='singlePrintedSolid';
+    p.broochArticulatedParts=0;p.broochAssemblyRequired=false;
+    p.broochBaseSource=baseBuild.source;p.broochBaseGeometry=baseBuild.source;
+    p.broochGeneratorVersion='ADN4-study05-direct-root';
+    return {manifold,bandW:faceBounds.dim[0]};
+  }
 
   // The spring's root is carried by a radial rear harness whose distal
   // connections follow the generated face, rather than a broad overlay.
@@ -3068,7 +3137,7 @@ async function makeBroochClipManifold(wasm,p){
 
   // Preserve the v28 hypertrophy behavior and seed namespace. It remains
   // confined to the visible face and does not alter the mechanism dimensions.
-  if(p.mutation&&p.mutation.active&&p.mutation.mode==='hypertrophy'){
+  if(!p.studyPlan&&p.mutation&&p.mutation.active&&p.mutation.mode==='hypertrophy'){
     const sv=p.mutation.severity;
     const hRng=window.SeededVariation.createGenerator(String(p.seed||'AGDP')+'|brooch-clip-hypertrophy');
     const fx=(hRng()*2-1)*faceW*.28;
@@ -3359,13 +3428,17 @@ function makeHoopEarringManifold(wasm, p){
       holes:Math.min(2,p.holes||0), railCount:Math.min(2,p.railCount||0),
       nodes:0, rivets:0, screws:0, crown:false, spikes:0, opening:0
     });
-    const generated=await makeFaceManifold(wasm,Object.assign({},ringParams,{type:'hoopEarring'}),outerR,bandWidth,Math.max(bandWidth*.95,outerR*.67));
+    const faceParams=Object.assign({},ringParams,{type:'hoopEarring'});
+    const generated=await makeFaceManifold(wasm,faceParams,outerR,bandWidth,Math.max(bandWidth*.95,outerR*.67));
+    if(faceParams.studyDomain)for(const key of ['studyWindows','studyDomain','studyCentralOpening','studyFaceGaugeMm'])p[key]=faceParams[key];
     let bodyManifold=generated.manifold;
     const bodyMesh=manifoldToMesh(bodyManifold);
     const bodyAudit=validate(bodyMesh.V,bodyMesh.F,{type:'earring-body',minFeature:p.minFeature||.8,printProfile:p.printProfile||'silverPolished'});
     if(!bodyAudit.manifoldOK||bodyAudit.components!==1||!bodyAudit.finite)throw new Error('AGDP earring face failed structural validation');
     const top=bodyAudit.bounds.max[1];
-    const hookAnchor=agdpChooseRearHookAnchor(bodyMesh.V,outerR,top);
+    const hookAnchor=p.studyPlan?generated.mount:agdpChooseRearHookAnchor(bodyMesh.V,outerR,top);
+    if(!hookAnchor||!hookAnchor.every(Number.isFinite))throw Error('ADN4 earring missing integral hook root');
+    p.studyMount=generated.mount;p.studyTrajectory=faceParams.studyTrajectory;
     p.hoopBodyGeometry=generated.kind;
     // The winding of this sweep is a 3D construction detail, not a camera
     // rotation or a translation of the two exported copies.
@@ -3410,8 +3483,8 @@ function makeHoopEarringManifold(wasm, p){
     p.hoopHookRearClearanceMm=hookPath.rearClearance;
     p.hoopHookRootAnchorMm=hookAnchor.slice();
     p.hoopHookInsertionTipMm=hookPath.tip.slice();
-    p.hoopBodySpanMm=BODY_SPAN_MM;
-    p.hoopBodyDepthMm=bandWidth;
+    p.hoopBodySpanMm=p.studyPlan?bodyAudit.bounds.dim[1]:BODY_SPAN_MM;
+    p.hoopBodyDepthMm=p.studyPlan?bodyAudit.bounds.dim[2]:bandWidth;
     p.hoopClosureType='integratedFrenchHook';
     p.hoopBodyGeometry=generated.kind;
     p.hoopPairCount=2;
@@ -3426,7 +3499,7 @@ async function makeMeshManifoldEntry(wasm, inputParams){
   if (removedTypes.has(inputParams?.type)) {
     throw new Error('AGDP typology removed from catalog: ' + inputParams.type);
   }
-  const p = window.GenerationLayers.compile(Object.assign({}, inputParams));
+  const p = window.GenerationLayers.compile(Object.assign({}, inputParams.studyPlan?inputParams:window.AGDP_MaterialArchitectonics.configure(inputParams)));
   p.agdpMorphDNA=(()=>{const d=agdpMorphologicalDNA(p);return {version:d.version,harmonics:d.harmonics,depth:d.contourDepth};})();
   if (removedTypes.has(p.type)) {
     throw new Error('AGDP typology removed from catalog: ' + p.type);
@@ -3481,10 +3554,11 @@ async function makeMeshManifoldEntry(wasm, inputParams){
     const unitDepth=xs.length?Math.max(...xs)-Math.min(...xs):0;
     const minimumClearGapMm=6;
     const pairSpacing=Math.max((p.hoopBodySpanMm||p.mainSize||26)+minimumClearGapMm,unitDepth+minimumClearGapMm);
-    ({V,F}=wearableNativeEarringPairMesh(unitConnectivity.V,unitConnectivity.F,pairSpacing));
-    p.hoopPairCenterSpacingMm=pairSpacing;
+    const pair=p.studyPlan?window.AGDP_MaterialArchitectonics.anatomicalPair(unitConnectivity.V,unitConnectivity.F,pairSpacing):wearableNativeEarringPairMesh(unitConnectivity.V,unitConnectivity.F,pairSpacing);
+    ({V,F}=pair);
+    p.hoopPairCenterSpacingMm=pair.centerSpacing||pairSpacing;
     p.hoopPairComponents=2;
-    p.hoopPairPresentation='leftNative_rightRotatedY180';
+    p.hoopPairPresentation=p.studyPlan?'sagittalReflectionX_sameFrontZ':'leftNative_rightRotatedY180';
   } else {
     ({ V, F } = manifoldToMeshHelper(manifold));
     try{ manifold.delete(); }catch(e){}

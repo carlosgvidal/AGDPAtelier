@@ -98,8 +98,20 @@
   let productionRequestSerial=0;
   let productionPhase='quote';
   const isPublicAtelier=location.pathname==='/atelier.html';
-  const canOrderQuote=q=>isPublicAtelier&&selectedMetal==='silver'&&!!q?.orderToken&&q?.status==='ready';
-  const readyLabel=q=>canOrderQuote(q)?(currentLang==='es'?'Pedir esta pieza':'Order this piece'):(currentLang==='es'?'Cotización obtenida':'Quote obtained');
+  // Public ADN-4 launch: quote remains available; automated fabrication requires explicit studio approval after physical validation.
+  const automaticProductionApproved=false;
+  const canOrderQuote=q=>automaticProductionApproved&&isPublicAtelier&&selectedMetal==='silver'&&!!q?.orderToken&&q?.status==='ready';
+  const canRequestReview=q=>isPublicAtelier&&!!q?.modelId&&Number.isFinite(Number(q.price))&&Number(q.price)>0;
+  const readyLabel=q=>canOrderQuote(q)?(currentLang==='es'?'Pedir esta pieza':'Order this piece'):(currentLang==='es'?'Solicitar revisión al Atelier':'Request studio review');
+  function requestStudioReview(q){
+    if(!canRequestReview(q))return;
+    const es=currentLang==='es';
+    const subject=es?'Revisión de pieza AGDP ADN-4':'AGDP ADN-4 piece review';
+    const body=[es?'Solicito la revisión de esta configuración antes de fabricación.':'I request studio review of this configuration before fabrication.',
+      'Model ID: '+q.modelId,'Typology: '+(selectedType||''),'Seed: '+(currentSeed||''),'Collection: '+(collectionSeed||''),
+      'Material: '+metalName(),'Quote: '+formatQuotePrice(Number(q.price),q.currency)].join('\n');
+    location.href='mailto:info@agrossdomesticproduct.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  }
   const metals={silver:['Polished Silver','Plata pulida'],white_gold:['White Gold 14K','Oro blanco 14K'],rose_gold:['Rose Gold 14K','Oro rosado 14K'],yellow_gold:['Yellow Gold 14K','Oro amarillo 14K'],bronze:['Polished Bronze','Bronce pulido']};
   const metalSelect=document.getElementById('agdpMetalSelect');
   let selectedMetal='silver';
@@ -161,7 +173,7 @@
 generateBtn:'Generar pieza', orderBtn:'Cotizar en plata pulida',
       variantLabel:'Variación', newSeedBtn:'Generar otra variante', variantHint:'Explora otra configuración formal de la pieza.',
       emptyState:'Elige un tipo de pieza para generar tu diseño aquí.',
-      statusGenerating:'El motor está pensando la pieza…', statusReady:'Lista para producción', statusAdjusting:'Explorando forma y validando impresión…', statusUnavailable:'Generando una nueva configuración…', statusFailedAfterRetries:'Ajustando la configuración — genera otra variante.', statusReinitializing:'Reiniciando el motor 3D…', statusLoadingEngine:'Cargando motor 3D (solo la primera vez)…', statusEngineError:'No se pudo cargar el motor 3D — revisa tu conexión e intenta de nuevo', statusValidationFailed:'No pasó la auditoría geométrica — no apta para producción. Genera otra variante.',
+      statusGenerating:'El motor está pensando la pieza…', statusReady:'Geometría auditada · sujeta a revisión', statusAdjusting:'Explorando forma y validando impresión…', statusUnavailable:'Generando una nueva configuración…', statusFailedAfterRetries:'Ajustando la configuración — genera otra variante.', statusReinitializing:'Reiniciando el motor 3D…', statusLoadingEngine:'Cargando motor 3D (solo la primera vez)…', statusEngineError:'No se pudo cargar el motor 3D — revisa tu conexión e intenta de nuevo', statusValidationFailed:'No pasó la auditoría geométrica — no apta para producción. Genera otra variante.',
       orderConfirmed:'Modelo enviado a producción',
       sizeHintRing:'La talla determina el diámetro interior real del anillo.',
       sizeHintWrist:'Incluye holgura de confort estándar sobre la circunferencia de muñeca.',
@@ -185,7 +197,7 @@ generateBtn:'Generar pieza', orderBtn:'Cotizar en plata pulida',
 generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
       variantLabel:'Variation', newSeedBtn:'Generate another variant', variantHint:'Explores another formal configuration of the piece.',
       emptyState:'Choose a piece type to generate your design here.',
-      statusGenerating:'The engine is thinking through the piece…', statusReady:'Ready for production', statusAdjusting:'Exploring form and validating production…', statusUnavailable:'Generating a new configuration…', statusFailedAfterRetries:'Adjusting the configuration — generate another variant.', statusReinitializing:'Reinitializing the 3D engine…', statusLoadingEngine:'Loading 3D engine (first time only)…', statusEngineError:'Could not load the 3D engine — check your connection and try again', statusValidationFailed:'Failed geometric audit — not production-ready. Generate another variant.',
+      statusGenerating:'The engine is thinking through the piece…', statusReady:'Geometry checked · subject to review', statusAdjusting:'Exploring form and validating production…', statusUnavailable:'Generating a new configuration…', statusFailedAfterRetries:'Adjusting the configuration — generate another variant.', statusReinitializing:'Reinitializing the 3D engine…', statusLoadingEngine:'Loading 3D engine (first time only)…', statusEngineError:'Could not load the 3D engine — check your connection and try again', statusValidationFailed:'Failed geometric audit — not production-ready. Generate another variant.',
       orderConfirmed:'Model sent to production',
       sizeHintRing:'Size determines the actual inner diameter of the ring.',
       sizeHintWrist:'Includes standard comfort ease over wrist circumference.',
@@ -216,7 +228,7 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
       const q=window.AGDP_currentProductionQuote;
       const p=formatQuotePrice(q.price,q.currency);
       orderBtn.textContent=readyLabel(q);
-      statusBadge.innerHTML='<span class="agdp-quote-meta">'+(metalName()+(currentLang==='es'?' · Precio final':' · Final price'))+'</span><strong class="agdp-quote-price">'+p+'</strong>';
+      statusBadge.innerHTML='<span class="agdp-quote-meta">'+(metalName()+(currentLang==='es'?' · Precio cotizado':' · Quoted price'))+'</span><strong class="agdp-quote-price">'+p+'</strong>';
       statusBadge.className='agdp-status-badge quote-ready';
     }
   }
@@ -321,6 +333,7 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
     } else if(params.type==='pendant'||params.type==='cufflinks'){
       rows.push([t('dimPlate'), params.mainSize.toFixed(1)+' mm']);
     }
+    if(cp.studyPlan){const sp=cp.studyPlan;rows.push([currentLang==='es'?'Expresión':'Expression',Math.round(sp.expression*100)+' / 100']);rows.push([currentLang==='es'?'Libertad':'Freedom',Math.round(sp.freedom*100)+' / 100']);}
     rows.push([t('dimOverall'), overallStr]);
     rows.push([t('dimWeight'), result.audit.silverG.toFixed(1)+' g']);
     if(params.type==='pendant'){
@@ -335,9 +348,9 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
   let generationSerial=0;
   const AGDP_MAX_GEOMETRY_ATTEMPTS=16;
   const AGDP_REFRESH_AFTER_N_GENERATIONS=6;
-  function agdpGenerationCount(){ return Number(sessionStorage.getItem('agdp_gen_count')||'0'); }
+  function agdpGenerationCount(){ return Number(sessionStorage.getItem('agdp_adn4_public_gen_count')||'0'); }
   function agdpBumpGenerationCount(){
-    try{ sessionStorage.setItem('agdp_gen_count', String(agdpGenerationCount()+1)); }catch(e){}
+    try{ sessionStorage.setItem('agdp_adn4_public_gen_count', String(agdpGenerationCount()+1)); }catch(e){}
   }
   // Resets the WASM engine only -- not the page. See prior version's
   // comment history for the full rationale; unchanged here except that
@@ -347,7 +360,7 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
   async function agdpMaybeResetEngineIfNeeded(){
     const threshold = AGDP_REFRESH_AFTER_N_GENERATIONS;
     if(agdpGenerationCount()<threshold) return;
-    try{ sessionStorage.setItem('agdp_gen_count','0'); }catch(e){}
+    try{ sessionStorage.setItem('agdp_adn4_public_gen_count','0'); }catch(e){}
     if(typeof window.AGDP_resetWasmModule==='function'){
       const prevText=statusBadge.textContent, prevClass=statusBadge.className, wasVisible=statusWrap.style.display;
       statusWrap.style.display='flex';
@@ -359,8 +372,8 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
       statusBadge.textContent=prevText; statusBadge.className=prevClass; statusWrap.style.display=wasVisible;
     }else{
       try{
-        if(selectedType) sessionStorage.setItem('agdp_restore_type', selectedType);
-        sessionStorage.setItem('agdp_restore_seed', currentSeed||'');
+        if(selectedType) sessionStorage.setItem('agdp_adn4_public_restore_type', selectedType);
+        sessionStorage.setItem('agdp_adn4_public_restore_seed', currentSeed||'');
       }catch(e){}
       statusWrap.style.display='flex';
       statusBadge.textContent=t('statusReinitializing');
@@ -439,6 +452,7 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
       params=window.LoadGraphEngine.applyGraphToParams(params,loadGraph);
       params=window.AGDP_CollectionGrammar.apply(params,collectionSeed);
       params=window.ProportionEngine.apply(params);
+      params=window.AGDP_MaterialArchitectonics.configure({...params,collectionSeed});
 
       try{
         if(!window.AGDP_MANIFOLD_PRELOAD_DONE){
@@ -509,7 +523,7 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
     showDimensions(acceptedMesh,acceptedParams);
     statusBadge.textContent=t('statusReady');
     statusBadge.className='agdp-status-badge ready';
-    orderBtn.disabled=false;
+    orderBtn.disabled=!isPublicAtelier||!acceptedMesh.audit.ok;
     generateBtn.disabled=false;
     newSeedBtn.disabled=false;
     generateBtn.dataset.busy='0';
@@ -724,10 +738,11 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
   async function uploadCurrentSTL(){
     if(productionPhase==='ready'){
       if(canOrderQuote(window.AGDP_currentProductionQuote))openOrderDialog();
+      else requestStudioReview(window.AGDP_currentProductionQuote);
       return;
     }
     if(productionPhase!=='quote')return;
-    if(!window.AGDP_currentMesh||!window.AGDP_currentMesh.V||!window.AGDP_currentMesh.V.length)return;
+    if(!isPublicAtelier||!window.AGDP_currentMesh?.audit?.ok||!window.AGDP_currentMesh.V||!window.AGDP_currentMesh.V.length)return;
 
     const requestSerial=++productionRequestSerial;
     const requestedMetal=selectedMetal;
@@ -770,11 +785,11 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
       window.AGDP_currentProductionQuote=quote;
       productionPhase='ready';
       const priceText=formatQuotePrice(finalPrice,quote.currency);
-      statusBadge.innerHTML='<span class="agdp-quote-meta">'+(metalName()+(currentLang==='es'?' · Precio final':' · Final price'))+'</span><strong class="agdp-quote-price">'+priceText+'</strong>';
+      statusBadge.innerHTML='<span class="agdp-quote-meta">'+(metalName()+(currentLang==='es'?' · Precio cotizado':' · Quoted price'))+'</span><strong class="agdp-quote-price">'+priceText+'</strong>';
       statusBadge.className='agdp-status-badge quote-ready';
       orderBtn.textContent=readyLabel(quote);
       if(atelierMount)atelierMount.classList.add('agdp-quote-ready');
-      orderBtn.disabled=!canOrderQuote(quote);
+      orderBtn.disabled=!(canOrderQuote(quote)||canRequestReview(quote));
       generateBtn.disabled=false;
       newSeedBtn.disabled=false;
     }catch(error){
@@ -782,7 +797,7 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
       console.error('AGDP: production upload/quote failed',error);
       productionPhase='quote';
       if(atelierMount)atelierMount.classList.remove('agdp-quote-ready');
-      orderBtn.disabled=false;
+      orderBtn.disabled=!isPublicAtelier||!window.AGDP_currentMesh?.audit?.ok;
       orderBtn.textContent=originalText;
       statusBadge.textContent=error.code==='STUDY_ENDPOINT_PENDING'?(currentLang==='es'?'Cotización multimetal pendiente de activación.':'Multimetal quoting pending activation.'):error.code==='MODEL_UNAVAILABLE'?(currentLang==='es'?'El proveedor no admite esta pieza en el metal seleccionado.':'Supplier reports this model unavailable in the selected metal.'):error.code==='CATALOG_UNVERIFIED'?(currentLang==='es'?'Aleación o acabado aún no verificados en el catálogo.':'Alloy or finish not yet verified in supplier catalog.'):(currentLang==='es'?'No se obtuvo un precio verificado.':'No verified price received.');
       statusBadge.className='agdp-status-badge';
@@ -799,10 +814,10 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
   (function agdpRestoreAfterRefresh(){
     let restoreType=null, restoreSeed=null;
     try{
-      restoreType=sessionStorage.getItem('agdp_restore_type');
-      restoreSeed=sessionStorage.getItem('agdp_restore_seed');
-      sessionStorage.removeItem('agdp_restore_type');
-      sessionStorage.removeItem('agdp_restore_seed');
+      restoreType=sessionStorage.getItem('agdp_adn4_public_restore_type');
+      restoreSeed=sessionStorage.getItem('agdp_adn4_public_restore_seed');
+      sessionStorage.removeItem('agdp_adn4_public_restore_type');
+      sessionStorage.removeItem('agdp_adn4_public_restore_seed');
     }catch(e){}
     if(!restoreType)return;
     const btn=typeGrid.querySelector('.agdp-type-btn[data-type="'+restoreType+'"]');

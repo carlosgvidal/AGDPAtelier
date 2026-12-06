@@ -190,7 +190,7 @@
     return new Promise((resolve, reject)=>{
       const s = document.createElement('script');
       if(type) s.type = type;
-      s.src = new URL(src+'?v=12', import.meta.url).href;
+      s.src = new URL(src+'?v=adn4-8-public', import.meta.url).href;
       s.onload = ()=>resolve();
       s.onerror = ()=>reject(new Error('Failed to load '+src));
       document.body.appendChild(s);
@@ -200,6 +200,7 @@
   (async function boot(){
     try{
       await loadScript('configurator.engine.js');
+      await loadScript('material-architectonics.js');
       await loadScript('configurator.ui.js');
       await loadScript('configurator.geometry.js', 'module');
       await loadScript('configurator.viewport.js', 'module');

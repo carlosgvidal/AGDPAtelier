@@ -1,4 +1,4 @@
-// node atelier-adn4/test-study06.cjs [optional Study 05 material-architectonics.js path]
+// node atelier-study/test-study06.cjs [optional Study 05 material-architectonics.js path]
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 function load(file){const box={window:{}};vm.runInNewContext(fs.readFileSync(file,'utf8'),box);return box.window.AGDP_MaterialArchitectonics;}
 function test(api,old){

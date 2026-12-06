@@ -374,15 +374,16 @@ const AGDP_PRESENTATION_VIEWS=Object.freeze({
     verticalOffset:-0.015
   }),
   cufflinks:Object.freeze({
-    // Preserve the incoming cufflink pose and spacing adjustment. Increase the
-    // framing factor by 10% so the pair occupies 10% less of the canvas.
+    // Both fronts share +Z; keep the native mirror plane vertical.
+    objectEulerDeg:[0,0,0],
+    cameraDirection:[0,0.12,0.993],
     framing:1.32
   }),
   hoopEarring:Object.freeze({
     // Presentation-only: rotate the complete native pair 90 degrees around Y
     // and add 1.4 framing space relative to the canvas.
-    objectEulerDeg:[0,90,0],
-    cameraDirection:[0,0,1],
+    objectEulerDeg:[0,0,0],
+    cameraDirection:[0,0.10,0.995],
     framing:1.4
   }),
   default:Object.freeze({
@@ -884,13 +885,8 @@ window.AGDP_setRenderMesh = function(nextMesh){
   const type=_normalizedPresentationType(nextMesh);
   const strictNativeEarring=_isStrictNativeEarring(nextMesh);
   let earringPairSeparation=null;
-  if(strictNativeEarring){
-    earringPairSeparation=_separateEarringPairForY90(geometry);
-  }else if(type==='cufflinks'){
-    // Preserve the incoming mesh pose and move each complete cufflink only
-    // along X, reducing the centre-to-centre separation by exactly 15%.
-    _arrangePairedComponents(geometry,{pairSpacingScale:.85});
-  }
+  // Cufflinks and earrings retain their native exported pair spacing.
+  // No independent rotations, reflections or translations in the viewport.
 
   geometry.computeVertexNormals();
   {
@@ -912,9 +908,9 @@ window.AGDP_setRenderMesh = function(nextMesh){
     ? AGDP_PRESENTATION_VIEWS.hoopEarring
     : _presentationViewFor(nextMesh);
   if(strictNativeEarring){
-    // Earring geometry remains untouched. Only the Three.js display object is
-    // rotated for presentation; no vertex, face, pair-spacing or scale edit.
-    const objectEuler=_degToRad3(presentation.objectEulerDeg||[0,90,0]);
+    // Native pair stays separated along X; a three-quarter camera reveals
+    // both the open ribbon and sagittal hook without a mesh transform.
+    const objectEuler=_degToRad3(presentation.objectEulerDeg||[0,0,0]);
     _mesh3d.position.set(0,0,0);
     _mesh3d.rotation.set(objectEuler[0],objectEuler[1],objectEuler[2],'XYZ');
     _mesh3d.scale.set(1,1,1);

@@ -1,4 +1,4 @@
-// node atelier-adn4/test-study08.cjs
+// node atelier-study/test-study08.cjs
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');const sandbox={window:{}};vm.runInNewContext(read('material-architectonics.js'),sandbox);
 function test(api,geo,viewport){

@@ -1,4 +1,4 @@
-// Run with node atelier-adn4/test-study03.cjs
+// Run with node atelier-study/test-study03.cjs
 const fs=require('node:fs');const path=require('node:path');const vm=require('node:vm');const sandbox={window:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'material-architectonics.js'),'utf8'),sandbox);
 function run(api){
   const stats={passed:0,failed:[],groups:{quiet:{n:0,holes:0,relief:0},middle:{n:0,holes:0,relief:0},sculptural:{n:0,holes:0,relief:0}},maxFaces:0};
