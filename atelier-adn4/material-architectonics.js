@@ -9,17 +9,17 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
     const r=rng((p.seed||'AGDP')+'|ADN4'), c=rng((p.collectionSeed||p.seed||'AGDP')+'|architecture');
     const family=modes[Math.floor(c()*3)], mode=modes.includes(p.studyMode)?p.studyMode:r()<.76?family:modes[Math.floor(r()*3)];
     const sig=p.motifSignature||{}, graph=p.loadGraph||{}, nodes=(graph.nodes||[]).filter(n=>n.id!=='loop0');
-    const symmetry=mode==='reticular'?(r()<.72?'bilateral':'free'):(r()<.18?'bilateral':'free');
-    const focus=clamp(Number(sig.focusU)||.5,.22,.78), silence=mode==='reticular'?0:clamp(Number(sig.silenceRatio)||.45,.28,.60);
+    const symmetry=mode==='reticular'?(r()<.25?'bilateral':'free'):(r()<.07?'bilateral':'free');
+    const focus=clamp(Number(sig.focusU)||.5,.17,.83), silence=mode==='reticular'?0:clamp(Number(sig.silenceRatio)||.45,.28,.60);
     const n=mode==='tectonic'?clamp(Math.round(sig.clusterCount||3),2,4):mode==='laminar'?2:4;
     const weights=Array.from({length:n},(_,i)=>Number(sig.rhythm?.[i])||(.7+r()*.6));
     const events=weights.map((w,i)=>{
       const g=nodes[i%Math.max(1,nodes.length)], graphU=Number(g?.u);
-      const pos=clamp((i+.5)/n+(Number.isFinite(graphU)?(graphU-.5)*.19:(r()-.5)*.12),.08,.92);
-      return {u:clamp(focus+(pos-.5)*(1-silence),.10,.90),width:(.035+.035*r())*(mode==='laminar'?2.2:1),strength:clamp(.55+w*.65+(Number(g?.radius)||0)*.15,.55,1.25),role:g?.role||'articulation'};
+      const pos=clamp((i+.5)/n+(Number.isFinite(graphU)?(graphU-.5)*.34+(r()-.5)*.12:(r()-.5)*.36),.08,.92);
+      return {u:clamp(focus+(pos-.5)*(1-silence),.10,.90),width:(.026+.065*r())*(mode==='laminar'?2.2:1),strength:clamp(.28+w*.75+(Number(g?.radius)||0)*.18+r()*.46,.30,1.48),polarity:r()<.5?-1:1,role:g?.role||'articulation'};
     });
     const operation=['compression','fold','displacement','expansion'][Math.floor(r()*4)];
-    return {version:'AGDP-ADN-4-study',mode,family,symmetry,focus,silence,events,operation,phase:r()*Math.PI*2,contrast:.45+.55*r(),railProfile:sig.railProfile||'paired-bridge',voidProfile:sig.voidProfile||'shallow-slot',graphEdges:(graph.edges||[]).filter(e=>e.type==='bridge'||e.type==='traverse').length};
+    return {version:'AGDP-ADN-4-study.2',mode,family,symmetry,focus,silence,events,operation,phase:r()*Math.PI*2,contrast:.45+.55*r(),axialGain:.68+.32*r(),skew:.25+.65*r(),railProfile:sig.railProfile||'paired-bridge',voidProfile:sig.voidProfile||'shallow-slot',graphEdges:(graph.edges||[]).filter(e=>e.type==='bridge'||e.type==='traverse').length};
   }
   function field(g,u){
     const q=g.symmetry==='bilateral'?Math.min(u,1-u):u;
@@ -27,17 +27,23 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
     for(let i=0;i<g.events.length;i++){
       const e=g.events[i],center=g.symmetry==='bilateral'?Math.min(e.u,1-e.u):e.u,d=Math.abs(q-center)/e.width;
       let w=g.mode==='tectonic'?smooth((1-d)*2.8):Math.pow(Math.max(0,1-d*d),2);
-      f=Math.max(f,w*e.strength);axial+=w*(i%2?-.65:1);
+      f=Math.max(f,w*e.strength);axial+=w*(e.polarity||1)*e.strength;
     }
-    if(g.mode==='reticular'){f=.24+.33*(.5+.5*Math.cos(4*Math.PI*u))+.3*f;axial*=.35;}
-    return {mass:f,axial:clamp(axial,-1,1)};
+    if(g.mode==='reticular'){
+      f=.16+.26*(.5+.5*Math.cos(4*Math.PI*q+(g.symmetry==='bilateral'?0:g.phase)))+.78*f;
+    }
+    const wave=g.symmetry==='bilateral'?Math.cos(2*Math.PI*u)*.62+Math.cos(4*Math.PI*u)*.18:
+      .52*Math.sin(2*Math.PI*u+g.phase)+.29*Math.sin(4*Math.PI*u-g.phase*.73)+.19*Math.sin(6*Math.PI*u+g.phase*.41);
+    const twist=g.symmetry==='bilateral'?Math.cos(2*Math.PI*u)*.55:
+      Math.sin(2*Math.PI*u-g.phase)*.55+Math.sin(4*Math.PI*u+g.phase)*.30;
+    return {mass:clamp(f,0,1.65),axial:clamp(.64*axial+.72*wave,-1,1),twist:clamp(.68*twist+.32*axial,-1,1)};
   }
   function configure(p){
     const g=plan(p), x={...p,studyPlan:g};
     const fw={...(p.featureWeights||{})};
     const presets={tectonic:{lattice:.46,cellular:.25,vessel:.32,dome:.35,wrapped:.44,cage:.32,interweave:.36,continuity:.93},laminar:{lattice:.40,cellular:.32,vessel:.62,dome:.27,wrapped:.88,cage:.45,interweave:.82,continuity:.9},reticular:{lattice:.92,cellular:.56,vessel:.30,dome:.25,wrapped:.45,cage:.94,interweave:.79,continuity:.83}};
     for(const [k,v] of Object.entries(presets[g.mode]))fw[k]=.8*v+.2*(Number(fw[k])||.4);
-    x.featureWeights=fw;x.asymmetry=g.symmetry==='bilateral'?.05:.36;
+    x.featureWeights=fw;x.asymmetry=g.symmetry==='bilateral'?.04:.50+.20*g.skew;
     x.faceting=g.mode==='tectonic'?.66:g.mode==='laminar'?.12:.35;
     x.architectural=g.mode==='reticular'?.82:g.mode==='tectonic'?.67:.36;
     x.organic=g.mode==='laminar'?.72:.35;x.smoothness=g.mode==='tectonic'?.45:.76;
@@ -46,71 +52,116 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
     // Preserve functional envelopes, connectors, and all downstream audits.
     return x;
   }
+  // Conforming circumferential mesh. Aperture borders are explicit curves,
+  // not a bitmap of deleted grid cells. Every surface shares its boundary IDs.
   function build(p,o){
     const g=p.studyPlan||plan(p),R=Number(o.innerD)/2,W=Number(o.width),closed=!!o.closed;
     if(!(R>0&&W>0))throw Error('ADN4 invalid dimensions');
-    const n=Math.max(160,Math.min(320,Math.round(p.segments||220))),m=36;
+    const n=Math.max(180,Math.min(320,Math.round(p.segments||240))), per=10;
     const arc=closed?2*Math.PI:2*Math.PI-clamp(Number(o.opening)||45,10,180)*Math.PI/180;
-    const wall=Math.max(1.3,Number(p.minFeature)||0),rail=Math.max(wall,1.4),reserve=Math.min(.47,rail/(W*.82));
-    const windows=[];
-    const maxSpan=Math.max(0,1-2*reserve);
-    const minU=Math.max(.018,rail/(R*arc));
-    function add(c,h,shape,vertical=0,scale=1){
+    const wall=Math.max(1.3,Number(p.minFeature)||0),rail=Math.max(wall,1.3);
+    const span=Math.max(0,1-2*rail/W), minU=Math.max(.018,rail/(R*arc));
+    const r=rng((p.seed||'AGDP')+'|apertures-v2'), windows=[];
+    function add(c,h,shape,offset=0,scale=1){
       const a=Math.max(minU,c-h),b=Math.min(1-minU,c+h);
-      if(b-a<Math.max(2/n,1.0/(R*arc))||maxSpan*W*.82<.8)return;
+      if(b-a<Math.max(.012,1.0/(R*arc))||span*W<.79)return;
       if(windows.some(w=>a<w.b+minU&&b>w.a-minU))return;
-      windows.push({a,b,shape,vertical,scale});
+      windows.push({a,b,shape,offset:clamp(offset,-1,1),scale:clamp(scale,.65,1)});
     }
     if(g.mode==='tectonic'&&g.voidProfile!=='none'){
-      for(const e of g.events.slice(0,2))add(e.u,Math.min(.035,e.width*.53),'triangle',0,.85);
+      for(const ev of g.events.slice(0,2)){
+        const h=Math.min(.054,ev.width*.58);
+        add(ev.u,h,'triangle',g.symmetry==='bilateral'?0:(r()-.5)*1.4,.88);
+      }
     }else if(g.mode==='laminar'){
-      const cs=g.symmetry==='bilateral'?[.26,.74]:[clamp(g.focus-.17,.20,.46),clamp(g.focus+.17,.54,.80)];
-      for(const c of cs)add(c,.105+g.contrast*.035,'lens',0,1);
+      const cs=g.symmetry==='bilateral'?[.27,.73]:[clamp(g.focus-.15+(r()-.5)*.12,.17,.43),clamp(g.focus+.18+(r()-.5)*.16,.52,.83)];
+      for(let k=0;k<cs.length;k++)add(cs[k],g.symmetry==='bilateral'?.125:.075+r()*.07,'lens',g.symmetry==='bilateral'?0:(r()-.5)*1.4,g.symmetry==='bilateral'?1:.79+r()*.21);
     }else if(g.mode==='reticular'){
       const count=o.type==='earCuff'?3:o.type==='ring'?6:8;
       for(let k=0;k<count;k++){
-        const c=(k+.5)/count, h=Math.min(.39/count,(1/count-minU)*.5);
-        const idx=Math.min(k,count-1-k);
-        add(c,h,['rect','lens','triangle'][idx%3],0,1);
+        const c=(k+.5)/count+(g.symmetry==='bilateral'?0:(r()-.5)*.37/count);
+        const h=Math.min((g.symmetry==='bilateral'?.36:.24+r()*.16)/count,(1/count-minU)*.44);
+        const idx=g.symmetry==='bilateral'?Math.min(k,count-1-k):k;
+        add(c,h,['rect','lens','triangle'][idx%3],g.symmetry==='bilateral'?0:(r()-.5)*1.6,g.symmetry==='bilateral'?1:.70+r()*.30);
       }
     }
-    function hole(i,j){
-      const u=(i+.5)/n,v=(j+.5)/m-.5;
-      for(const w of windows){
-        if(u<=w.a||u>=w.b)continue;
-        const x=(u-w.a)/(w.b-w.a),q=Math.abs(2*x-1);
-        const profile=w.shape==='rect'?Math.min(1,(1-q)*4):w.shape==='triangle'?1-q:Math.sqrt(Math.max(0,1-q*q));
-        if(Math.abs(v-w.vertical)<maxSpan*.5*w.scale*profile)return true;
-      }return false;
+    // An exactly reflected geometry uses reflected apertures as well.
+    if(g.symmetry==='bilateral'&&g.mode==='tectonic'){
+      for(const w of windows.slice())add(1-(w.a+w.b)*.5,(w.b-w.a)*.5,w.shape,0,w.scale);
     }
-    const H=Array.from({length:n},(_,i)=>Array.from({length:m},(_,j)=>hole(i,j)));
-    // Eliminate checkerboard contacts at aperture corners: edge-only solids.
-    for(let pass=0;pass<3;pass++)for(let i=0;i<n-1;i++)for(let j=0;j<m-1;j++){
-      const a=H[i][j],b=H[i+1][j],c=H[i][j+1],d=H[i+1][j+1];
-      if(a===d&&b===c&&a!==b){if(a)H[i][j]=false;else H[i+1][j]=false;}
+    windows.sort((a,b)=>a.a-b.a);
+    function profile(w,u){
+      const x=clamp((u-w.a)/(w.b-w.a),0,1),q=Math.abs(2*x-1);
+      // Small finite end cap prevents singular triangles at an aperture tip.
+      // Cosine-spaced samples resolve the elliptical ends without stair steps.
+      let a;
+      if(w.shape==='rect'){
+        const d=Math.min(x,1-x)/.16;
+        a=d>=1?1:Math.sqrt(Math.max(0,1-(1-d)*(1-d)));
+      }else if(w.shape==='triangle'){
+        a=(Math.sqrt(Math.max(0,1-q*q))*.18+(1-q)*.82);
+      }else a=Math.sqrt(Math.max(0,1-q*q));
+      const height=span*w.scale*(.035+.965*a);
+      const center=w.offset*(span-height)*.80;
+      return [center-height,center+height];
     }
-    const V=[],F=[],ids=new Map();
+    const columns=[0];
+    function segment(a,b,w){
+      if(b-a<1e-10)return;
+      const count=w?Math.max(28,Math.ceil(n*(b-a))):Math.max(1,Math.ceil(n*(b-a)));
+      for(let k=1;k<=count;k++){
+        const t=k/count,f=w?(1-Math.cos(Math.PI*t))*.5:t;
+        columns.push(k===count?b:a+(b-a)*f);
+      }
+    }
+    let prev=0;
+    for(const w of windows){segment(prev,w.a,null);segment(w.a,w.b,w);prev=w.b;}
+    segment(prev,1,null);
+    function limits(u){
+      for(const w of windows)if(u>=w.a-1e-10&&u<=w.b+1e-10)return profile(w,u);
+      let a=null,b=null;
+      for(const w of windows){if(w.b<u)a=w;else if(w.a>u){b=w;break;}}
+      const def=[-.12,.12], from=a?profile(a,a.b):def,to=b?profile(b,b.a):def;
+      const x=smooth((u-(a?a.b:0))/Math.max(1e-9,(b?b.a:1)-(a?a.b:0)));
+      return [from[0]*(1-x)+to[0]*x,from[1]*(1-x)+to[1]*x];
+    }
+    const V=[],F=[],ids=new Map(),num=columns.length-1,m=3*per;
+    const levels=columns.map(u=>{
+      const [lo,hi]=limits(u), v=[];
+      for(let j=0;j<=m;j++){
+        if(j<=per)v.push(-1+(lo+1)*j/per);
+        else if(j<=2*per)v.push(lo+(hi-lo)*(j-per)/per);
+        else v.push(hi+(1-hi)*(j-2*per)/per);
+      }return v;
+    });
     function vert(i,j,outer){
-      if(closed)i=(i+n)%n;
+      if(closed)i=(i+num)%num;
       const key=i+':'+j+':'+outer;if(ids.has(key))return ids.get(key);
-      const u=i/n,t=-arc/2+arc*u,v=2*j/m-1, f=field(g,u);
-      const seam=closed?smooth(Math.min(u,1-u)*18):smooth(Math.min(u,1-u)*13);
-      const a=f.mass*seam,shift=f.axial*seam;
-      const widen=g.mode==='laminar'?.24:g.mode==='reticular'?.13:.16;
-      const z=W*.5*v*(1-widen+widen*clamp(a,0,1)) + W*.065*shift*(1-v*v);
+      const u=columns[i],t=-arc/2+arc*u,v=levels[i][j],f=field(g,u);
+      const edge=closed?1:smooth(Math.min(u,1-u)*10);
+      const a=f.mass*edge,shift=f.axial*edge,twist=f.twist*edge;
+      const wear=o.type==='earCuff'?.60:o.type==='cuffBracelet'?.78:1;
+      const widen=g.mode==='laminar'?.29:g.mode==='reticular'?.16:.24;
+      const width=1+widen*clamp(a,0,1.35);
       const comfort=o.type==='ring'?.15*v*v:0;
-      const localFacet=g.mode==='tectonic'?(.18*Math.abs(v)+.10*Math.abs(Math.sin(3*Math.PI*v))):.05*Math.abs(v);
+      // A common axial centerline, cross-section tilt, and asymmetric edge
+      // flare. The bore radius is unchanged and the v mapping is monotone.
+      const z=W*(.5*v*width+.29*wear*g.axialGain*shift+.085*wear*twist*(v*v-.35)
+        +(outer?.13:0)*wear*twist);
+      const localFacet=g.mode==='tectonic'?(.17*Math.abs(v)+.09*Math.abs(Math.sin(3*Math.PI*v))):.05*Math.abs(v);
       const memory=g.mode==='laminar'?.13*Math.exp(-v*v/.018):g.mode==='reticular'?.15*Math.exp(-Math.pow(Math.abs(v)-.72,2)/.025):.04;
       const gesture=g.operation==='compression'?-.14:g.operation==='expansion'?.23:g.operation==='fold'?.12:.05;
-      const delta=wall*(.08+(g.mode==='tectonic'?.78:g.mode==='laminar'?.54:.25)*a+gesture*a*(1-v*v)+memory-localFacet);
-      const ri=R+comfort, ro=ri+Math.max(wall,wall+delta);
+      const skew=g.symmetry==='bilateral'?0:.26*g.skew*shift*v;
+      const delta=wall*(.09+(g.mode==='tectonic'?.91:g.mode==='laminar'?.62:.38)*a+gesture*a*(1-v*v)+memory-localFacet+skew);
+      const ri=R+comfort,ro=ri+Math.max(wall,wall+delta);
       let x=(outer?ro:ri)*Math.cos(t),y=(outer?ro:ri)*Math.sin(t);
       if(o.type==='cuffBracelet'){x*=1.20;y*=.85;}
       const id=V.length;V.push([x,y,z]);ids.set(key,id);return id;
     }
     function q(a,b,c,d){F.push([a,b,c],[a,c,d]);}
-    const solid=(i,j)=>j>=0&&j<m&&(closed||i>=0&&i<n)&&!H[(i+n)%n][j];
-    for(let i=0;i<n;i++)for(let j=0;j<m;j++)if(solid(i,j)){
+    const active=columns.slice(0,-1).map((u,i)=>windows.some(w=>(u+columns[i+1])*.5>w.a&&(u+columns[i+1])*.5<w.b));
+    const solid=(i,j)=>j>=0&&j<m&&(closed||i>=0&&i<num)&&!(active[(i+num)%num]&&j>=per&&j<2*per);
+    for(let i=0;i<num;i++)for(let j=0;j<m;j++)if(solid(i,j)){
       const a=vert(i,j,1),b=vert(i+1,j,1),c=vert(i+1,j+1,1),d=vert(i,j+1,1);
       const A=vert(i,j,0),B=vert(i+1,j,0),C=vert(i+1,j+1,0),D=vert(i,j+1,0);
       q(a,b,c,d);q(A,D,C,B);
@@ -119,7 +170,7 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
       if(!solid(i,j+1))q(c,C,D,d);
       if(!solid(i-1,j))q(d,D,A,a);
     }
-    return {V,F,plan:g,windows:windows.length,wall};
+    return {V,F,plan:g,windows:windows.length,wall,apertureMethod:'conforming-parametric-v2'};
   }
   function audit(mesh){
     const {V,F}=mesh, edges=new Map(),parent=V.map((_,i)=>i);

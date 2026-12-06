@@ -190,7 +190,7 @@
     return new Promise((resolve, reject)=>{
       const s = document.createElement('script');
       if(type) s.type = type;
-      s.src = new URL(src+'?v=adn4-1', import.meta.url).href;
+      s.src = new URL(src+'?v=adn4-2', import.meta.url).href;
       s.onload = ()=>resolve();
       s.onerror = ()=>reject(new Error('Failed to load '+src));
       document.body.appendChild(s);

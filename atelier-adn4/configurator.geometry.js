@@ -1240,8 +1240,8 @@ function agdpWarpCompactSolid(wasm,solid,p,referenceRadius,referenceDepth){
       const influence=Math.min(1,Math.pow(u,.85));
       const angle=Math.atan2(y,x), study=p.studyPlan?window.AGDP_MaterialArchitectonics.field(p.studyPlan,(angle+Math.PI)/(2*Math.PI)):null;
       const scale=1+dna.contour(angle)*influence*1.20+(study?Math.min(.075,study.mass*.055)*influence:0);
-      const axial=dna.bending(x,y,radius,depth)+(study?study.axial*Math.min(depth*.08,radius*.025)*influence:0);
-      const side=1+.18*Math.tanh(z/depth);
+      const axial=dna.bending(x,y,radius,depth)+(study?study.axial*Math.min(depth*.24,radius*.075)*influence:0);
+      const side=1+.28*Math.tanh(z/depth);
       return [x*scale,y*scale,z+axial*side];
     });
     warped=meshToManifold(wasm,vertices,mesh.F);
