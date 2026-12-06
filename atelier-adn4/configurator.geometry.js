@@ -1240,7 +1240,7 @@ function agdpWarpCompactSolid(wasm,solid,p,referenceRadius,referenceDepth){
       const influence=Math.min(1,Math.pow(u,.85));
       const angle=Math.atan2(y,x), study=p.studyPlan?window.AGDP_MaterialArchitectonics.field(p.studyPlan,(angle+Math.PI)/(2*Math.PI)):null;
       const scale=1+dna.contour(angle)*influence*1.20+(study?Math.min(.075,study.mass*.055)*influence:0);
-      const axial=dna.bending(x,y,radius,depth)+(study?study.axial*Math.min(depth*.24,radius*.075)*influence:0);
+      const axial=dna.bending(x,y,radius,depth)+(study?study.axial*Math.min(depth*.30,radius*.10)*influence:0);
       const side=1+.28*Math.tanh(z/depth);
       return [x*scale,y*scale,z+axial*side];
     });
@@ -2338,8 +2338,9 @@ async function makeFaceManifold(wasm, p, outerR, th, domeHeight) {
     .map(([key,v])=>[key,Math.exp(5.0*(v-mean))]));
   // Family translation: preserve two related sculptural families across
   // pendant, brooch, cufflinks and earring without flattening them to a single shape.
-  const studyFamilies=p.studyPlan?({tectonic:['plate','dome'],laminar:['wrapped','vessel'],reticular:['hoop']}[p.studyPlan.mode]):null;
-  const familyWeights=studyFamilies?Object.fromEntries(studyFamilies.map(f=>[f,baseWeights[f]])):collection?Object.fromEntries(collection.families.map((f,i)=>
+  const study=p.studyPlan;
+  const affinity=study?{plate:study.mix.tectonic,dome:study.mix.tectonic,vessel:study.mix.laminar,wrapped:study.mix.laminar,hoop:study.mix.reticular}:null;
+  const familyWeights=study?Object.fromEntries(Object.keys(baseWeights).map(f=>[f,Math.pow(baseWeights[f],.65)*(.30+1.8*affinity[f]+study.freedom*.5)])):collection?Object.fromEntries(collection.families.map((f,i)=>
     [f,baseWeights[f]*(i===0?2.1:1.5)])):baseWeights;
   const baseType=weightedPick(baseRng,familyWeights);
   p.agdpSelectedFaceFamily=baseType;

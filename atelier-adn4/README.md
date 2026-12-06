@@ -17,3 +17,10 @@ Experimental public copy. Production files remain untouched; no quote, order or 
 - Replaced binary grid apertures with conforming parametric boundaries, adaptive cosine sampling and finite tip caps; no staircase cell deletion. Narrow sections can omit apertures to retain material.
 - Compact faces: bounded axial warp increased; their existing aperture construction is unchanged.
 - 360 raw mesh topology tests passed (30 seeds × 3 modes × 4 annular typologies, varied widths/diameters). Browser, Manifold/WASM, self-intersection, actual thickness and fabrication remain unverified.
+
+## Study 03 — expression and freedom
+
+- Independent deterministic continuous expression and compositional freedom, blended construction affinities instead of fixed family templates. Low expression can produce a continuous unperforated band. High expression increases integrated section and axial changes.
+- Annular apertures use a continuous curved profile with independent taper and drift, physical length/width proportions, local activity, conservative edge reserves, and adaptive sampling. No triangular/diamond template in this constructor.
+- Compact face builders retain their construction methods; family selection now admits all five families, expression scales surface weights, and axial deformation increases with expression. Their aperture geometry is not fully replaced.
+- 360 raw annular topology tests passed; reproducible with `node atelier-adn4/test-study03.cjs`. No browser/WASM, self-intersection or fabrication certification.

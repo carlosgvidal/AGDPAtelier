@@ -321,7 +321,7 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
     } else if(params.type==='pendant'||params.type==='cufflinks'){
       rows.push([t('dimPlate'), params.mainSize.toFixed(1)+' mm']);
     }
-    if(cp.studyPlan) rows.push([currentLang==='es'?'Gramática':'Grammar',cp.studyPlan.mode+' · '+cp.studyPlan.symmetry]);
+    if(cp.studyPlan){const sp=cp.studyPlan;rows.push([currentLang==='es'?'Expresión':'Expression',Math.round(sp.expression*100)+' / 100']);rows.push([currentLang==='es'?'Libertad':'Freedom',Math.round(sp.freedom*100)+' / 100']);}
     rows.push([t('dimOverall'), overallStr]);
     rows.push([t('dimWeight'), result.audit.silverG.toFixed(1)+' g']);
     if(params.type==='pendant'){
@@ -440,7 +440,7 @@ generateBtn:'Generate piece', orderBtn:'Quote in Polished Silver',
       params=window.LoadGraphEngine.applyGraphToParams(params,loadGraph);
       params=window.AGDP_CollectionGrammar.apply(params,collectionSeed);
       params=window.ProportionEngine.apply(params);
-      params=window.AGDP_MaterialArchitectonics.configure(params);
+      params=window.AGDP_MaterialArchitectonics.configure({...params,collectionSeed});
 
       try{
         if(!window.AGDP_MANIFOLD_PRELOAD_DONE){

@@ -5,51 +5,66 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
   const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
   function rng(seed){let h=2166136261;for(const c of String(seed)){h=Math.imul(h^c.charCodeAt(0),16777619);}return ()=>{h=(h+0x6D2B79F5)|0;let t=Math.imul(h^(h>>>15),1|h);t^=t+Math.imul(t^(t>>>7),61|t);return ((t^(t>>>14))>>>0)/4294967296;};}
   const modes=['tectonic','laminar','reticular'];
+  // Expression and freedom are independent, continuous and seed-reproducible.
   function plan(p){
-    const r=rng((p.seed||'AGDP')+'|ADN4'), c=rng((p.collectionSeed||p.seed||'AGDP')+'|architecture');
-    const family=modes[Math.floor(c()*3)], mode=modes.includes(p.studyMode)?p.studyMode:r()<.76?family:modes[Math.floor(r()*3)];
+    const r=rng((p.seed||'AGDP')+'|ADN4-03'), c=rng((p.collectionSeed||p.seed||'AGDP')+'|architecture');
+    const family=modes[Math.floor(c()*3)];
+    const expression=Number.isFinite(p.sculpturality)?clamp(p.sculpturality,0,1):r();
+    const freedom=Number.isFinite(p.freedom)?clamp(p.freedom,0,1):.30+.70*r();
+    const mode=modes.includes(p.studyMode)?p.studyMode:r()<.67-.37*freedom?family:modes[Math.floor(r()*3)];
     const sig=p.motifSignature||{}, graph=p.loadGraph||{}, nodes=(graph.nodes||[]).filter(n=>n.id!=='loop0');
-    const symmetry=mode==='reticular'?(r()<.25?'bilateral':'free'):(r()<.07?'bilateral':'free');
-    const focus=clamp(Number(sig.focusU)||.5,.17,.83), silence=mode==='reticular'?0:clamp(Number(sig.silenceRatio)||.45,.28,.60);
-    const n=mode==='tectonic'?clamp(Math.round(sig.clusterCount||3),2,4):mode==='laminar'?2:4;
-    const weights=Array.from({length:n},(_,i)=>Number(sig.rhythm?.[i])||(.7+r()*.6));
-    const events=weights.map((w,i)=>{
-      const g=nodes[i%Math.max(1,nodes.length)], graphU=Number(g?.u);
-      const pos=clamp((i+.5)/n+(Number.isFinite(graphU)?(graphU-.5)*.34+(r()-.5)*.12:(r()-.5)*.36),.08,.92);
-      return {u:clamp(focus+(pos-.5)*(1-silence),.10,.90),width:(.026+.065*r())*(mode==='laminar'?2.2:1),strength:clamp(.28+w*.75+(Number(g?.radius)||0)*.18+r()*.46,.30,1.48),polarity:r()<.5?-1:1,role:g?.role||'articulation'};
+    const sympathy=mode==='reticular'?.26:.12;
+    const symmetry=r()<sympathy*(1-.65*freedom)?'bilateral':'free';
+    const focus=clamp((Number(sig.focusU)||.5)*(1-freedom)+(.12+.76*r())*freedom,.10,.90);
+    const silence=clamp(.73-.58*expression+(r()-.5)*.20+(mode==='reticular'?-.09:0),.04,.85);
+    const n=1+Math.floor((1+5*expression)*r()+expression*2);
+    const events=Array.from({length:n},(_,i)=>{
+      const node=nodes[i%Math.max(1,nodes.length)], graphU=Number(node?.u);
+      const ordered=(i+.5)/n, random=Number.isFinite(graphU)?(.45*graphU+.55*r()):r();
+      const pos=ordered*(1-freedom)+random*freedom;
+      const u=clamp(focus+(pos-.5)*(1-silence),.04,.96);
+      const rhythm=Number(sig.rhythm?.[i])||(.3+r()*.8);
+      return {u,width:(.025+.115*r())*(.70+.60*expression),strength:clamp(.16+rhythm*.44+r()*.76,.18,1.35),polarity:r()<.5?-1:1,edge:r()*2-1,operation:r(),role:node?.role||'articulation'};
     });
-    const operation=['compression','fold','displacement','expansion'][Math.floor(r()*4)];
-    return {version:'AGDP-ADN-4-study.2',mode,family,symmetry,focus,silence,events,operation,phase:r()*Math.PI*2,contrast:.45+.55*r(),axialGain:.68+.32*r(),skew:.25+.65*r(),railProfile:sig.railProfile||'paired-bridge',voidProfile:sig.voidProfile||'shallow-slot',graphEdges:(graph.edges||[]).filter(e=>e.type==='bridge'||e.type==='traverse').length};
+    const blend=Array.from({length:3},(_,i)=>(i===modes.indexOf(mode)?1.1:.08)+freedom*r()*1.4);
+    const total=blend.reduce((a,b)=>a+b,0), mix=Object.fromEntries(modes.map((m,i)=>[m,blend[i]/total]));
+    return {version:'AGDP-ADN-4-study.3',mode,family,symmetry,focus,silence,events,mix,expression,freedom,phase:r()*Math.PI*2,phase2:r()*Math.PI*2,contrast:.35+.65*r(),axialGain:.65+.35*r(),skew:.25+.65*r(),railProfile:sig.railProfile||'paired-bridge',voidProfile:sig.voidProfile||'shallow-slot'};
   }
   function field(g,u){
     const q=g.symmetry==='bilateral'?Math.min(u,1-u):u;
-    let f=0,axial=0;
-    for(let i=0;i<g.events.length;i++){
-      const e=g.events[i],center=g.symmetry==='bilateral'?Math.min(e.u,1-e.u):e.u,d=Math.abs(q-center)/e.width;
-      let w=g.mode==='tectonic'?smooth((1-d)*2.8):Math.pow(Math.max(0,1-d*d),2);
-      f=Math.max(f,w*e.strength);axial+=w*(e.polarity||1)*e.strength;
+    let mass=0,axial=0,edge=0,gesture=0,activity=0;
+    for(const e of g.events){
+      const center=g.symmetry==='bilateral'?Math.min(e.u,1-e.u):e.u;
+      const d0=Math.abs(q-center),d=Math.min(d0,1-d0)/e.width;
+      const soft=Math.pow(Math.max(0,1-d*d),2), hard=smooth((1-d)*2.8);
+      const w=soft*(1-g.mix.tectonic)+hard*g.mix.tectonic;
+      mass+=w*e.strength;axial+=w*e.polarity*e.strength;edge+=w*e.edge;
+      gesture+=w*(e.operation*2-1);activity=Math.max(activity,w);
     }
-    if(g.mode==='reticular'){
-      f=.16+.26*(.5+.5*Math.cos(4*Math.PI*q+(g.symmetry==='bilateral'?0:g.phase)))+.78*f;
-    }
-    const wave=g.symmetry==='bilateral'?Math.cos(2*Math.PI*u)*.62+Math.cos(4*Math.PI*u)*.18:
-      .52*Math.sin(2*Math.PI*u+g.phase)+.29*Math.sin(4*Math.PI*u-g.phase*.73)+.19*Math.sin(6*Math.PI*u+g.phase*.41);
-    const twist=g.symmetry==='bilateral'?Math.cos(2*Math.PI*u)*.55:
-      Math.sin(2*Math.PI*u-g.phase)*.55+Math.sin(4*Math.PI*u+g.phase)*.30;
-    return {mass:clamp(f,0,1.65),axial:clamp(.64*axial+.72*wave,-1,1),twist:clamp(.68*twist+.32*axial,-1,1)};
+    const x=g.symmetry==='bilateral'?0:g.phase;
+    const wave=.58*Math.cos(2*Math.PI*u+x)+.27*Math.cos(4*Math.PI*u-x*.73)+.15*Math.cos(6*Math.PI*u+x*.41);
+    const twist=.65*Math.cos(2*Math.PI*u-x)+.35*Math.cos(4*Math.PI*u+x);
+    const amplitude=.10+.90*Math.pow(g.expression,1.25);
+    return {mass:clamp(mass,0,1.65)*amplitude,axial:clamp(.64*axial+.65*wave,-1,1)*amplitude,
+      twist:clamp(.62*twist+.38*axial,-1,1)*amplitude,edge:clamp(edge,-1,1)*amplitude,
+      gesture:clamp(gesture,-1,1)*amplitude,opening:clamp((.25+.75*activity)*(.65+.35*g.mix.laminar),0,1),activity};
   }
   function configure(p){
     const g=plan(p), x={...p,studyPlan:g};
     const fw={...(p.featureWeights||{})};
     const presets={tectonic:{lattice:.46,cellular:.25,vessel:.32,dome:.35,wrapped:.44,cage:.32,interweave:.36,continuity:.93},laminar:{lattice:.40,cellular:.32,vessel:.62,dome:.27,wrapped:.88,cage:.45,interweave:.82,continuity:.9},reticular:{lattice:.92,cellular:.56,vessel:.30,dome:.25,wrapped:.45,cage:.94,interweave:.79,continuity:.83}};
-    for(const [k,v] of Object.entries(presets[g.mode]))fw[k]=.8*v+.2*(Number(fw[k])||.4);
-    x.featureWeights=fw;x.asymmetry=g.symmetry==='bilateral'?.04:.50+.20*g.skew;
-    x.faceting=g.mode==='tectonic'?.66:g.mode==='laminar'?.12:.35;
-    x.architectural=g.mode==='reticular'?.82:g.mode==='tectonic'?.67:.36;
-    x.organic=g.mode==='laminar'?.72:.35;x.smoothness=g.mode==='tectonic'?.45:.76;
-    x.nodes=g.mode==='tectonic'?2:0;x.rivets=0;x.screws=0;x.hinges=0;x.spikes=0;
-    x.railCount=g.mode==='tectonic'?1:2;x.holes=g.mode==='tectonic'?1:2;
-    // Preserve functional envelopes, connectors, and all downstream audits.
+    for(const k of Object.keys(presets.tectonic)){
+      const v=modes.reduce((a,m)=>a+g.mix[m]*presets[m][k],0);
+      fw[k]=k==='continuity'?clamp(.93-.16*g.expression,0,1):clamp((.68*v+.32*(Number(fw[k])||.4))*(.30+.70*g.expression),.04,1);
+    }
+    x.featureWeights=fw;x.asymmetry=g.symmetry==='bilateral'?.04:.22+.48*g.freedom;
+    x.faceting=(.12+.50*g.mix.tectonic)*(.25+.75*g.expression);
+    x.architectural=(.25+.65*g.mix.reticular)*(.30+.70*g.expression);
+    x.organic=.42+.45*g.mix.laminar;x.smoothness=.73+.18*g.mix.laminar;
+    x.nodes=Math.floor(3*g.expression*g.mix.tectonic);x.rivets=0;x.screws=0;x.hinges=0;x.spikes=0;
+    x.railCount=g.expression<.28?0:Math.round(2*g.expression);x.holes=g.expression<.28?0:Math.round(3*g.expression);
+    x.surfaceRelief=(Number(p.surfaceRelief)||0)*(.15+.85*g.expression);
+    x.sideRelief=(Number(p.sideRelief)||0)*(.15+.85*g.expression);
     return x;
   }
   // Conforming circumferential mesh. Aperture borders are explicit curves,
@@ -61,54 +76,66 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
     const arc=closed?2*Math.PI:2*Math.PI-clamp(Number(o.opening)||45,10,180)*Math.PI/180;
     const wall=Math.max(1.3,Number(p.minFeature)||0),rail=Math.max(wall,1.3);
     const span=Math.max(0,1-2*rail/W), minU=Math.max(.018,rail/(R*arc));
-    const r=rng((p.seed||'AGDP')+'|apertures-v2'), windows=[];
-    function add(c,h,shape,offset=0,scale=1){
-      const a=Math.max(minU,c-h),b=Math.min(1-minU,c+h);
-      if(b-a<Math.max(.012,1.0/(R*arc))||span*W<.79)return;
-      if(windows.some(w=>a<w.b+minU&&b>w.a-minU))return;
-      windows.push({a,b,shape,offset:clamp(offset,-1,1),scale:clamp(scale,.65,1)});
+    const r=rng((p.seed||'AGDP')+'|apertures-v3'), windows=[];
+    const expression=g.expression, freedom=g.freedom;
+    const length=R*arc;
+    // Apertures are derived from local activity and physical surface dimensions.
+    // Continuous exponents and drift replace a catalogue of named polygons.
+    function add(c,h,scale,offset,power,bend,taper,mirror=false){
+      const a=c-h,b=c+h;
+      if(a<minU||b>1-minU||b-a<Math.max(.009,1.25/length)||span*W<.65)return false;
+      if(windows.some(w=>a<w.b+minU&&b>w.a-minU))return false;
+      const w={a,b,scale,offset,power,bend,taper};
+      if(mirror){
+        const ma=1-b,mb=1-a;
+        if(ma<b+minU||windows.some(w=>ma<w.b+minU&&mb>w.a-minU))return false;
+        windows.push(w,{a:ma,b:mb,scale,offset,power,bend:-bend,taper:-taper});
+      }else windows.push(w);
+      return true;
     }
-    if(g.mode==='tectonic'&&g.voidProfile!=='none'){
-      for(const ev of g.events.slice(0,2)){
-        const h=Math.min(.054,ev.width*.58);
-        add(ev.u,h,'triangle',g.symmetry==='bilateral'?0:(r()-.5)*1.4,.88);
-      }
-    }else if(g.mode==='laminar'){
-      const cs=g.symmetry==='bilateral'?[.27,.73]:[clamp(g.focus-.15+(r()-.5)*.12,.17,.43),clamp(g.focus+.18+(r()-.5)*.16,.52,.83)];
-      for(let k=0;k<cs.length;k++)add(cs[k],g.symmetry==='bilateral'?.125:.075+r()*.07,'lens',g.symmetry==='bilateral'?0:(r()-.5)*1.4,g.symmetry==='bilateral'?1:.79+r()*.21);
-    }else if(g.mode==='reticular'){
-      const count=o.type==='earCuff'?3:o.type==='ring'?6:8;
-      for(let k=0;k<count;k++){
-        const c=(k+.5)/count+(g.symmetry==='bilateral'?0:(r()-.5)*.37/count);
-        const h=Math.min((g.symmetry==='bilateral'?.36:.24+r()*.16)/count,(1/count-minU)*.44);
-        const idx=g.symmetry==='bilateral'?Math.min(k,count-1-k):k;
-        add(c,h,['rect','lens','triangle'][idx%3],g.symmetry==='bilateral'?0:(r()-.5)*1.6,g.symmetry==='bilateral'?1:.70+r()*.30);
-      }
+    const budget=expression<.16?0:Math.floor((.7+expression*5.8+g.mix.reticular*2.0)*(.55+.65*r()));
+    const maxWindows=Math.min(o.type==='earCuff'?4:8,budget);
+    const coverageLimit=.07+.40*expression;
+    let coverage=0;
+    const candidates=[];
+    for(let k=0;k<42;k++){
+      const u=.06+.88*r(), f=field(g,u);
+      const score=f.opening*(1-freedom*.55)+r()*(.25+.65*freedom);
+      candidates.push({u,score});
     }
-    // An exactly reflected geometry uses reflected apertures as well.
-    if(g.symmetry==='bilateral'&&g.mode==='tectonic'){
-      for(const w of windows.slice())add(1-(w.a+w.b)*.5,(w.b-w.a)*.5,w.shape,0,w.scale);
+    candidates.sort((a,b)=>b.score-a.score);
+    for(const candidate of candidates){
+      if(windows.length>=maxWindows||coverage>=coverageLimit)break;
+      const c=g.symmetry==='bilateral'?Math.min(candidate.u,1-candidate.u):candidate.u;
+      const f=field(g,c);
+      const targetHeight=Math.min(span*W, W*(.11+.42*expression)*(.60+.40*r()));
+      if(targetHeight<.42)continue;
+      const aspect=1.8+5.2*r()+2.6*g.mix.laminar;
+      const half=Math.min(.16,targetHeight*aspect/(2*length),(.035+.12*expression)*(.65+.35*f.opening));
+      const scale=clamp(targetHeight/(span*W),.08,.98);
+      const power=.32+.30*r(); // flatter slits through rounded organic openings
+      const offset=(r()-.5)*1.1*freedom;
+      const bend=(r()-.5)*1.45*freedom*expression,taper=(r()-.5)*.85*freedom;
+      const mirror=g.symmetry==='bilateral';
+      if(windows.length+(mirror?2:1)>maxWindows||coverage+2*half*(mirror?2:1)>coverageLimit)continue;
+      if(add(c,half,scale,offset,power,bend,taper,mirror))coverage+=2*half*(mirror?2:1);
     }
     windows.sort((a,b)=>a.a-b.a);
     function profile(w,u){
-      const x=clamp((u-w.a)/(w.b-w.a),0,1),q=Math.abs(2*x-1);
-      // Small finite end cap prevents singular triangles at an aperture tip.
-      // Cosine-spaced samples resolve the elliptical ends without stair steps.
-      let a;
-      if(w.shape==='rect'){
-        const d=Math.min(x,1-x)/.16;
-        a=d>=1?1:Math.sqrt(Math.max(0,1-(1-d)*(1-d)));
-      }else if(w.shape==='triangle'){
-        a=(Math.sqrt(Math.max(0,1-q*q))*.18+(1-q)*.82);
-      }else a=Math.sqrt(Math.max(0,1-q*q));
-      const height=span*w.scale*(.035+.965*a);
-      const center=w.offset*(span-height)*.80;
+      const x=clamp((u-w.a)/(w.b-w.a),0,1),t=2*x-1;
+      // Curvature is smooth in the aperture interior; a small finite tip
+      // protects the conforming grid from singular triangles.
+      const envelope=Math.pow(Math.max(0,1-t*t),w.power);
+      const local=1+w.taper*t*.55;
+      const height=clamp(span*w.scale*(.018+.982*envelope)*local,span*.001,span*.98);
+      const drift=w.offset+w.bend*Math.sin(Math.PI*t);
+      const center=clamp(drift,-.92,.92)*(span-height)*.80;
       return [center-height,center+height];
     }
     const columns=[0];
     function segment(a,b,w){
       if(b-a<1e-10)return;
-      const count=w?Math.max(28,Math.ceil(n*(b-a))):Math.max(1,Math.ceil(n*(b-a)));
+      const count=w?Math.max(48,Math.ceil(n*(b-a)*1.25)):Math.max(1,Math.ceil(n*(b-a)));
       for(let k=1;k<=count;k++){
         const t=k/count,f=w?(1-Math.cos(Math.PI*t))*.5:t;
         columns.push(k===count?b:a+(b-a)*f);
@@ -141,18 +168,17 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
       const edge=closed?1:smooth(Math.min(u,1-u)*10);
       const a=f.mass*edge,shift=f.axial*edge,twist=f.twist*edge;
       const wear=o.type==='earCuff'?.60:o.type==='cuffBracelet'?.78:1;
-      const widen=g.mode==='laminar'?.29:g.mode==='reticular'?.16:.24;
+      const widen=.22+.22*g.expression+.12*g.mix.laminar;
       const width=1+widen*clamp(a,0,1.35);
       const comfort=o.type==='ring'?.15*v*v:0;
       // A common axial centerline, cross-section tilt, and asymmetric edge
       // flare. The bore radius is unchanged and the v mapping is monotone.
-      const z=W*(.5*v*width+.29*wear*g.axialGain*shift+.085*wear*twist*(v*v-.35)
-        +(outer?.13:0)*wear*twist);
-      const localFacet=g.mode==='tectonic'?(.17*Math.abs(v)+.09*Math.abs(Math.sin(3*Math.PI*v))):.05*Math.abs(v);
-      const memory=g.mode==='laminar'?.13*Math.exp(-v*v/.018):g.mode==='reticular'?.15*Math.exp(-Math.pow(Math.abs(v)-.72,2)/.025):.04;
-      const gesture=g.operation==='compression'?-.14:g.operation==='expansion'?.23:g.operation==='fold'?.12:.05;
-      const skew=g.symmetry==='bilateral'?0:.26*g.skew*shift*v;
-      const delta=wall*(.09+(g.mode==='tectonic'?.91:g.mode==='laminar'?.62:.38)*a+gesture*a*(1-v*v)+memory-localFacet+skew);
+      const z=W*(.5*v*width+.37*wear*g.axialGain*shift+.10*wear*twist*(v*v-.35)
+        +(outer?.17:0)*wear*twist+.07*wear*f.edge*(v*v-.2));
+      const localFacet=(.04+.14*g.mix.tectonic)*Math.abs(v)*(.3+.7*g.expression);
+      const memory=g.expression*(.11*g.mix.laminar*Math.exp(-v*v/.035)+.13*g.mix.reticular*Math.exp(-Math.pow(Math.abs(v)-.72,2)/.045));
+      const skew=g.symmetry==='bilateral'?0:.32*g.skew*shift*v;
+      const delta=wall*(.035+(.55+.80*g.expression)*a+.25*f.gesture*(1-v*v)+memory-localFacet+skew);
       const ri=R+comfort,ro=ri+Math.max(wall,wall+delta);
       let x=(outer?ro:ri)*Math.cos(t),y=(outer?ro:ri)*Math.sin(t);
       if(o.type==='cuffBracelet'){x*=1.20;y*=.85;}
@@ -170,7 +196,7 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
       if(!solid(i,j+1))q(c,C,D,d);
       if(!solid(i-1,j))q(d,D,A,a);
     }
-    return {V,F,plan:g,windows:windows.length,wall,apertureMethod:'conforming-parametric-v2'};
+    return {V,F,plan:g,windows:windows.length,wall,apertureMethod:'continuous-surface-v3',apertureCoverage:coverage};
   }
   function audit(mesh){
     const {V,F}=mesh, edges=new Map(),parent=V.map((_,i)=>i);

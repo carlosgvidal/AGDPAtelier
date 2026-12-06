@@ -1,5 +1,5 @@
 'use strict';
-const AGDP_APP_VERSION='0.205-ADN4-study.2';
+const AGDP_APP_VERSION='0.205-ADN4-study.3';
 window.AGDP_APP_VERSION=AGDP_APP_VERSION;
 window.addEventListener('error',function(e){
   const statusWrap=document.getElementById('agdpStatusWrap');
