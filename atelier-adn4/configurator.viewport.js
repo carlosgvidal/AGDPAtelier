@@ -382,7 +382,7 @@ const AGDP_PRESENTATION_VIEWS=Object.freeze({
     // Presentation-only: rotate the complete native pair 90 degrees around Y
     // and add 1.4 framing space relative to the canvas.
     objectEulerDeg:[0,0,0],
-    cameraDirection:[0.30,0.12,0.946],
+    cameraDirection:[0,0.10,0.995],
     framing:1.4
   }),
   default:Object.freeze({

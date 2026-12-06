@@ -2318,7 +2318,7 @@ async function makeFaceManifold(wasm, p, outerR, th, domeHeight) {
     const b=bounds(study.V);
     const solid=meshToManifold(wasm,study.V,study.F);
     p.studyWindows=study.windows;p.studyDomain=study.domain;p.studyCentralOpening=study.centralOpening;p.studyMount=study.mount;
-    p.studyFaceGaugeMm=study.nominalGauge;p.studyTrajectory=study.trajectory||null;
+    p.studyFaceGaugeMm=study.nominalGauge;p.studyTrajectory=study.trajectory||null;p.studyBodyDepthMm=b.dim[2];
     return {manifold:solid,outerR:Math.max(b.dim[0],b.dim[1])*.5,
       frameHalfW:b.dim[0]*.5,frameHalfH:b.dim[1]*.5,barR:study.nominalGauge*.5,
       domeHeight:b.dim[2],mount:study.mount,kind:study.trajectory?'ADN4-'+study.trajectory:study.domain==='longitudinal'?'ADN4-longitudinal-surface':'ADN4-shared-surface'};
@@ -3477,7 +3477,7 @@ function makeHoopEarringManifold(wasm, p){
     p.hoopHookRootAnchorMm=hookAnchor.slice();
     p.hoopHookInsertionTipMm=hookPath.tip.slice();
     p.hoopBodySpanMm=p.studyPlan?bodyAudit.bounds.dim[1]:BODY_SPAN_MM;
-    p.hoopBodyDepthMm=bandWidth;
+    p.hoopBodyDepthMm=p.studyPlan?bodyAudit.bounds.dim[2]:bandWidth;
     p.hoopClosureType='integratedFrenchHook';
     p.hoopBodyGeometry=generated.kind;
     p.hoopPairCount=2;
@@ -3547,10 +3547,11 @@ async function makeMeshManifoldEntry(wasm, inputParams){
     const unitDepth=xs.length?Math.max(...xs)-Math.min(...xs):0;
     const minimumClearGapMm=6;
     const pairSpacing=Math.max((p.hoopBodySpanMm||p.mainSize||26)+minimumClearGapMm,unitDepth+minimumClearGapMm);
-    ({V,F}=wearableNativeEarringPairMesh(unitConnectivity.V,unitConnectivity.F,pairSpacing));
-    p.hoopPairCenterSpacingMm=pairSpacing;
+    const pair=p.studyPlan?window.AGDP_MaterialArchitectonics.anatomicalPair(unitConnectivity.V,unitConnectivity.F,pairSpacing):wearableNativeEarringPairMesh(unitConnectivity.V,unitConnectivity.F,pairSpacing);
+    ({V,F}=pair);
+    p.hoopPairCenterSpacingMm=pair.centerSpacing||pairSpacing;
     p.hoopPairComponents=2;
-    p.hoopPairPresentation='leftNative_rightRotatedY180';
+    p.hoopPairPresentation=p.studyPlan?'sagittalReflectionX_sameFrontZ':'leftNative_rightRotatedY180';
   } else {
     ({ V, F } = manifoldToMeshHelper(manifold));
     try{ manifold.delete(); }catch(e){}

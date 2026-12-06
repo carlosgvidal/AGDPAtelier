@@ -43,3 +43,9 @@ Experimental public copy. Production files remain untouched; no quote, order or 
 - Open wrist cuff ellipse corrected from X×1.20/Y×0.85 to X×0.85/Y×1.20, with gap on +X (short axis). The ear cuff is not changed. Correction is in the actual mesh, not just the viewport.
 - Experimental status label no longer claims production readiness.
 - 360 raw body tests passed: 45 cuff coordinate comparisons, 45 finite earring mount locations, 270 unchanged body comparisons for the other six types. Run `node atelier-adn4/test-study06.cjs` with optional Study 05 source path for regression comparisons. The assembled hook, browser rendering, self-intersections and fabrication remain unverified.
+
+## Study 07 — volumetric bodies and anatomical pairing
+
+- Compact longitudinal bodies now use a rotating cross-sectional frame, locally rounded mass, asymmetric shoulder and differential depth. Expression controls bulk and torsion; functional root and vertical suspension neighborhoods damp rotation. Polar pendant bodies gain variable depth as well. No additive balls or radial harness. Annular geometry is unchanged.
+- The assembled earring unit is reflected across X=0 instead of rotating the second copy around Y. Y and Z are identical at corresponding vertices; winding reverses on the reflected unit. The pair is centered with at least 6 mm bounding-box separation. Frontal presentation preserves the shared face orientation.
+- 360 raw bodies audited; 45 mirrored body pairs passed winding, equal signed volume and spacing tests; 180 annular body meshes matched Study 06 exactly. Run `node atelier-adn4/test-study07.cjs` with optional Study 06 source. Full hook and other fitting unions, real wear, self-intersections, browser appearance and casting are not validated here. Body mass excludes fittings.

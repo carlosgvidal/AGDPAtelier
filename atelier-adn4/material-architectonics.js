@@ -28,7 +28,7 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
     });
     const blend=Array.from({length:3},(_,i)=>(i===modes.indexOf(mode)?1.1:.08)+freedom*r()*1.4);
     const total=blend.reduce((a,b)=>a+b,0), mix=Object.fromEntries(modes.map((m,i)=>[m,blend[i]/total]));
-    return {version:'AGDP-ADN-4-study.6',mode,family,symmetry,focus,silence,events,mix,expression,freedom,phase:r()*Math.PI*2,phase2:r()*Math.PI*2,contrast:.35+.65*r(),axialGain:.65+.35*r(),skew:.25+.65*r(),railProfile:sig.railProfile||'paired-bridge',voidProfile:sig.voidProfile||'shallow-slot'};
+    return {version:'AGDP-ADN-4-study.7',mode,family,symmetry,focus,silence,events,mix,expression,freedom,phase:r()*Math.PI*2,phase2:r()*Math.PI*2,contrast:.35+.65*r(),axialGain:.65+.35*r(),skew:.25+.65*r(),railProfile:sig.railProfile||'paired-bridge',voidProfile:sig.voidProfile||'shallow-slot'};
   }
   function field(g,u){
     const q=g.symmetry==='bilateral'?Math.min(u,1-u):u;
@@ -187,10 +187,29 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
         center=center*(1-fix)+fixedZ*fix;
         half=Math.max(half,1.45*smooth((u-.72)/.16));
       }
-      const y=sway+v*half,x=d.length*(u-.5);
-      const gauge=d.gauge+d.depth*(d.earring?.10+.16*expr:.18+.27*expr)*f.mass*(.65+.35*(1-v*v));
+      // Cross sections are volumes in a moving frame, not a displaced
+      // flat face. X stays monotone: each section is an injective map of
+      // (v, thickness), even when the section twists around its own axis.
+      const protect=d.mountU==null?0:smooth(1-Math.abs(u-d.mountU)/(d.mountReserve*1.45));
+      const endProtect=d.vertical?smooth((u-.72)/.17):0;
+      const lock=Math.max(protect,endProtect);
+      const activity=clamp(f.mass,0,1.4),shape=clamp(1-v*v,0,1);
+      const exponent=.55+.60*g.mix.tectonic;
+      const roundness=Math.pow(shape,exponent);
+      const size=d.earring?Math.min(d.depth,d.width*.65):Math.max(d.depth,d.width*.38);
+      const energy=.20+.80*expr;
+      const bulk=size*(.19+.48*energy)*(.45+.55*activity);
+      const offset=clamp(.40*f.edge+.19*Math.sin(2*Math.PI*u+g.phase2),-.45,.45);
+      const shoulder=Math.exp(-Math.pow((v-offset)/(.43+.20*g.mix.laminar),2))*roundness;
+      const relief=(bulk*(.42*roundness+.58*shoulder))*(1-.78*lock);
+      const ridge=size*energy*(.24*f.gesture+.20*f.twist)*v*shape*(1-lock);
+      const thick=d.gauge+relief;
       const rearRoot=mount*Math.max(0,1-v*v)*(.55+.55*expr);
-      const z=center+(outer?gauge*.5:-gauge*.5-rearRoot);
+      const zLocal=ridge+(outer?thick*.52:-thick*.48-rearRoot);
+      const angle=(.17+.88*expr)*(.66*f.twist+.34*Math.sin(2*Math.PI*u+g.phase2)*energy)*(1-lock);
+      const co=Math.cos(angle),si=Math.sin(angle),yy=v*half;
+      const y=sway+yy*co-zLocal*si,x=d.length*(u-.5);
+      const z=center+yy*si+zLocal*co;
       return d.vertical?[-y,x,z]:[x,y,z];
     }
     function vert(i,j,outer){
@@ -216,8 +235,12 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
         const fold=d.depth*(.18*f.gesture*(1-2*rho)+.11*a*Math.sin(Math.PI*rho));
         const quiet=d.depth*(.035+.13*g.mix.laminar)*g.expression*Math.cos(2*Math.PI*rho+phase)*radialFade;
         const centerZ=(shiftZ+fold)*(.22+.78*radialFade)+quiet;
-        const section=d.gauge+Math.min(d.depth*.58,d.depth*(.12+.35*g.expression)*a)*(.45+.55*radialFade);
-        const z=centerZ+(outer?1:-1)*section*.5;
+        // Polar pendants keep their opening, but develop a rounded body
+        // around the material track, with independent local mass and relief.
+        // Fade out at the central seam so the small cap remains coherent.
+        const section=d.gauge+radialFade*d.depth*(.22+.55*g.expression)*(.35+.65*clamp(a,0,1.5))*(.4+.6*Math.sin(Math.PI*rho));
+        const crest=d.depth*(.25+.65*g.expression)*radialFade*(.45*shift+.25*twist*Math.sin(Math.PI*rho)+.30*f.gesture*rho);
+        const z=centerZ+crest+(outer?1:-1)*section*.5;
         const id=V.length;V.push([x,y,z]);ids.set(key,id);return id;
       }
       const wear=o.type==='earCuff'?.60:o.type==='cuffBracelet'?.78:1;
@@ -271,14 +294,14 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
     if(!(radius>=4&&depth>0))throw Error('ADN4 invalid compact dimensions');
     const r=rng((p.seed||'AGDP')+'|compact-domain-v1'),expr=g.expression;
     const wall=Math.max(1.3,Number(p.minFeature)||0);
-    const gauge=Math.max(wall,Math.min(depth*.72,depth*(.42+.23*expr)));
+    const gauge=Math.max(wall,Math.min(depth*.83,depth*(.49+.25*expr)));
     if(o.type==='hoopEarring'){
       const length=2*radius*(.88+.10*r());
-      const width=Math.max(3.3,length*(.24+.16*r()));
+      const width=Math.max(3.3,length*(.22+.14*r()));
       const crescent=r()<.35+.40*expr;
       const bow=(r()<.5?-1:1)*(crescent?.16+.14*r():.025+.065*expr*r());
       const compact={ribbon:true,open:true,earring:true,vertical:true,length,width,depth,
-        gauge:Math.max(wall,Math.min(2.1,depth*(.38+.12*expr))),mountU:.92,
+        gauge:Math.max(wall,Math.min(1.85,depth*(.36+.10*expr))),mountU:.92,
         mountReserve:.24,mountHalfWidth:1.65,phase:r()*Math.PI*2,endShape:r(),
         bow,sag:(r()<.5?-1:1)*(.12+.32*expr),trajectory:crescent?'crescent':'folded-strip'};
       const mesh=build({...p,studyPlan:g},{type:o.type,innerD:length/Math.PI,width:Math.max(.5,width*.72),closed:false,opening:30,compact});
@@ -327,5 +350,17 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
     const bad=[...edges.values()].filter(e=>e[0]!==2||e[1]!==0).length,components=new Set(V.map((_,i)=>find(i))).size;
     return {ok:bad===0&&components===1&&vol>0&&degenerate===0&&V.every(v=>v.every(Number.isFinite)),bad,components,volume:vol,degenerate};
   }
-  return Object.freeze({plan,field,configure,build,buildCompact,audit});
+  // Reflect the complete assembled left unit in the sagittal plane X=0.
+  // A reflection has determinant -1; reversing triangle winding keeps
+  // the outward normal, signed volume and front (+Z) intact.
+  function anatomicalPair(unitV,unitF,centerSpacing){
+    let min=Infinity,max=-Infinity;
+    for(const v of unitV){min=Math.min(min,v[0]);max=Math.max(max,v[0]);}
+    const mid=(min+max)*.5,half=Math.max(centerSpacing,max-min+6)*.5;
+    const left=unitV.map(v=>[v[0]-mid-half,v[1],v[2]]);
+    const right=left.map(v=>[-v[0],v[1],v[2]]);
+    const n=left.length;
+    return {V:left.concat(right),F:unitF.map(f=>f.slice()).concat(unitF.map(f=>[f[0]+n,f[2]+n,f[1]+n])),centerSpacing:2*half};
+  }
+  return Object.freeze({plan,field,configure,build,buildCompact,audit,anatomicalPair});
 })();
