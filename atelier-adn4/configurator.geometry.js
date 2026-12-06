@@ -2311,6 +2311,18 @@ function makePlateFaceManifold(wasm, p, outerR, th){
 }
 
 async function makeFaceManifold(wasm, p, outerR, th, domeHeight) {
+  if(p.studyPlan&&['pendant','cufflinks','brooch','hoopEarring'].includes(p.type)){
+    const study=window.AGDP_MaterialArchitectonics.buildCompact(p,{type:p.type,outerR,depth:th});
+    const check=window.AGDP_MaterialArchitectonics.audit(study);
+    if(!check.ok)throw Error('ADN4 compact topology rejected: '+JSON.stringify(check));
+    const b=bounds(study.V);
+    const solid=meshToManifold(wasm,study.V,study.F);
+    p.studyWindows=study.windows;p.studyDomain='compact';p.studyCentralOpening=study.centralOpening;
+    p.studyFaceGaugeMm=study.nominalGauge;
+    return {manifold:solid,outerR:Math.max(b.dim[0],b.dim[1])*.5,
+      frameHalfW:b.dim[0]*.5,frameHalfH:b.dim[1]*.5,barR:study.nominalGauge*.5,
+      domeHeight:b.dim[2],kind:'ADN4-shared-surface'};
+  }
   const fw=p.featureWeights||{};
   const baseRng = window.SeededVariation.createGenerator(String(p.seed||'AGDP')+'|'+String(p.type||'piece')+'|face-base-type-v2');
   const collection=p.collectionDNA||null;
@@ -2569,7 +2581,7 @@ function agdpConformalRearHarness(wasm,face,opts={}){
   const branchR=Math.max(minFeature*.90,Math.min(span*.060,1.8));
   const parts=[sphereAt(wasm,joint,branchR*1.55,32)];
   for(const anchor of anchors){
-    const embedded=[anchor[0],anchor[1],anchor[2]+Math.max(.85,minFeature*1.20)];
+    const embedded=[anchor[0],anchor[1],anchor[2]+Math.max(.65,minFeature*.85)];
     parts.push(cylinderBetween(wasm,joint,embedded,branchR,32));
     parts.push(sphereAt(wasm,embedded,branchR*1.12,24));
   }
@@ -2621,7 +2633,9 @@ async function makeCufflinksManifold(wasm, p) {
     featureWeights:Object.freeze(Object.assign({},p.featureWeights||{},{vessel:Math.min((p.featureWeights&&p.featureWeights.vessel)||0,0.15)}))
   });
   // The face belongs to the shared morphological family, not a compulsory medallion.
-  const generated=await makeFaceManifold(wasm,Object.assign({},crownParams,{type:'cufflinks',asymmetry:p.asymmetry,featureWeights:p.featureWeights}),outerR,th,Math.max(th*.95,outerR*.68));
+  const faceParams=Object.assign({},crownParams,{type:'cufflinks',asymmetry:p.asymmetry,featureWeights:p.featureWeights});
+  const generated=await makeFaceManifold(wasm,faceParams,outerR,th,Math.max(th*.95,outerR*.68));
+  if(faceParams.studyDomain)for(const key of ['studyWindows','studyDomain','studyCentralOpening','studyFaceGaugeMm'])p[key]=faceParams[key];
   const crown=generated.manifold;
   p.cufflinkFaceFamily=generated.kind;
 
@@ -2739,7 +2753,7 @@ async function makeCufflinksManifold(wasm, p) {
   }
   addFinding(structuralParts);
 
-  if(featureIntensity(p,'interweave')>.58){
+  if(!p.studyPlan&&featureIntensity(p,'interweave')>.58){
     const spokeR=Math.max(minFeature*.72,th*.11);
     structuralParts.push(cylinderBetween(wasm,[0,0,rearFaceZ+minFeature*.2],[r*.72,0,rearFaceZ+minFeature*.2],spokeR,24));
   }
@@ -2748,7 +2762,7 @@ async function makeCufflinksManifold(wasm, p) {
 
   /* Optional mutations are embedded deeply into the front skin. If a boolean
      does not remain closed, only that optional addition is discarded. */
-  if(p.mutation&&p.mutation.active){
+  if(!p.studyPlan&&p.mutation&&p.mutation.active){
     const baseMesh=manifoldToMesh(unit);
     const frontVerts=baseMesh.V.filter(v=>v[2]>th*.05);
     const pool=frontVerts.length?frontVerts:baseMesh.V;
@@ -3078,7 +3092,7 @@ async function makeBroochClipManifold(wasm,p){
 
   // Preserve the v28 hypertrophy behavior and seed namespace. It remains
   // confined to the visible face and does not alter the mechanism dimensions.
-  if(p.mutation&&p.mutation.active&&p.mutation.mode==='hypertrophy'){
+  if(!p.studyPlan&&p.mutation&&p.mutation.active&&p.mutation.mode==='hypertrophy'){
     const sv=p.mutation.severity;
     const hRng=window.SeededVariation.createGenerator(String(p.seed||'AGDP')+'|brooch-clip-hypertrophy');
     const fx=(hRng()*2-1)*faceW*.28;
@@ -3369,7 +3383,9 @@ function makeHoopEarringManifold(wasm, p){
       holes:Math.min(2,p.holes||0), railCount:Math.min(2,p.railCount||0),
       nodes:0, rivets:0, screws:0, crown:false, spikes:0, opening:0
     });
-    const generated=await makeFaceManifold(wasm,Object.assign({},ringParams,{type:'hoopEarring'}),outerR,bandWidth,Math.max(bandWidth*.95,outerR*.67));
+    const faceParams=Object.assign({},ringParams,{type:'hoopEarring'});
+    const generated=await makeFaceManifold(wasm,faceParams,outerR,bandWidth,Math.max(bandWidth*.95,outerR*.67));
+    if(faceParams.studyDomain)for(const key of ['studyWindows','studyDomain','studyCentralOpening','studyFaceGaugeMm'])p[key]=faceParams[key];
     let bodyManifold=generated.manifold;
     const bodyMesh=manifoldToMesh(bodyManifold);
     const bodyAudit=validate(bodyMesh.V,bodyMesh.F,{type:'earring-body',minFeature:p.minFeature||.8,printProfile:p.printProfile||'silverPolished'});

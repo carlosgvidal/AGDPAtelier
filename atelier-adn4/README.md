@@ -24,3 +24,9 @@ Experimental public copy. Production files remain untouched; no quote, order or 
 - Annular apertures use a continuous curved profile with independent taper and drift, physical length/width proportions, local activity, conservative edge reserves, and adaptive sampling. No triangular/diamond template in this constructor.
 - Compact face builders retain their construction methods; family selection now admits all five families, expression scales surface weights, and axial deformation increases with expression. Their aperture geometry is not fully replaced.
 - 360 raw annular topology tests passed; reproducible with `node atelier-adn4/test-study03.cjs`. No browser/WASM, self-intersection or fabrication certification.
+
+## Study 04 — shared material surface across all typologies
+
+- Annular and compact geometry now use the exact same seeded event fields, expression/freedom continuum, continuous aperture planner, conforming mesh and edge construction. Annular coordinates are retained; compact coordinates map the material strip into a varying polar surface, with an optional central opening or a shared-vertex central closure, independent contour and differential thickness/axial deformation.
+- Pendant, brooch, cufflink and earring bodies bypass the old plate/dome/vessel/hoop family picker. No legacy additive hypertrophy or cufflink front spoke on study bodies. Existing suspension bail, rear harness, fixed cufflink post, brooch clip and earring hook builders remain; their actual boolean contact gates remain active.
+- 360 raw mesh topology tests passed across eight typologies, 45 cases each; deterministic regeneration checks also passed. Run `node atelier-adn4/test-study04.cjs`. Tests cover bodies only for compact types; no browser/WASM or joined finding validation performed. Actual thickness, self-intersection, ergonomic fit and casting remain unverified.

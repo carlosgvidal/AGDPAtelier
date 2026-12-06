@@ -28,7 +28,7 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
     });
     const blend=Array.from({length:3},(_,i)=>(i===modes.indexOf(mode)?1.1:.08)+freedom*r()*1.4);
     const total=blend.reduce((a,b)=>a+b,0), mix=Object.fromEntries(modes.map((m,i)=>[m,blend[i]/total]));
-    return {version:'AGDP-ADN-4-study.3',mode,family,symmetry,focus,silence,events,mix,expression,freedom,phase:r()*Math.PI*2,phase2:r()*Math.PI*2,contrast:.35+.65*r(),axialGain:.65+.35*r(),skew:.25+.65*r(),railProfile:sig.railProfile||'paired-bridge',voidProfile:sig.voidProfile||'shallow-slot'};
+    return {version:'AGDP-ADN-4-study.4',mode,family,symmetry,focus,silence,events,mix,expression,freedom,phase:r()*Math.PI*2,phase2:r()*Math.PI*2,contrast:.35+.65*r(),axialGain:.65+.35*r(),skew:.25+.65*r(),railProfile:sig.railProfile||'paired-bridge',voidProfile:sig.voidProfile||'shallow-slot'};
   }
   function field(g,u){
     const q=g.symmetry==='bilateral'?Math.min(u,1-u):u;
@@ -67,10 +67,13 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
     x.sideRelief=(Number(p.sideRelief)||0)*(.15+.85*g.expression);
     return x;
   }
+  // Both annular and compact domains use this exact field, aperture planner,
+  // conforming grid and boundary stitching. Only the coordinate map changes.
   // Conforming circumferential mesh. Aperture borders are explicit curves,
   // not a bitmap of deleted grid cells. Every surface shares its boundary IDs.
   function build(p,o){
-    const g=p.studyPlan||plan(p),R=Number(o.innerD)/2,W=Number(o.width),closed=!!o.closed;
+    const g=p.studyPlan||plan(p),compact=!!o.compact;
+    const R=Number(o.innerD)/2,W=Number(o.width),closed=!!o.closed;
     if(!(R>0&&W>0))throw Error('ADN4 invalid dimensions');
     const n=Math.max(180,Math.min(320,Math.round(p.segments||240))), per=10;
     const arc=closed?2*Math.PI:2*Math.PI-clamp(Number(o.opening)||45,10,180)*Math.PI/180;
@@ -94,7 +97,7 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
       return true;
     }
     const budget=expression<.16?0:Math.floor((.7+expression*5.8+g.mix.reticular*2.0)*(.55+.65*r()));
-    const maxWindows=Math.min(o.type==='earCuff'?4:8,budget);
+    const maxWindows=Math.min(o.type==='earCuff'?4:compact&&o.type==='cufflinks'?4:compact?6:8,budget);
     const coverageLimit=.07+.40*expression;
     let coverage=0;
     const candidates=[];
@@ -167,6 +170,26 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
       const u=columns[i],t=-arc/2+arc*u,v=levels[i][j],f=field(g,u);
       const edge=closed?1:smooth(Math.min(u,1-u)*10);
       const a=f.mass*edge,shift=f.axial*edge,twist=f.twist*edge;
+      if(compact){
+        // Map the same material strip onto an inward-facing polar surface.
+        // Both skins use the same XY coordinates; thickness and displacement
+        // are independent fields. Central closure is optional, not a preset.
+        const d=o.compact,rho=(1-v)*.5,angle=t;
+        const phase=g.symmetry==='bilateral'?0:d.phase;
+        const wave=.62*Math.cos(2*angle+phase)+.38*Math.cos(3*angle-phase*.7);
+        const outline=1+d.outline*(.60*wave+.32*a-.18*f.gesture);
+        const r0=d.inner*(1+(d.open?.20*g.expression*f.edge:0));
+        const radial=r0+(d.radius*outline-r0)*rho;
+        const x=radial*Math.cos(angle)*d.sx,y=radial*Math.sin(angle)*d.sy;
+        const radialFade=smooth(rho);
+        const shiftZ=d.depth*(.37*g.axialGain*shift+.16*twist*(2*rho-1)+.10*f.edge*(rho*rho-.3));
+        const fold=d.depth*(.18*f.gesture*(1-2*rho)+.11*a*Math.sin(Math.PI*rho));
+        const quiet=d.depth*(.035+.13*g.mix.laminar)*g.expression*Math.cos(2*Math.PI*rho+phase)*radialFade;
+        const centerZ=(shiftZ+fold)*(.22+.78*radialFade)+quiet;
+        const section=d.gauge+Math.min(d.depth*.58,d.depth*(.12+.35*g.expression)*a)*(.45+.55*radialFade);
+        const z=centerZ+(outer?1:-1)*section*.5;
+        const id=V.length;V.push([x,y,z]);ids.set(key,id);return id;
+      }
       const wear=o.type==='earCuff'?.60:o.type==='cuffBracelet'?.78:1;
       const widen=.22+.22*g.expression+.12*g.mix.laminar;
       const width=1+widen*clamp(a,0,1.35);
@@ -193,10 +216,48 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
       q(a,b,c,d);q(A,D,C,B);
       if(!solid(i,j-1))q(a,A,B,b);
       if(!solid(i+1,j))q(b,B,C,c);
-      if(!solid(i,j+1))q(c,C,D,d);
+      if(!solid(i,j+1)&&!(compact&&!o.compact.open&&j===m-1))q(c,C,D,d);
       if(!solid(i-1,j))q(d,D,A,a);
     }
-    return {V,F,plan:g,windows:windows.length,wall,apertureMethod:'continuous-surface-v3',apertureCoverage:coverage};
+    if(compact&&!o.compact.open){
+      // Cap the small central domain without a seam, an overlay plate or a
+      // Boolean union. The perimeter of each cap is shared with the skin.
+      const front=V.length;V.push([0,0,o.compact.gauge*.5]);
+      const rear=V.length;V.push([0,0,-o.compact.gauge*.5]);
+      for(let i=0;i<num;i++){
+        F.push([vert(i,m,1),vert(i+1,m,1),front]);
+        F.push([vert(i+1,m,0),vert(i,m,0),rear]);
+      }
+    }
+    return {V,F,plan:g,windows:windows.length,wall,apertureMethod:'continuous-surface-v3',apertureCoverage:coverage,
+      domain:compact?'compact':'annular',centralOpening:compact?o.compact.open:false,
+      nominalGauge:compact?o.compact.gauge:wall};
+  }
+  function buildCompact(p,o){
+    const g=p.studyPlan||plan(p),radius=Number(o.outerR),depth=Number(o.depth);
+    if(!(radius>=4&&depth>0))throw Error('ADN4 invalid compact dimensions');
+    const r=rng((p.seed||'AGDP')+'|compact-domain-v1'),expr=g.expression;
+    const wall=Math.max(1.3,Number(p.minFeature)||0);
+    const gauge=Math.max(wall,Math.min(depth*.72,depth*(.42+.23*expr)));
+    // An expressive continuum of filled, pierced and open bodies. Small
+    // pieces preserve contact area for their functional rear fittings.
+    const openChance=(.12+.50*g.mix.reticular+.30*g.mix.laminar)*(.25+.75*expr);
+    const open=expr>.22&&r()<openChance&&radius>=5.5;
+    const inner=open?Math.min(radius-2.7*wall,radius*(.19+.36*r())):radius*(.11+.05*r());
+    const shape=.035+.19*expr*g.freedom;
+    const aspect=1+(.09+.31*g.freedom)*(.30+.70*expr)*r();
+    const sx=r()<.5?aspect:1/aspect,sy=1/sx;
+    const compact={radius,depth,gauge,open,inner:Math.max(radius*.08,inner),
+      outline:shape,sx,sy,phase:r()*Math.PI*2};
+    // Reserve aperture margins in the worst local radial span, not just in
+    // the nominal silhouette. A narrower region simply omits the opening.
+    const usable=Math.max(.5,(radius*(1-shape*.8)-compact.inner*(1+.20*expr))*Math.min(sx,sy));
+    const mean=(radius+compact.inner)*.5*Math.min(sx,sy);
+    const mesh=build({...p,studyPlan:g},{type:o.type,innerD:2*mean,width:usable,closed:true,compact});
+    // Fit within the chosen display envelope without stretching the mesh.
+    // A single positive XY scale preserves the profile and directional cut.
+    // Do not reduce below nominal: dimensions are a reference envelope.
+    return mesh;
   }
   function audit(mesh){
     const {V,F}=mesh, edges=new Map(),parent=V.map((_,i)=>i);
@@ -211,5 +272,5 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
     const bad=[...edges.values()].filter(e=>e[0]!==2||e[1]!==0).length,components=new Set(V.map((_,i)=>find(i))).size;
     return {ok:bad===0&&components===1&&vol>0&&degenerate===0&&V.every(v=>v.every(Number.isFinite)),bad,components,volume:vol,degenerate};
   }
-  return Object.freeze({plan,field,configure,build,audit});
+  return Object.freeze({plan,field,configure,build,buildCompact,audit});
 })();
