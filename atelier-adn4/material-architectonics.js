@@ -28,7 +28,7 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
     });
     const blend=Array.from({length:3},(_,i)=>(i===modes.indexOf(mode)?1.1:.08)+freedom*r()*1.4);
     const total=blend.reduce((a,b)=>a+b,0), mix=Object.fromEntries(modes.map((m,i)=>[m,blend[i]/total]));
-    return {version:'AGDP-ADN-4-study.4',mode,family,symmetry,focus,silence,events,mix,expression,freedom,phase:r()*Math.PI*2,phase2:r()*Math.PI*2,contrast:.35+.65*r(),axialGain:.65+.35*r(),skew:.25+.65*r(),railProfile:sig.railProfile||'paired-bridge',voidProfile:sig.voidProfile||'shallow-slot'};
+    return {version:'AGDP-ADN-4-study.5',mode,family,symmetry,focus,silence,events,mix,expression,freedom,phase:r()*Math.PI*2,phase2:r()*Math.PI*2,contrast:.35+.65*r(),axialGain:.65+.35*r(),skew:.25+.65*r(),railProfile:sig.railProfile||'paired-bridge',voidProfile:sig.voidProfile||'shallow-slot'};
   }
   function field(g,u){
     const q=g.symmetry==='bilateral'?Math.min(u,1-u):u;
@@ -78,20 +78,22 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
     const n=Math.max(180,Math.min(320,Math.round(p.segments||240))), per=10;
     const arc=closed?2*Math.PI:2*Math.PI-clamp(Number(o.opening)||45,10,180)*Math.PI/180;
     const wall=Math.max(1.3,Number(p.minFeature)||0),rail=Math.max(wall,1.3);
-    const span=Math.max(0,1-2*rail/W), minU=Math.max(.018,rail/(R*arc));
+    const span=Math.max(0,1-2*rail/W), minU=Math.max(.018,rail/(o.compact?.ribbon?o.compact.length:R*arc));
     const r=rng((p.seed||'AGDP')+'|apertures-v3'), windows=[];
     const expression=g.expression, freedom=g.freedom;
-    const length=R*arc;
+    const length=o.compact?.ribbon?o.compact.length:R*arc;
     // Apertures are derived from local activity and physical surface dimensions.
     // Continuous exponents and drift replace a catalogue of named polygons.
     function add(c,h,scale,offset,power,bend,taper,mirror=false){
       const a=c-h,b=c+h;
       if(a<minU||b>1-minU||b-a<Math.max(.009,1.25/length)||span*W<.65)return false;
       if(windows.some(w=>a<w.b+minU&&b>w.a-minU))return false;
+      const protectedMount=(aa,bb)=>o.compact?.mountU!=null&&aa<o.compact.mountU+o.compact.mountReserve&&bb>o.compact.mountU-o.compact.mountReserve;
+      if(protectedMount(a,b))return false;
       const w={a,b,scale,offset,power,bend,taper};
       if(mirror){
         const ma=1-b,mb=1-a;
-        if(ma<b+minU||windows.some(w=>ma<w.b+minU&&mb>w.a-minU))return false;
+        if(ma<b+minU||protectedMount(ma,mb)||windows.some(w=>ma<w.b+minU&&mb>w.a-minU))return false;
         windows.push(w,{a:ma,b:mb,scale,offset,power,bend:-bend,taper:-taper});
       }else windows.push(w);
       return true;
@@ -119,7 +121,7 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
       const power=.32+.30*r(); // flatter slits through rounded organic openings
       const offset=(r()-.5)*1.1*freedom;
       const bend=(r()-.5)*1.45*freedom*expression,taper=(r()-.5)*.85*freedom;
-      const mirror=g.symmetry==='bilateral';
+      const mirror=g.symmetry==='bilateral'&&!o.compact?.ribbon;
       if(windows.length+(mirror?2:1)>maxWindows||coverage+2*half*(mirror?2:1)>coverageLimit)continue;
       if(add(c,half,scale,offset,power,bend,taper,mirror))coverage+=2*half*(mirror?2:1);
     }
@@ -164,12 +166,28 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
         else v.push(hi+(1-hi)*(j-2*per)/per);
       }return v;
     });
+    function ribbonPoint(u,v,outer){
+      const d=o.compact,f=field(g,u),expr=g.expression;
+      const taper=.28+.72*smooth(Math.min(u,1-u)/(.055+.065*d.endShape));
+      const rhythm=.84+.16*Math.cos(2*Math.PI*u+d.phase)+.22*expr*f.mass;
+      let half=d.width*.5*taper*rhythm;
+      const mount=d.mountU==null?0:smooth(1-Math.abs(u-d.mountU)/d.mountReserve);
+      if(mount>0)half=Math.max(half,d.mountHalfWidth*mount);
+      const sway=d.width*(.12*Math.sin(2*Math.PI*u+d.phase)+.15*expr*Math.sin(3*Math.PI*u+d.phase*.7)+.22*f.edge);
+      const y=sway+v*half,x=d.length*(u-.5);
+      const center=d.depth*(.48*f.axial+.19*f.twist*v+.16*f.gesture*(1-v*v)+.14*expr*Math.sin(2*Math.PI*u+d.phase)*v);
+      const gauge=d.gauge+d.depth*(.18+.27*expr)*f.mass*(.65+.35*(1-v*v));
+      const rearRoot=mount*Math.max(0,1-v*v)*(.55+.55*expr);
+      const z=center+(outer?gauge*.5:-gauge*.5-rearRoot);
+      return d.vertical?[-y,x,z]:[x,y,z];
+    }
     function vert(i,j,outer){
       if(closed)i=(i+num)%num;
       const key=i+':'+j+':'+outer;if(ids.has(key))return ids.get(key);
       const u=columns[i],t=-arc/2+arc*u,v=levels[i][j],f=field(g,u);
       const edge=closed?1:smooth(Math.min(u,1-u)*10);
       const a=f.mass*edge,shift=f.axial*edge,twist=f.twist*edge;
+      if(compact&&o.compact.ribbon){const id=V.length;V.push(ribbonPoint(u,v,outer));ids.set(key,id);return id;}
       if(compact){
         // Map the same material strip onto an inward-facing polar surface.
         // Both skins use the same XY coordinates; thickness and displacement
@@ -216,10 +234,10 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
       q(a,b,c,d);q(A,D,C,B);
       if(!solid(i,j-1))q(a,A,B,b);
       if(!solid(i+1,j))q(b,B,C,c);
-      if(!solid(i,j+1)&&!(compact&&!o.compact.open&&j===m-1))q(c,C,D,d);
+      if(!solid(i,j+1)&&!(compact&&!o.compact.ribbon&&!o.compact.open&&j===m-1))q(c,C,D,d);
       if(!solid(i-1,j))q(d,D,A,a);
     }
-    if(compact&&!o.compact.open){
+    if(compact&&!o.compact.ribbon&&!o.compact.open){
       // Cap the small central domain without a seam, an overlay plate or a
       // Boolean union. The perimeter of each cap is shared with the skin.
       const front=V.length;V.push([0,0,o.compact.gauge*.5]);
@@ -230,7 +248,8 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
       }
     }
     return {V,F,plan:g,windows:windows.length,wall,apertureMethod:'continuous-surface-v3',apertureCoverage:coverage,
-      domain:compact?'compact':'annular',centralOpening:compact?o.compact.open:false,
+      domain:compact?(o.compact.ribbon?'longitudinal':'compact'):'annular',centralOpening:compact&&!o.compact.ribbon?o.compact.open:false,
+      mount:compact&&o.compact.ribbon&&o.compact.mountU!=null?ribbonPoint(o.compact.mountU,0,0):null,
       nominalGauge:compact?o.compact.gauge:wall};
   }
   function buildCompact(p,o){
@@ -239,6 +258,15 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
     const r=rng((p.seed||'AGDP')+'|compact-domain-v1'),expr=g.expression;
     const wall=Math.max(1.3,Number(p.minFeature)||0);
     const gauge=Math.max(wall,Math.min(depth*.72,depth*(.42+.23*expr)));
+    const ribbon=o.type==='brooch'||o.type==='cufflinks'||(o.type==='pendant'&&r()<.83);
+    if(ribbon){
+      const length=o.type==='brooch'?Number(o.targetW)||26:radius*2;
+      const width=o.type==='brooch'?Math.min(Number(o.targetH)||20,length*(.32+.38*r())):o.type==='cufflinks'?length*(.64+.19*r()):length*(.31+.36*r());
+      const mountU=o.type==='brooch'?.26:o.type==='cufflinks'?.5:null;
+      const mountReserve=mountU==null?0:Math.min(.23,(o.type==='brooch'?4.3:3.2)/length);
+      const compact={ribbon:true,open:true,length,width,depth,gauge,vertical:o.type==='pendant',mountU,mountReserve,mountHalfWidth:o.type==='brooch'?3.9:3.1,phase:r()*Math.PI*2,endShape:r()};
+      return build({...p,studyPlan:g},{type:o.type,innerD:length/Math.PI,width:Math.max(.5,width*.72),closed:false,opening:30,compact});
+    }
     // An expressive continuum of filled, pierced and open bodies. Small
     // pieces preserve contact area for their functional rear fittings.
     const openChance=(.12+.50*g.mix.reticular+.30*g.mix.laminar)*(.25+.75*expr);
