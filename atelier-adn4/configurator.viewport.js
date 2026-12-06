@@ -381,8 +381,8 @@ const AGDP_PRESENTATION_VIEWS=Object.freeze({
   hoopEarring:Object.freeze({
     // Presentation-only: rotate the complete native pair 90 degrees around Y
     // and add 1.4 framing space relative to the canvas.
-    objectEulerDeg:[0,90,0],
-    cameraDirection:[0,0,1],
+    objectEulerDeg:[0,0,0],
+    cameraDirection:[0.30,0.12,0.946],
     framing:1.4
   }),
   default:Object.freeze({
@@ -884,9 +884,7 @@ window.AGDP_setRenderMesh = function(nextMesh){
   const type=_normalizedPresentationType(nextMesh);
   const strictNativeEarring=_isStrictNativeEarring(nextMesh);
   let earringPairSeparation=null;
-  if(strictNativeEarring){
-    earringPairSeparation=_separateEarringPairForY90(geometry);
-  }else if(type==='cufflinks'){
+  if(!strictNativeEarring&&type==='cufflinks'){
     // Preserve the incoming mesh pose and move each complete cufflink only
     // along X, reducing the centre-to-centre separation by exactly 15%.
     _arrangePairedComponents(geometry,{pairSpacingScale:.85});
@@ -912,9 +910,9 @@ window.AGDP_setRenderMesh = function(nextMesh){
     ? AGDP_PRESENTATION_VIEWS.hoopEarring
     : _presentationViewFor(nextMesh);
   if(strictNativeEarring){
-    // Earring geometry remains untouched. Only the Three.js display object is
-    // rotated for presentation; no vertex, face, pair-spacing or scale edit.
-    const objectEuler=_degToRad3(presentation.objectEulerDeg||[0,90,0]);
+    // Native pair stays separated along X; a three-quarter camera reveals
+    // both the open ribbon and sagittal hook without a mesh transform.
+    const objectEuler=_degToRad3(presentation.objectEulerDeg||[0,0,0]);
     _mesh3d.position.set(0,0,0);
     _mesh3d.rotation.set(objectEuler[0],objectEuler[1],objectEuler[2],'XYZ');
     _mesh3d.scale.set(1,1,1);

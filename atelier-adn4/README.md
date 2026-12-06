@@ -36,3 +36,10 @@ Experimental public copy. Production files remain untouched; no quote, order or 
 - Longitudinal material surfaces use the same conforming cut planner and expression fields as the rings, with variable taper, width, curvature, axial deformation and a non-radial coordinate map. Pendant selects this domain most of the time; brooch and cufflink use it with a protected local root region. Brooch no longer stretches every surface to a fixed rectangle.
 - Brooch and cufflink study paths omit the radial harness; the rear surface has an integrated local thickening and reserved aperture-free root. The existing cantilever or fixed post joins that region directly, with actual Boolean overlap and connectivity gates retained. No legacy radial harness fallback on study paths.
 - 360 raw body mesh tests passed, including 90 finite mount locations; 41/45 pendants used the longitudinal domain. Run `node atelier-adn4/test-study05.cjs`. The new functional unions, actual mount overlap, clearance, browser and fabrication remain untested in this run.
+
+## Study 06 — open earring trajectories and anatomical cuff axis
+
+- Earrings bypass the polar face entirely: all use an open longitudinal ribbon with either a folded-strip or crescent trajectory. The same expression field and organic cuts remain; a stabilized local upper section reserves material for the existing sagittal hook. The rendered pair retains X spacing with a three-quarter camera instead of rotating 90 degrees. Hook union and overlap validation gates retained.
+- Open wrist cuff ellipse corrected from X×1.20/Y×0.85 to X×0.85/Y×1.20, with gap on +X (short axis). The ear cuff is not changed. Correction is in the actual mesh, not just the viewport.
+- Experimental status label no longer claims production readiness.
+- 360 raw body tests passed: 45 cuff coordinate comparisons, 45 finite earring mount locations, 270 unchanged body comparisons for the other six types. Run `node atelier-adn4/test-study06.cjs` with optional Study 05 source path for regression comparisons. The assembled hook, browser rendering, self-intersections and fabrication remain unverified.

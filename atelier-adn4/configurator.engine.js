@@ -1,5 +1,5 @@
 'use strict';
-const AGDP_APP_VERSION='0.205-ADN4-study.5';
+const AGDP_APP_VERSION='0.205-ADN4-study.6';
 window.AGDP_APP_VERSION=AGDP_APP_VERSION;
 window.addEventListener('error',function(e){
   const statusWrap=document.getElementById('agdpStatusWrap');
@@ -371,7 +371,7 @@ const SurfaceTopologyProfiles=Object.freeze({
   // an identical compactFace/radial domain, distinguished mainly by a
   // slightly lower relief ceiling (the body sits on a thin ring, not a
   // thick band, so very deep relief risks visually overwhelming the hoop).
-  hoopEarring:Object.freeze({domain:'compactFace',u:'radial',v:'contour',closed:true,flow:'radial',relief:.88,voids:.55,rails:.50,nodes:.90,edgeReserve:.14})
+  hoopEarring:Object.freeze({domain:'openTrajectory',u:'length',v:'width',closed:false,flow:'longitudinal',relief:.88,voids:.55,rails:.50,nodes:.90,edgeReserve:.14})
 });
 function surfaceTopologyProfile(type){
   return SurfaceTopologyProfiles[type]||SurfaceTopologyProfiles.ring;

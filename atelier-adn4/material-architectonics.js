@@ -28,7 +28,7 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
     });
     const blend=Array.from({length:3},(_,i)=>(i===modes.indexOf(mode)?1.1:.08)+freedom*r()*1.4);
     const total=blend.reduce((a,b)=>a+b,0), mix=Object.fromEntries(modes.map((m,i)=>[m,blend[i]/total]));
-    return {version:'AGDP-ADN-4-study.5',mode,family,symmetry,focus,silence,events,mix,expression,freedom,phase:r()*Math.PI*2,phase2:r()*Math.PI*2,contrast:.35+.65*r(),axialGain:.65+.35*r(),skew:.25+.65*r(),railProfile:sig.railProfile||'paired-bridge',voidProfile:sig.voidProfile||'shallow-slot'};
+    return {version:'AGDP-ADN-4-study.6',mode,family,symmetry,focus,silence,events,mix,expression,freedom,phase:r()*Math.PI*2,phase2:r()*Math.PI*2,contrast:.35+.65*r(),axialGain:.65+.35*r(),skew:.25+.65*r(),railProfile:sig.railProfile||'paired-bridge',voidProfile:sig.voidProfile||'shallow-slot'};
   }
   function field(g,u){
     const q=g.symmetry==='bilateral'?Math.min(u,1-u):u;
@@ -173,10 +173,22 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
       let half=d.width*.5*taper*rhythm;
       const mount=d.mountU==null?0:smooth(1-Math.abs(u-d.mountU)/d.mountReserve);
       if(mount>0)half=Math.max(half,d.mountHalfWidth*mount);
-      const sway=d.width*(.12*Math.sin(2*Math.PI*u+d.phase)+.15*expr*Math.sin(3*Math.PI*u+d.phase*.7)+.22*f.edge);
+      let sway=d.width*(.12*Math.sin(2*Math.PI*u+d.phase)+.15*expr*Math.sin(3*Math.PI*u+d.phase*.7)+.22*f.edge);
+      let center=d.depth*(.48*f.axial+.19*f.twist*v+.16*f.gesture*(1-v*v)+.14*expr*Math.sin(2*Math.PI*u+d.phase)*v);
+      if(d.earring){
+        // Open trajectory regimes: folded strip and bowed crescent.
+        const bow=Math.sin(Math.PI*u);
+        sway+=d.length*d.bow*bow;
+        center+=d.depth*d.sag*bow*(.75+.25*v);
+        const fix=smooth((u-.68)/.20),q=d.mountU,ff=field(g,q);
+        const fixedSway=d.width*(.12*Math.sin(2*Math.PI*q+d.phase)+.15*expr*Math.sin(3*Math.PI*q+d.phase*.7)+.22*ff.edge)+d.length*d.bow*Math.sin(Math.PI*q);
+        const fixedZ=d.depth*(.48*ff.axial+.16*ff.gesture*(1-v*v)+d.sag*Math.sin(Math.PI*q)*.75);
+        sway=sway*(1-fix)+fixedSway*fix;
+        center=center*(1-fix)+fixedZ*fix;
+        half=Math.max(half,1.45*smooth((u-.72)/.16));
+      }
       const y=sway+v*half,x=d.length*(u-.5);
-      const center=d.depth*(.48*f.axial+.19*f.twist*v+.16*f.gesture*(1-v*v)+.14*expr*Math.sin(2*Math.PI*u+d.phase)*v);
-      const gauge=d.gauge+d.depth*(.18+.27*expr)*f.mass*(.65+.35*(1-v*v));
+      const gauge=d.gauge+d.depth*(d.earring?.10+.16*expr:.18+.27*expr)*f.mass*(.65+.35*(1-v*v));
       const rearRoot=mount*Math.max(0,1-v*v)*(.55+.55*expr);
       const z=center+(outer?gauge*.5:-gauge*.5-rearRoot);
       return d.vertical?[-y,x,z]:[x,y,z];
@@ -222,7 +234,9 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
       const delta=wall*(.035+(.55+.80*g.expression)*a+.25*f.gesture*(1-v*v)+memory-localFacet+skew);
       const ri=R+comfort,ro=ri+Math.max(wall,wall+delta);
       let x=(outer?ro:ri)*Math.cos(t),y=(outer?ro:ri)*Math.sin(t);
-      if(o.type==='cuffBracelet'){x*=1.20;y*=.85;}
+      // The opening is centered on +X, the short anteroposterior axis.
+      // The long mediolateral wrist axis is Y, as in the original builder.
+      if(o.type==='cuffBracelet'){x*=.85;y*=1.20;}
       const id=V.length;V.push([x,y,z]);ids.set(key,id);return id;
     }
     function q(a,b,c,d){F.push([a,b,c],[a,c,d]);}
@@ -258,6 +272,19 @@ window.AGDP_MaterialArchitectonics = (function materialArchitectonics(){
     const r=rng((p.seed||'AGDP')+'|compact-domain-v1'),expr=g.expression;
     const wall=Math.max(1.3,Number(p.minFeature)||0);
     const gauge=Math.max(wall,Math.min(depth*.72,depth*(.42+.23*expr)));
+    if(o.type==='hoopEarring'){
+      const length=2*radius*(.88+.10*r());
+      const width=Math.max(3.3,length*(.24+.16*r()));
+      const crescent=r()<.35+.40*expr;
+      const bow=(r()<.5?-1:1)*(crescent?.16+.14*r():.025+.065*expr*r());
+      const compact={ribbon:true,open:true,earring:true,vertical:true,length,width,depth,
+        gauge:Math.max(wall,Math.min(2.1,depth*(.38+.12*expr))),mountU:.92,
+        mountReserve:.24,mountHalfWidth:1.65,phase:r()*Math.PI*2,endShape:r(),
+        bow,sag:(r()<.5?-1:1)*(.12+.32*expr),trajectory:crescent?'crescent':'folded-strip'};
+      const mesh=build({...p,studyPlan:g},{type:o.type,innerD:length/Math.PI,width:Math.max(.5,width*.72),closed:false,opening:30,compact});
+      mesh.trajectory=compact.trajectory;
+      return mesh;
+    }
     const ribbon=o.type==='brooch'||o.type==='cufflinks'||(o.type==='pendant'&&r()<.83);
     if(ribbon){
       const length=o.type==='brooch'?Number(o.targetW)||26:radius*2;

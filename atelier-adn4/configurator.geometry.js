@@ -2318,10 +2318,10 @@ async function makeFaceManifold(wasm, p, outerR, th, domeHeight) {
     const b=bounds(study.V);
     const solid=meshToManifold(wasm,study.V,study.F);
     p.studyWindows=study.windows;p.studyDomain=study.domain;p.studyCentralOpening=study.centralOpening;p.studyMount=study.mount;
-    p.studyFaceGaugeMm=study.nominalGauge;
+    p.studyFaceGaugeMm=study.nominalGauge;p.studyTrajectory=study.trajectory||null;
     return {manifold:solid,outerR:Math.max(b.dim[0],b.dim[1])*.5,
       frameHalfW:b.dim[0]*.5,frameHalfH:b.dim[1]*.5,barR:study.nominalGauge*.5,
-      domeHeight:b.dim[2],mount:study.mount,kind:study.domain==='longitudinal'?'ADN4-longitudinal-surface':'ADN4-shared-surface'};
+      domeHeight:b.dim[2],mount:study.mount,kind:study.trajectory?'ADN4-'+study.trajectory:study.domain==='longitudinal'?'ADN4-longitudinal-surface':'ADN4-shared-surface'};
   }
   const fw=p.featureWeights||{};
   const baseRng = window.SeededVariation.createGenerator(String(p.seed||'AGDP')+'|'+String(p.type||'piece')+'|face-base-type-v2');
@@ -3429,7 +3429,9 @@ function makeHoopEarringManifold(wasm, p){
     const bodyAudit=validate(bodyMesh.V,bodyMesh.F,{type:'earring-body',minFeature:p.minFeature||.8,printProfile:p.printProfile||'silverPolished'});
     if(!bodyAudit.manifoldOK||bodyAudit.components!==1||!bodyAudit.finite)throw new Error('AGDP earring face failed structural validation');
     const top=bodyAudit.bounds.max[1];
-    const hookAnchor=agdpChooseRearHookAnchor(bodyMesh.V,outerR,top);
+    const hookAnchor=p.studyPlan?generated.mount:agdpChooseRearHookAnchor(bodyMesh.V,outerR,top);
+    if(!hookAnchor||!hookAnchor.every(Number.isFinite))throw Error('ADN4 earring missing integral hook root');
+    p.studyMount=generated.mount;p.studyTrajectory=faceParams.studyTrajectory;
     p.hoopBodyGeometry=generated.kind;
     // The winding of this sweep is a 3D construction detail, not a camera
     // rotation or a translation of the two exported copies.
@@ -3474,7 +3476,7 @@ function makeHoopEarringManifold(wasm, p){
     p.hoopHookRearClearanceMm=hookPath.rearClearance;
     p.hoopHookRootAnchorMm=hookAnchor.slice();
     p.hoopHookInsertionTipMm=hookPath.tip.slice();
-    p.hoopBodySpanMm=BODY_SPAN_MM;
+    p.hoopBodySpanMm=p.studyPlan?bodyAudit.bounds.dim[1]:BODY_SPAN_MM;
     p.hoopBodyDepthMm=bandWidth;
     p.hoopClosureType='integratedFrenchHook';
     p.hoopBodyGeometry=generated.kind;
